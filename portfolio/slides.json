@@ -1,7 +1,7 @@
 {
  "fileKey": "16DIOUlQO2j6aGkyNp3m8V",
- "readAt": "2026-12-02T18:17:03.101Z",
- "builtAt": "2026-12-02T18:17:57+00:00",
+ "readAt": "2026-12-02T18:26:02.823Z",
+ "builtAt": "2026-12-02T18:28:04+00:00",
  "skipped": [
   {
    "index": 56,
@@ -1472,7 +1472,7 @@
    "index": 45,
    "position": 45,
    "id": "122:243",
-   "fingerprint": "6b7f0a2f",
+   "fingerprint": "b6f1c071",
    "width": 1920,
    "height": 1080,
    "heading": "abstract, 2026",
@@ -1481,23 +1481,23 @@
    ],
    "captions": [],
    "body": [],
-   "alt": "four photographs: leaves on a misty pane, black-and-white water ripples, twisting chrome shapes and blue reflections",
+   "alt": "four photographs: leaves on a misty pane, black-and-white water ripples, bare branches reflected on a car, and blue reflections",
    "gifs": [],
    "files": [
     {
      "width": 960,
-     "path": "portfolio/img/122-243-6b7f0a2f-960.webp",
-     "bytes": 69892
+     "path": "portfolio/img/122-243-b6f1c071-960.webp",
+     "bytes": 91834
     },
     {
      "width": 1440,
-     "path": "portfolio/img/122-243-6b7f0a2f-1440.webp",
-     "bytes": 123090
+     "path": "portfolio/img/122-243-b6f1c071-1440.webp",
+     "bytes": 161910
     },
     {
      "width": 1920,
-     "path": "portfolio/img/122-243-6b7f0a2f-1920.webp",
-     "bytes": 225904
+     "path": "portfolio/img/122-243-b6f1c071-1920.webp",
+     "bytes": 289954
     }
    ],
    "still": null
@@ -1679,7 +1679,7 @@
    ],
    "captions": [],
    "body": [],
-   "alt": "screen recording of the alex-markin.com homepage switching between its appearances",
+   "alt": "screen recording of the alex-markin.com homepage reloading, with a new look, self-portrait and flickr photo each time",
    "gifs": [
     {
      "node": "202:9",
@@ -1693,35 +1693,35 @@
    "files": [
     {
      "width": 960,
-     "path": "portfolio/img/202-7-5cf7d3dd-960.webp",
-     "bytes": 457898
+     "path": "portfolio/img/202-7-5cf7d3dd-ae139e816-960.webp",
+     "bytes": 394678
     },
     {
      "width": 1440,
-     "path": "portfolio/img/202-7-5cf7d3dd-1440.webp",
-     "bytes": 843716
+     "path": "portfolio/img/202-7-5cf7d3dd-ae139e816-1440.webp",
+     "bytes": 756074
     },
     {
      "width": 1920,
-     "path": "portfolio/img/202-7-5cf7d3dd-1920.webp",
-     "bytes": 1300368
+     "path": "portfolio/img/202-7-5cf7d3dd-ae139e816-1920.webp",
+     "bytes": 1161436
     }
    ],
    "still": [
     {
      "width": 960,
-     "path": "portfolio/img/202-7-5cf7d3dd-still-960.webp",
-     "bytes": 26038
+     "path": "portfolio/img/202-7-5cf7d3dd-ae139e816-still-960.webp",
+     "bytes": 25130
     },
     {
      "width": 1440,
-     "path": "portfolio/img/202-7-5cf7d3dd-still-1440.webp",
-     "bytes": 50308
+     "path": "portfolio/img/202-7-5cf7d3dd-ae139e816-still-1440.webp",
+     "bytes": 46008
     },
     {
      "width": 1920,
-     "path": "portfolio/img/202-7-5cf7d3dd-still-1920.webp",
-     "bytes": 74842
+     "path": "portfolio/img/202-7-5cf7d3dd-ae139e816-still-1920.webp",
+     "bytes": 69492
     }
    ]
   },

@@ -25,6 +25,7 @@ No Python packages.
 import argparse
 import datetime as dt
 import html
+import hashlib
 import json
 import re
 import shutil
@@ -151,6 +152,18 @@ def check_animated(slide, png_dir):
     sys.exit(f"slide {slide['index']} ({slide['id']}) has a GIF fill, which figma exports blank: "
              f"put the GIF next to its PNG as {slug_id(slide['id'])}.gif, "
              f"or its frames as PNGs in {slug_id(slide['id'])}.frames/")
+
+
+def source_hash(frames):
+    """Short hash of the animation source, so new frames get new file names even
+    when the slide's figma fingerprint is unchanged (the GIF is only drawn blank)."""
+    h = hashlib.sha1()
+    for f in [frames] if isinstance(frames, Path) else frames:
+        h.update(f.read_bytes())
+    if not isinstance(frames, Path):
+        ms_file = frames[0].parent / "frame-ms"
+        h.update(ms_file.read_bytes() if ms_file.exists() else b"1500")
+    return h.hexdigest()[:8]
 
 
 def gif_frames(gif, tmp):
@@ -465,6 +478,7 @@ def cmd_build(args):
     for s, png, w, frames in todo:
         stem = IMG / f"{slug_id(s['id'])}-{s['fingerprint']}"
         if frames:
+            stem = stem.with_name(f"{stem.name}-a{source_hash(frames)}")
             s["files"], s["still"] = encode_animated(png, frames, s, stem)
         else:
             s["files"], s["still"] = encode(png, stem, w), None

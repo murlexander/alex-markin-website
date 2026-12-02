@@ -23,6 +23,9 @@ Run it from an agent session that has the Figma MCP server. The deck is only rea
    in Figma next to it as `png/<id>.gif`; the build reads its frames and frame time. When the GIF was
    made from larger frames, put those PNGs in `png/<id>.frames/` instead, with a `frame-ms` file
    (default 1500), for a sharper result. Replace either one whenever the GIF changes in Figma.
+   When only the frames change and the Figma slide doesn't (Figma can't show the GIF to compare),
+   delete that slide's files in `portfolio/img` so the build re-encodes it; the new files get new
+   names from a hash of the frames.
    The build handles one GIF per slide, in a FILL rectangle; it ignores rotation, corner radius and
    layers drawn above the GIF.
 4. `python3 scripts/portfolio/build.py build manifest.json --png-dir png` (add `--all` after a full
