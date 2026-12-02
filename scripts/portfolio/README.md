@@ -37,6 +37,8 @@ Run it from an agent session that has the Figma MCP server. The deck is only rea
   description in `alt.json`.
 - A slide with 300 or more characters of other text (the essays, the cv) gets that text written
   out under the image, so it can be read on a phone.
+- The page loads `/portfolio.js` (present mode), which lives outside `portfolio/` because it is
+  written by hand, not generated.
 - Image file names carry the slide's fingerprint, so a changed slide gets a new URL and no visitor
   sees a stale cached copy.
 

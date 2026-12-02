@@ -566,6 +566,11 @@ use per-file color edits or change image-frame geometry for a look.
   the HTML and images, so change the script, not the page. It uses the standard header, footer and
   `.links` contents rows, then the full-width `.slides` pattern in `styles.css`: one bordered image per
   slide, an olive `.heading` per titled section, and a `read the text` disclosure for long slide text.
+  `portfolio.js` adds present mode: a `present` button in the header, or a click on any slide, opens
+  one slide at a time on black, full screen where the browser allows it. Click (the left third goes
+  back), arrow keys, space and swipes move between slides; the controls fade while the pointer
+  rests; escape, `close` or the back button returns to that slide in the scrolling page. `#present-07`
+  opens at slide 7. On touch screens only the button opens it, so a tap while scrolling stays a scroll.
 - `/trials/` → `trials/index.html` — a standalone, one-column catalogue of interactive
   webdesign experiments. It omits the portrait and personal identity block so the trials
   remain the page's only subject. It uses the narrow page shell, one muted explanatory line,

@@ -36,7 +36,8 @@ WEBP_QUALITY = "82"
 SIZES = "(max-width: 640px) calc(100vw - 48px), (max-width: 1100px) calc(100vw - 96px), 1004px"
 LONG_TEXT = 300  # characters of body text before a slide gets a readable text block
 
-STYLES_VERSION = "20261202-1"
+STYLES_VERSION = "20261202-2"
+PORTFOLIO_JS_VERSION = "20261202-1"
 FONTS_VERSION = "20260909-1"
 PRIVACY_CSS_VERSION = "20260923-3"
 PREFETCH_VERSION = "20261008-1"
@@ -274,6 +275,7 @@ def render(slides, groups, og_path, updated):
           <h1 class="name"><a href="/">alex markin</a></h1>
           <p class="tagline">portfolio</p>
           <p class="meta">photography · painting · drawing · digital work</p>
+          <button class="present-button" type="button" data-present-start hidden>present</button>
         </header>
       </div>
     </div>
@@ -306,6 +308,7 @@ def render(slides, groups, og_path, updated):
 
   <script src="/site.js?v={SITE_JS_VERSION}"></script>
   <script src="/privacy.js?v={PRIVACY_JS_VERSION}"></script>
+  <script src="/portfolio.js?v={PORTFOLIO_JS_VERSION}"></script>
 </body>
 </html>
 """
