@@ -651,25 +651,44 @@ a[target="_blank"]:not(.flickr-photo-link)::after {
 .slide-text-body p { margin: 0 0 8px; }
 
 /* present mode (portfolio.js): one slide at a time on black, controls that
-   fade out while the pointer rests. the button stays hidden without JS. */
-.present-button {
-  align-self: flex-start;
-  margin: 4px 0 0;
-  padding: 2px 7px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: none;
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: var(--fs-footer);
-  letter-spacing: 0.06em;
-  text-transform: lowercase;
-  cursor: pointer;
-  transition: color 0.15s ease;
+   fade out while the pointer rests. the "slides" button sits centred under
+   the cover and stays hidden without JS. */
+.portfolio-cover {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 48px;
 }
 
-.present-button:hover,
-.present-button:focus-visible { color: var(--ink-hover); }
+.present-button {
+  align-self: center;
+  min-width: 160px;
+  min-height: 44px;
+  padding: 0 32px;
+  border: 1px solid var(--faint);
+  border-radius: var(--radius);
+  background: var(--chip-bg);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: var(--fs-heading);
+  letter-spacing: 0.14em;
+  text-transform: lowercase;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.present-button:hover {
+  color: var(--ink-hover);
+  border-color: var(--muted);
+}
+
+.present-button:focus-visible {
+  color: var(--ink-hover);
+  border-color: var(--muted);
+  outline: 1px solid var(--ink);
+  outline-offset: 3px;
+}
 
 .present-button[hidden] { display: none; }
 
