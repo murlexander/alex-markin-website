@@ -1,7 +1,7 @@
 {
  "fileKey": "16DIOUlQO2j6aGkyNp3m8V",
- "readAt": "2026-12-02T17:30:32.675Z",
- "builtAt": "2026-12-02T17:38:36+00:00",
+ "readAt": "2026-12-02T18:17:03.101Z",
+ "builtAt": "2026-12-02T18:17:57+00:00",
  "skipped": [
   {
    "index": 56,
@@ -1472,7 +1472,7 @@
    "index": 45,
    "position": 45,
    "id": "122:243",
-   "fingerprint": "d9e59140",
+   "fingerprint": "6b7f0a2f",
    "width": 1920,
    "height": 1080,
    "heading": "abstract, 2026",
@@ -1486,18 +1486,18 @@
    "files": [
     {
      "width": 960,
-     "path": "portfolio/img/122-243-d9e59140-960.webp",
-     "bytes": 81236
+     "path": "portfolio/img/122-243-6b7f0a2f-960.webp",
+     "bytes": 69892
     },
     {
      "width": 1440,
-     "path": "portfolio/img/122-243-d9e59140-1440.webp",
-     "bytes": 140226
+     "path": "portfolio/img/122-243-6b7f0a2f-1440.webp",
+     "bytes": 123090
     },
     {
      "width": 1920,
-     "path": "portfolio/img/122-243-d9e59140-1920.webp",
-     "bytes": 263002
+     "path": "portfolio/img/122-243-6b7f0a2f-1920.webp",
+     "bytes": 225904
     }
    ],
    "still": null
@@ -1670,7 +1670,7 @@
    "index": 51,
    "position": 51,
    "id": "202:7",
-   "fingerprint": "416934ff",
+   "fingerprint": "5cf7d3dd",
    "width": 1920,
    "height": 1080,
    "heading": "web / ai",
@@ -1683,45 +1683,45 @@
    "gifs": [
     {
      "node": "202:9",
-     "x": 246,
-     "y": 89,
-     "w": 1428,
-     "h": 991,
+     "x": 252,
+     "y": 73,
+     "w": 1415,
+     "h": 982,
      "scaleMode": "FILL"
     }
    ],
    "files": [
     {
      "width": 960,
-     "path": "portfolio/img/202-7-416934ff-960.webp",
-     "bytes": 457586
+     "path": "portfolio/img/202-7-5cf7d3dd-960.webp",
+     "bytes": 457898
     },
     {
      "width": 1440,
-     "path": "portfolio/img/202-7-416934ff-1440.webp",
-     "bytes": 855016
+     "path": "portfolio/img/202-7-5cf7d3dd-1440.webp",
+     "bytes": 843716
     },
     {
      "width": 1920,
-     "path": "portfolio/img/202-7-416934ff-1920.webp",
-     "bytes": 1321866
+     "path": "portfolio/img/202-7-5cf7d3dd-1920.webp",
+     "bytes": 1300368
     }
    ],
    "still": [
     {
      "width": 960,
-     "path": "portfolio/img/202-7-416934ff-still-960.webp",
-     "bytes": 26312
+     "path": "portfolio/img/202-7-5cf7d3dd-still-960.webp",
+     "bytes": 26038
     },
     {
      "width": 1440,
-     "path": "portfolio/img/202-7-416934ff-still-1440.webp",
-     "bytes": 50892
+     "path": "portfolio/img/202-7-5cf7d3dd-still-1440.webp",
+     "bytes": 50308
     },
     {
      "width": 1920,
-     "path": "portfolio/img/202-7-416934ff-still-1920.webp",
-     "bytes": 76816
+     "path": "portfolio/img/202-7-5cf7d3dd-still-1920.webp",
+     "bytes": 74842
     }
    ]
   },
