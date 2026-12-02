@@ -1,0 +1,1751 @@
+{
+ "fileKey": "16DIOUlQO2j6aGkyNp3m8V",
+ "readAt": "2026-12-02T13:56:01.318Z",
+ "builtAt": "2026-12-02T14:00:11+00:00",
+ "skipped": [
+  {
+   "index": 56,
+   "id": "109:43"
+  }
+ ],
+ "slides": [
+  {
+   "index": 1,
+   "position": 1,
+   "id": "62:6",
+   "fingerprint": "60b12d53",
+   "width": 1920,
+   "height": 1080,
+   "heading": null,
+   "titles": [
+    "portfolio - gra"
+   ],
+   "captions": [
+    "alex markin\nnov 2026"
+   ],
+   "body": [],
+   "alt": "portfolio - gra; alex markin nov 2026: a blurred figure behind rain-covered glass in red light",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/62-6-60b12d53-960.webp",
+     "bytes": 68978
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/62-6-60b12d53-1440.webp",
+     "bytes": 128314
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/62-6-60b12d53-1920.webp",
+     "bytes": 271088
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "position": 2,
+   "id": "64:172",
+   "fingerprint": "ec9283e9",
+   "width": 1920,
+   "height": 1080,
+   "heading": "the self in the world, 2026",
+   "titles": [
+    "the self in the world, 2026"
+   ],
+   "captions": [],
+   "body": [],
+   "alt": "six black-and-white photographs of the photographer reflected in shop windows, train doors, a mirror and a hand mirror",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/64-172-ec9283e9-960.webp",
+     "bytes": 50596
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/64-172-ec9283e9-1440.webp",
+     "bytes": 81902
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/64-172-ec9283e9-1920.webp",
+     "bytes": 132470
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "position": 3,
+   "id": "62:10",
+   "fingerprint": "d34014a4",
+   "width": 1920,
+   "height": 1080,
+   "heading": null,
+   "titles": [],
+   "captions": [],
+   "body": [],
+   "alt": "black-and-white photograph of the photographer reflected in a train window above empty seats, holding up a camera",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/62-10-d34014a4-960.webp",
+     "bytes": 15058
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/62-10-d34014a4-1440.webp",
+     "bytes": 23938
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/62-10-d34014a4-1920.webp",
+     "bytes": 37178
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "position": 4,
+   "id": "72:508",
+   "fingerprint": "0f90ec94",
+   "width": 1920,
+   "height": 1080,
+   "heading": null,
+   "titles": [],
+   "captions": [],
+   "body": [],
+   "alt": "black-and-white photograph of hands holding a camera, seen through raindrops on glass",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/72-508-0f90ec94-960.webp",
+     "bytes": 32698
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/72-508-0f90ec94-1440.webp",
+     "bytes": 56802
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/72-508-0f90ec94-1920.webp",
+     "bytes": 141392
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "position": 5,
+   "id": "72:491",
+   "fingerprint": "80c1b009",
+   "width": 1920,
+   "height": 1080,
+   "heading": null,
+   "titles": [],
+   "captions": [],
+   "body": [],
+   "alt": "six black-and-white self-portraits in convex mirrors, fisheye reflections and a curved chrome sculpture",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/72-491-80c1b009-960.webp",
+     "bytes": 58396
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/72-491-80c1b009-1440.webp",
+     "bytes": 98914
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/72-491-80c1b009-1920.webp",
+     "bytes": 176714
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "position": 6,
+   "id": "37:595",
+   "fingerprint": "770a2d29",
+   "width": 1920,
+   "height": 1080,
+   "heading": null,
+   "titles": [],
+   "captions": [
+    "melissa auf der maur. “my ’90s rock photographs”",
+    "lee friedlander"
+   ],
+   "body": [],
+   "alt": "melissa auf der maur. “my ’90s rock photographs”; lee friedlander: reference works: self-portraits in mirrors and shop windows",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/37-595-770a2d29-960.webp",
+     "bytes": 31444
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/37-595-770a2d29-1440.webp",
+     "bytes": 52894
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/37-595-770a2d29-1920.webp",
+     "bytes": 85916
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "position": 7,
+   "id": "38:55",
+   "fingerprint": "6924c482",
+   "width": 1920,
+   "height": 1080,
+   "heading": "longing, 2025",
+   "titles": [
+    "longing, 2025"
+   ],
+   "captions": [],
+   "body": [
+    "are they gone for good? or is this the very beginning?\n\nfor months, the connection with a person dear to me had been in a blur. i was experiencing an immense loneliness; half avoiding, half clinging to everyone, i was stuck in a limbo of not belonging here and longing for some far-away there. the edge between the murky reality and the dream of belonging, being with them, evaporated\n\non those sleepless nights walking in a damp danish late-autumn, i felt an odd emotional proximity to water. the rain, the sea, the moisture on my jacket felt like a truer manifestation of myself than my own body. the water's fluidity allows it to give no definite answer – ebbing and flowing forever in the liminal state\n\ni would set the shutter speed longer and longer trying to observe carefully – is there something the water could tell me about myself?"
+   ],
+   "alt": "a handwritten shot list with thumbnail sketches, long-exposure photographs of a pier, bare branches and wet stones at night, and the essay text (text below)",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/38-55-6924c482-960.webp",
+     "bytes": 74198
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/38-55-6924c482-1440.webp",
+     "bytes": 125342
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/38-55-6924c482-1920.webp",
+     "bytes": 209426
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "position": 8,
+   "id": "62:29",
+   "fingerprint": "f0ca9b08",
+   "width": 1920,
+   "height": 1080,
+   "heading": null,
+   "titles": [],
+   "captions": [],
+   "body": [],
+   "alt": "five long-exposure night photographs of water, stones, rain and a jetty, printed and laid out in a row",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/62-29-f0ca9b08-960.webp",
+     "bytes": 27424
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/62-29-f0ca9b08-1440.webp",
+     "bytes": 51508
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/62-29-f0ca9b08-1920.webp",
+     "bytes": 97514
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "position": 9,
+   "id": "58:134",
+   "fingerprint": "56a21669",
+   "width": 1920,
+   "height": 1080,
+   "heading": "self portraits, 2026",
+   "titles": [
+    "self portraits, 2026"
+   ],
+   "captions": [],
+   "body": [],
+   "alt": "six continuous-line and coloured-pencil self-portrait drawings on white and black paper",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/58-134-56a21669-960.webp",
+     "bytes": 65078
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/58-134-56a21669-1440.webp",
+     "bytes": 115292
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/58-134-56a21669-1920.webp",
+     "bytes": 212658
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "position": 10,
+   "id": "109:26",
+   "fingerprint": "9ee5f924",
+   "width": 1920,
+   "height": 1080,
+   "heading": null,
+   "titles": [],
+   "captions": [
+    "jean-michel basquiat"
+   ],
+   "body": [],
+   "alt": "jean-michel basquiat: reference: a framed drawing of a skull-like head in blue, red and black",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/109-26-9ee5f924-960.webp",
+     "bytes": 40488
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/109-26-9ee5f924-1440.webp",
+     "bytes": 67838
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/109-26-9ee5f924-1920.webp",
+     "bytes": 104888
+    }
+   ]
+  },
+  {
+   "index": 11,
+   "position": 11,
+   "id": "58:156",
+   "fingerprint": "80d15971",
+   "width": 1920,
+   "height": 1080,
+   "heading": "diary",
+   "titles": [
+    "diary"
+   ],
+   "captions": [],
+   "body": [],
+   "alt": "three visual diary spreads with instant photos, handwriting, a boarding pass, pressed seeds and scribbled drawings",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/58-156-80d15971-960.webp",
+     "bytes": 73906
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/58-156-80d15971-1440.webp",
+     "bytes": 125148
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/58-156-80d15971-1920.webp",
+     "bytes": 206278
+    }
+   ]
+  },
+  {
+   "index": 12,
+   "position": 12,
+   "id": "62:82",
+   "fingerprint": "4c104438",
+   "width": 1920,
+   "height": 1080,
+   "heading": "acrylic painting, 2026",
+   "titles": [
+    "acrylic painting, 2026"
+   ],
+   "captions": [],
+   "body": [],
+   "alt": "a thick palette-knife abstract in blue, grey and red, beside paintings of a coastal path, an open doorway at sunset, an orange sky over the sea, an arched gateway and a facade of windows over red brickwork",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/62-82-4c104438-960.webp",
+     "bytes": 110768
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/62-82-4c104438-1440.webp",
+     "bytes": 193560
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/62-82-4c104438-1920.webp",
+     "bytes": 370700
+    }
+   ]
+  },
+  {
+   "index": 13,
+   "position": 13,
+   "id": "58:82",
+   "fingerprint": "8e9213b0",
+   "width": 1920,
+   "height": 1080,
+   "heading": null,
+   "titles": [],
+   "captions": [],
+   "body": [],
+   "alt": "two paintings: water lily leaves and fish in a pond, and black branches reflected in water",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/58-82-8e9213b0-960.webp",
+     "bytes": 144076
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/58-82-8e9213b0-1440.webp",
+     "bytes": 271274
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/58-82-8e9213b0-1920.webp",
+     "bytes": 535892
+    }
+   ]
+  },
+  {
+   "index": 14,
+   "position": 14,
+   "id": "107:4",
+   "fingerprint": "5f3d2bbf",
+   "width": 1920,
+   "height": 1080,
+   "heading": "digital painting, 2024–2026",
+   "titles": [
+    "digital painting, 2024–2026"
+   ],
+   "captions": [],
+   "body": [],
+   "alt": "two sturgeons and a herring lying on ice",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/107-4-5f3d2bbf-960.webp",
+     "bytes": 46372
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/107-4-5f3d2bbf-1440.webp",
+     "bytes": 80260
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/107-4-5f3d2bbf-1920.webp",
+     "bytes": 133590
+    }
+   ]
+  },
+  {
+   "index": 15,
+   "position": 15,
+   "id": "62:51",
+   "fingerprint": "4bc7cef6",
+   "width": 1920,
+   "height": 1080,
+   "heading": null,
+   "titles": [],
+   "captions": [],
+   "body": [],
+   "alt": "digital painting of a dark barn by a road in low autumn sun",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/62-51-4bc7cef6-960.webp",
+     "bytes": 57988
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/62-51-4bc7cef6-1440.webp",
+     "bytes": 106516
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/62-51-4bc7cef6-1920.webp",
+     "bytes": 193852
+    }
+   ]
+  },
+  {
+   "index": 16,
+   "position": 16,
+   "id": "1:6123",
+   "fingerprint": "f273afb0",
+   "width": 1920,
+   "height": 1080,
+   "heading": null,
+   "titles": [],
+   "captions": [],
+   "body": [],
+   "alt": "three digital paintings: branches with orange leaves against the sky, a scarf beside a portrait with curly hair, and a dark stairwell opening onto a red-lit courtyard",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/1-6123-f273afb0-960.webp",
+     "bytes": 58370
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/1-6123-f273afb0-1440.webp",
+     "bytes": 99438
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/1-6123-f273afb0-1920.webp",
+     "bytes": 175108
+    }
+   ]
+  },
+  {
+   "index": 17,
+   "position": 17,
+   "id": "214:83",
+   "fingerprint": "c7bbded3",
+   "width": 1920,
+   "height": 1080,
+   "heading": null,
+   "titles": [],
+   "captions": [],
+   "body": [],
+   "alt": "digital portrait of a young woman with red curly hair and freckles, in a dark green shirt",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/214-83-c7bbded3-960.webp",
+     "bytes": 20918
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/214-83-c7bbded3-1440.webp",
+     "bytes": 36288
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/214-83-c7bbded3-1920.webp",
+     "bytes": 60598
+    }
+   ]
+  },
+  {
+   "index": 18,
+   "position": 18,
+   "id": "58:49",
+   "fingerprint": "daa58eff",
+   "width": 1920,
+   "height": 1080,
+   "heading": null,
+   "titles": [],
+   "captions": [],
+   "body": [],
+   "alt": "two digital paintings of weathered apartment blocks, one with chinese signage and patched balconies, one under snowy mountains",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/58-49-daa58eff-960.webp",
+     "bytes": 76182
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/58-49-daa58eff-1440.webp",
+     "bytes": 128154
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/58-49-daa58eff-1920.webp",
+     "bytes": 228524
+    }
+   ]
+  },
+  {
+   "index": 19,
+   "position": 19,
+   "id": "118:45",
+   "fingerprint": "23557d41",
+   "width": 1920,
+   "height": 1080,
+   "heading": "watercolor, 2025–2026",
+   "titles": [
+    "watercolor, 2025–2026"
+   ],
+   "captions": [],
+   "body": [],
+   "alt": "a crumbling apartment facade with red brick showing through the plaster",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/118-45-23557d41-960.webp",
+     "bytes": 79058
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/118-45-23557d41-1440.webp",
+     "bytes": 138944
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/118-45-23557d41-1920.webp",
+     "bytes": 251266
+    }
+   ]
+  },
+  {
+   "index": 20,
+   "position": 20,
+   "id": "58:107",
+   "fingerprint": "c1225751",
+   "width": 1920,
+   "height": 1080,
+   "heading": null,
+   "titles": [],
+   "captions": [],
+   "body": [],
+   "alt": "five watercolours: a weathered wooden door, a blue wooden house with white windows, a rock arch, pink clouds, and a girl in red lying in the grass, seen from above",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/58-107-c1225751-960.webp",
+     "bytes": 144368
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/58-107-c1225751-1440.webp",
+     "bytes": 259498
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/58-107-c1225751-1920.webp",
+     "bytes": 497460
+    }
+   ]
+  },
+  {
+   "index": 21,
+   "position": 21,
+   "id": "63:149",
+   "fingerprint": "2ffabd27",
+   "width": 1920,
+   "height": 1080,
+   "heading": "berlin entrances, 2026",
+   "titles": [
+    "berlin entrances, 2026"
+   ],
+   "captions": [],
+   "body": [],
+   "alt": "four watercolours of graffiti-covered doorways",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/63-149-2ffabd27-960.webp",
+     "bytes": 68868
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/63-149-2ffabd27-1440.webp",
+     "bytes": 121894
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/63-149-2ffabd27-1920.webp",
+     "bytes": 232120
+    }
+   ]
+  },
+  {
+   "index": 22,
+   "position": 22,
+   "id": "109:18",
+   "fingerprint": "c0a2df2c",
+   "width": 1920,
+   "height": 1080,
+   "heading": "watercolour walls, 2026",
+   "titles": [
+    "watercolour walls, 2026"
+   ],
+   "captions": [],
+   "body": [],
+   "alt": "four watercolours: a rusted door, a stained-glass window, a white grid over a window, and an archway",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/109-18-c0a2df2c-960.webp",
+     "bytes": 96264
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/109-18-c0a2df2c-1440.webp",
+     "bytes": 176692
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/109-18-c0a2df2c-1920.webp",
+     "bytes": 342290
+    }
+   ]
+  },
+  {
+   "index": 23,
+   "position": 23,
+   "id": "118:137",
+   "fingerprint": "8c95051c",
+   "width": 1920,
+   "height": 1080,
+   "heading": null,
+   "titles": [],
+   "captions": [],
+   "body": [],
+   "alt": "four watercolours of peeling plaster and exposed brick",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/118-137-8c95051c-960.webp",
+     "bytes": 83962
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/118-137-8c95051c-1440.webp",
+     "bytes": 154182
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/118-137-8c95051c-1920.webp",
+     "bytes": 307488
+    }
+   ]
+  },
+  {
+   "index": 24,
+   "position": 24,
+   "id": "109:9",
+   "fingerprint": "d169ca79",
+   "width": 1920,
+   "height": 1080,
+   "heading": null,
+   "titles": [],
+   "captions": [],
+   "body": [],
+   "alt": "four watercolours of walls with protest writing, among them “is freedom just an illusion?” and the russian “нет войне” (no to war), and barred windows dated 2003, 2010 and 2020",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/109-9-d169ca79-960.webp",
+     "bytes": 92382
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/109-9-d169ca79-1440.webp",
+     "bytes": 169280
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/109-9-d169ca79-1920.webp",
+     "bytes": 329004
+    }
+   ]
+  },
+  {
+   "index": 25,
+   "position": 25,
+   "id": "64:471",
+   "fingerprint": "fee715fb",
+   "width": 1920,
+   "height": 1080,
+   "heading": "#wallsarewise, 2024-2026",
+   "titles": [
+    "#wallsarewise, 2024-2026"
+   ],
+   "captions": [],
+   "body": [],
+   "alt": "photographs of protest stickers and graffiti, among them “free the media”, “i can't believe i still have to protest this shit” and “exist”, with collaged street signs, a stop sign and a bus",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/64-471-fee715fb-960.webp",
+     "bytes": 71812
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/64-471-fee715fb-1440.webp",
+     "bytes": 120774
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/64-471-fee715fb-1920.webp",
+     "bytes": 222642
+    }
+   ]
+  },
+  {
+   "index": 26,
+   "position": 26,
+   "id": "39:92",
+   "fingerprint": "fcdca0e6",
+   "width": 1920,
+   "height": 1030,
+   "heading": "political art, 2025",
+   "titles": [
+    "political art, 2025"
+   ],
+   "captions": [],
+   "body": [],
+   "alt": "two stencil prints of dictators' faces with dripping red mouths and the words “not your friends”, one half-covered by a pink balaclava",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/39-92-fcdca0e6-960.webp",
+     "bytes": 42026
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/39-92-fcdca0e6-1440.webp",
+     "bytes": 70884
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/39-92-fcdca0e6-1920.webp",
+     "bytes": 122526
+    }
+   ]
+  },
+  {
+   "index": 27,
+   "position": 27,
+   "id": "118:75",
+   "fingerprint": "8aa4c67d",
+   "width": 1920,
+   "height": 1030,
+   "heading": null,
+   "titles": [],
+   "captions": [],
+   "body": [],
+   "alt": "grey ink-wash painting of the tank man standing in front of a column of tanks",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/118-75-8aa4c67d-960.webp",
+     "bytes": 53962
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/118-75-8aa4c67d-1440.webp",
+     "bytes": 88924
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/118-75-8aa4c67d-1920.webp",
+     "bytes": 141232
+    }
+   ]
+  },
+  {
+   "index": 28,
+   "position": 28,
+   "id": "38:29",
+   "fingerprint": "0cd724f3",
+   "width": 1920,
+   "height": 1080,
+   "heading": "abstract earth, 2026",
+   "titles": [
+    "abstract earth, 2026"
+   ],
+   "captions": [],
+   "body": [],
+   "alt": "google earth screenshot of snow-covered himalayan ridges around namjagbarwa peak",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/38-29-0cd724f3-960.webp",
+     "bytes": 138018
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/38-29-0cd724f3-1440.webp",
+     "bytes": 240942
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/38-29-0cd724f3-1920.webp",
+     "bytes": 390084
+    }
+   ]
+  },
+  {
+   "index": 29,
+   "position": 29,
+   "id": "118:87",
+   "fingerprint": "de50d0e1",
+   "width": 1920,
+   "height": 1080,
+   "heading": "screenshots",
+   "titles": [
+    "screenshots"
+   ],
+   "captions": [],
+   "body": [],
+   "alt": "fifteen satellite views of deserts, river deltas, fields and coastlines",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/118-87-de50d0e1-960.webp",
+     "bytes": 101266
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/118-87-de50d0e1-1440.webp",
+     "bytes": 178700
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/118-87-de50d0e1-1920.webp",
+     "bytes": 338638
+    }
+   ]
+  },
+  {
+   "index": 30,
+   "position": 30,
+   "id": "64:154",
+   "fingerprint": "17494180",
+   "width": 1920,
+   "height": 1080,
+   "heading": "my paintings",
+   "titles": [
+    "my paintings"
+   ],
+   "captions": [],
+   "body": [],
+   "alt": "six paintings based on satellite views, in rust, blue and cream",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/64-154-17494180-960.webp",
+     "bytes": 123312
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/64-154-17494180-1440.webp",
+     "bytes": 216786
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/64-154-17494180-1920.webp",
+     "bytes": 418776
+    }
+   ]
+  },
+  {
+   "index": 31,
+   "position": 31,
+   "id": "38:52",
+   "fingerprint": "928d3edb",
+   "width": 1920,
+   "height": 1080,
+   "heading": "collab with viktoria rebekova. adagio, 2024",
+   "titles": [
+    "collab with viktoria rebekova. adagio, 2024"
+   ],
+   "captions": [],
+   "body": [
+    "eadweard muybridge. animal locomotion, 1887"
+   ],
+   "alt": "eadweard muybridge. animal locomotion, 1887: photographic contact strips of a dancer in a white dress, next to a sheet from muybridge's motion studies",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/38-52-928d3edb-960.webp",
+     "bytes": 39610
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/38-52-928d3edb-1440.webp",
+     "bytes": 63312
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/38-52-928d3edb-1920.webp",
+     "bytes": 99198
+    }
+   ]
+  },
+  {
+   "index": 32,
+   "position": 32,
+   "id": "40:111",
+   "fingerprint": "66f65eb5",
+   "width": 1920,
+   "height": 1080,
+   "heading": "body, sex & gender, 2026",
+   "titles": [
+    "body, sex & gender, 2026"
+   ],
+   "captions": [],
+   "body": [],
+   "alt": "four photographs of a bare back lit by red and blue patterned light",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/40-111-66f65eb5-960.webp",
+     "bytes": 15626
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/40-111-66f65eb5-1440.webp",
+     "bytes": 26610
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/40-111-66f65eb5-1920.webp",
+     "bytes": 41988
+    }
+   ]
+  },
+  {
+   "index": 33,
+   "position": 33,
+   "id": "122:203",
+   "fingerprint": "87fa2402",
+   "width": 1920,
+   "height": 1080,
+   "heading": null,
+   "titles": [],
+   "captions": [],
+   "body": [],
+   "alt": "four black-and-white photographs: a face with glasses and dark lips, a shoulder, a nude figure on a bed beside a mirror, and a room seen through a doorway",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/122-203-87fa2402-960.webp",
+     "bytes": 12880
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/122-203-87fa2402-1440.webp",
+     "bytes": 21504
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/122-203-87fa2402-1920.webp",
+     "bytes": 38452
+    }
+   ]
+  },
+  {
+   "index": 34,
+   "position": 34,
+   "id": "122:186",
+   "fingerprint": "a6abed53",
+   "width": 1920,
+   "height": 1080,
+   "heading": null,
+   "titles": [],
+   "captions": [],
+   "body": [],
+   "alt": "four black-and-white photographs of bodies: folded legs, a seated torso and close-ups of skin",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/122-186-a6abed53-960.webp",
+     "bytes": 9488
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/122-186-a6abed53-1440.webp",
+     "bytes": 15814
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/122-186-a6abed53-1920.webp",
+     "bytes": 27364
+    }
+   ]
+  },
+  {
+   "index": 35,
+   "position": 35,
+   "id": "122:159",
+   "fingerprint": "223285d8",
+   "width": 1920,
+   "height": 1080,
+   "heading": null,
+   "titles": [],
+   "captions": [],
+   "body": [],
+   "alt": "six black-and-white images in a grid: a spider, backs and shoulders, branching veins and liquid metal",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/122-159-223285d8-960.webp",
+     "bytes": 14768
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/122-159-223285d8-1440.webp",
+     "bytes": 23224
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/122-159-223285d8-1920.webp",
+     "bytes": 37740
+    }
+   ]
+  },
+  {
+   "index": 36,
+   "position": 36,
+   "id": "37:4",
+   "fingerprint": "4516fe3e",
+   "width": 1920,
+   "height": 1080,
+   "heading": "portraits, 2026",
+   "titles": [
+    "portraits, 2026"
+   ],
+   "captions": [],
+   "body": [],
+   "alt": "four colour portraits: three young people and a man looking up",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/37-4-4516fe3e-960.webp",
+     "bytes": 28462
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/37-4-4516fe3e-1440.webp",
+     "bytes": 48356
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/37-4-4516fe3e-1920.webp",
+     "bytes": 79044
+    }
+   ]
+  },
+  {
+   "index": 37,
+   "position": 37,
+   "id": "122:299",
+   "fingerprint": "d6b77519",
+   "width": 1920,
+   "height": 1080,
+   "heading": null,
+   "titles": [],
+   "captions": [],
+   "body": [],
+   "alt": "two colour photographs: a person in a red-curtained room behind dj equipment, and a woman in a long coat at dusk",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/122-299-d6b77519-960.webp",
+     "bytes": 17102
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/122-299-d6b77519-1440.webp",
+     "bytes": 29878
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/122-299-d6b77519-1920.webp",
+     "bytes": 46888
+    }
+   ]
+  },
+  {
+   "index": 38,
+   "position": 38,
+   "id": "122:308",
+   "fingerprint": "60f07f66",
+   "width": 1920,
+   "height": 1080,
+   "heading": null,
+   "titles": [],
+   "captions": [],
+   "body": [],
+   "alt": "colour photograph of a man in a checked shirt lying on asphalt with his hands over his face",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/122-308-60f07f66-960.webp",
+     "bytes": 71818
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/122-308-60f07f66-1440.webp",
+     "bytes": 119346
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/122-308-60f07f66-1920.webp",
+     "bytes": 199426
+    }
+   ]
+  },
+  {
+   "index": 39,
+   "position": 39,
+   "id": "122:288",
+   "fingerprint": "d794ca08",
+   "width": 1920,
+   "height": 1080,
+   "heading": null,
+   "titles": [],
+   "captions": [],
+   "body": [],
+   "alt": "colour portrait of a red-haired girl with freckles and a long earring, sitting on a patterned sofa",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/122-288-d794ca08-960.webp",
+     "bytes": 20036
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/122-288-d794ca08-1440.webp",
+     "bytes": 35338
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/122-288-d794ca08-1920.webp",
+     "bytes": 68754
+    }
+   ]
+  },
+  {
+   "index": 40,
+   "position": 40,
+   "id": "122:263",
+   "fingerprint": "a62dcbac",
+   "width": 1920,
+   "height": 1080,
+   "heading": null,
+   "titles": [],
+   "captions": [],
+   "body": [],
+   "alt": "colour photograph of a woman on the phone in a hotel armchair beside a bed",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/122-263-a62dcbac-960.webp",
+     "bytes": 19860
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/122-263-a62dcbac-1440.webp",
+     "bytes": 37382
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/122-263-a62dcbac-1920.webp",
+     "bytes": 66994
+    }
+   ]
+  },
+  {
+   "index": 41,
+   "position": 41,
+   "id": "62:97",
+   "fingerprint": "a1f69f1b",
+   "width": 1920,
+   "height": 1080,
+   "heading": "(up)rooted. greece, 2023",
+   "titles": [],
+   "captions": [
+    "(up)rooted. greece, 2023"
+   ],
+   "body": [
+    "i hate heat. it gets all over you. there's no escape; you're trapped.\n whatever plans i had that summer – they'd be spoiled. first, by a military coup in russia; i left again for bulgaria – from one no-home to the other. then my mum decided we should go visit her father who was staying at a small greek town at the time.\n i hate sea. it blatantly wields all its might over you, suppressing.\n there, in northern greece lived our ancestors – trapped and suppressed by an imperial rule and having to flee eventually. my mum, who meticulously gathers each droplet of information she finds about our family's roots, she \"feels the influence\" of the places where our ancestors lived.\n they faced the same sultriness, the same sea, the same sun that burns my pale skin. i don't look like my mother – with her brunette hair, copper skin, and strong build – i'm frail, sensitive, white as chalk. i felt alien having nothing in common with this greek province i was seeing for the first time.\n getting tired of the family weight and arguments with my mum, i'd get out once the sun goes down. with my camera in hands, i distance from the repelling reality, yet found a means of making peace with it."
+   ],
+   "alt": "photographs of a taverna sign, a boat in a harbour at dusk and moored boats, with the essay text (text below)",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/62-97-a1f69f1b-960.webp",
+     "bytes": 86044
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/62-97-a1f69f1b-1440.webp",
+     "bytes": 146562
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/62-97-a1f69f1b-1920.webp",
+     "bytes": 251256
+    }
+   ]
+  },
+  {
+   "index": 42,
+   "position": 42,
+   "id": "91:38",
+   "fingerprint": "e9d2fc7f",
+   "width": 1920,
+   "height": 1080,
+   "heading": null,
+   "titles": [],
+   "captions": [],
+   "body": [],
+   "alt": "six colour photographs from greece: a blue chapel dome and bell, an island seen over a balustrade, a lit coastline at night, a candle-lit figure, a concrete shell framing the sea, and sunset over mountains",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/91-38-e9d2fc7f-960.webp",
+     "bytes": 46276
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/91-38-e9d2fc7f-1440.webp",
+     "bytes": 83536
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/91-38-e9d2fc7f-1920.webp",
+     "bytes": 201566
+    }
+   ]
+  },
+  {
+   "index": 43,
+   "position": 43,
+   "id": "91:29",
+   "fingerprint": "cb91f9fe",
+   "width": 1920,
+   "height": 1080,
+   "heading": null,
+   "titles": [],
+   "captions": [],
+   "body": [],
+   "alt": "colour photograph of a beach at dusk with thatched umbrellas, sun loungers and a swimmer",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/91-29-cb91f9fe-960.webp",
+     "bytes": 63990
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/91-29-cb91f9fe-1440.webp",
+     "bytes": 128774
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/91-29-cb91f9fe-1920.webp",
+     "bytes": 297640
+    }
+   ]
+  },
+  {
+   "index": 44,
+   "position": 44,
+   "id": "92:59",
+   "fingerprint": "72fbff87",
+   "width": 1920,
+   "height": 1030,
+   "heading": null,
+   "titles": [],
+   "captions": [],
+   "body": [],
+   "alt": "colour photograph of mountains at dusk above a dark valley with street lights",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/92-59-72fbff87-960.webp",
+     "bytes": 25772
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/92-59-72fbff87-1440.webp",
+     "bytes": 49106
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/92-59-72fbff87-1920.webp",
+     "bytes": 117114
+    }
+   ]
+  },
+  {
+   "index": 45,
+   "position": 45,
+   "id": "122:243",
+   "fingerprint": "d9e59140",
+   "width": 1920,
+   "height": 1080,
+   "heading": "abstract, 2026",
+   "titles": [
+    "abstract, 2026"
+   ],
+   "captions": [],
+   "body": [],
+   "alt": "four photographs: leaves on a misty pane, black-and-white water ripples, twisting chrome shapes and blue reflections",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/122-243-d9e59140-960.webp",
+     "bytes": 81236
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/122-243-d9e59140-1440.webp",
+     "bytes": 140226
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/122-243-d9e59140-1920.webp",
+     "bytes": 263002
+    }
+   ]
+  },
+  {
+   "index": 46,
+   "position": 46,
+   "id": "118:63",
+   "fingerprint": "2e0d4869",
+   "width": 1920,
+   "height": 1080,
+   "heading": null,
+   "titles": [],
+   "captions": [],
+   "body": [],
+   "alt": "close-up of shattered glass over white folds, scattered with droplets",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/118-63-2e0d4869-960.webp",
+     "bytes": 134504
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/118-63-2e0d4869-1440.webp",
+     "bytes": 241930
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/118-63-2e0d4869-1920.webp",
+     "bytes": 437410
+    }
+   ]
+  },
+  {
+   "index": 47,
+   "position": 47,
+   "id": "118:131",
+   "fingerprint": "7d0c9eea",
+   "width": 1920,
+   "height": 1080,
+   "heading": null,
+   "titles": [],
+   "captions": [],
+   "body": [],
+   "alt": "painting of tree reflections in dark water, flecked with blue and yellow",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/118-131-7d0c9eea-960.webp",
+     "bytes": 139790
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/118-131-7d0c9eea-1440.webp",
+     "bytes": 266968
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/118-131-7d0c9eea-1920.webp",
+     "bytes": 464328
+    }
+   ]
+  },
+  {
+   "index": 48,
+   "position": 48,
+   "id": "216:90",
+   "fingerprint": "aab88456",
+   "width": 1920,
+   "height": 1080,
+   "heading": null,
+   "titles": [],
+   "captions": [],
+   "body": [],
+   "alt": "abstract painting of dragged vertical streaks in green, red, white and blue",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/216-90-aab88456-960.webp",
+     "bytes": 98820
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/216-90-aab88456-1440.webp",
+     "bytes": 182624
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/216-90-aab88456-1920.webp",
+     "bytes": 344742
+    }
+   ]
+  },
+  {
+   "index": 49,
+   "position": 49,
+   "id": "122:260",
+   "fingerprint": "f8d02d6f",
+   "width": 1920,
+   "height": 1080,
+   "heading": "gerhard richter",
+   "titles": [
+    "gerhard richter"
+   ],
+   "captions": [],
+   "body": [],
+   "alt": "reference: photo-paintings, squeegee abstracts, a striped painting and a cathedral window of coloured squares",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/122-260-f8d02d6f-960.webp",
+     "bytes": 69658
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/122-260-f8d02d6f-1440.webp",
+     "bytes": 121392
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/122-260-f8d02d6f-1920.webp",
+     "bytes": 217052
+    }
+   ]
+  },
+  {
+   "index": 50,
+   "position": 50,
+   "id": "62:18",
+   "fingerprint": "6c4dcbf9",
+   "width": 1920,
+   "height": 1080,
+   "heading": "brian eno: randomness and non-hierarchy",
+   "titles": [
+    "brian eno: randomness and non-hierarchy"
+   ],
+   "captions": [],
+   "body": [],
+   "alt": "reference: brian eno at a keyboard and two monitors in his studio",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/62-18-6c4dcbf9-960.webp",
+     "bytes": 24128
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/62-18-6c4dcbf9-1440.webp",
+     "bytes": 36396
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/62-18-6c4dcbf9-1920.webp",
+     "bytes": 53348
+    }
+   ]
+  },
+  {
+   "index": 51,
+   "position": 51,
+   "id": "202:7",
+   "fingerprint": "d8f4c447",
+   "width": 1920,
+   "height": 1080,
+   "heading": "web / ai",
+   "titles": [
+    "web / ai"
+   ],
+   "captions": [],
+   "body": [],
+   "alt": "screenshot of the alex-markin.com homepage",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/202-7-d8f4c447-960.webp",
+     "bytes": 26394
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/202-7-d8f4c447-1440.webp",
+     "bytes": 43824
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/202-7-d8f4c447-1920.webp",
+     "bytes": 76702
+    }
+   ]
+  },
+  {
+   "index": 52,
+   "position": 52,
+   "id": "122:248",
+   "fingerprint": "97379ff5",
+   "width": 1920,
+   "height": 1080,
+   "heading": "meld, 2026",
+   "titles": [
+    "meld, 2026"
+   ],
+   "captions": [],
+   "body": [],
+   "alt": "screenshot of meld, an image editor layering photographs with noise and pattern adjustments",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/122-248-97379ff5-960.webp",
+     "bytes": 28098
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/122-248-97379ff5-1440.webp",
+     "bytes": 45462
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/122-248-97379ff5-1920.webp",
+     "bytes": 68910
+    }
+   ]
+  },
+  {
+   "index": 53,
+   "position": 53,
+   "id": "58:160",
+   "fingerprint": "7b1cf239",
+   "width": 1920,
+   "height": 1080,
+   "heading": null,
+   "titles": [],
+   "captions": [],
+   "body": [],
+   "alt": "four swirled, distorted photographs of streets and a figure",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/58-160-7b1cf239-960.webp",
+     "bytes": 53908
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/58-160-7b1cf239-1440.webp",
+     "bytes": 89170
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/58-160-7b1cf239-1920.webp",
+     "bytes": 147046
+    }
+   ]
+  },
+  {
+   "index": 54,
+   "position": 54,
+   "id": "63:130",
+   "fingerprint": "0d1f0e1d",
+   "width": 1920,
+   "height": 1080,
+   "heading": "showcase",
+   "titles": [
+    "showcase"
+   ],
+   "captions": [],
+   "body": [],
+   "alt": "",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/63-130-0d1f0e1d-960.webp",
+     "bytes": 1686
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/63-130-0d1f0e1d-1440.webp",
+     "bytes": 3132
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/63-130-0d1f0e1d-1920.webp",
+     "bytes": 5336
+    }
+   ]
+  },
+  {
+   "index": 55,
+   "position": 55,
+   "id": "122:320",
+   "fingerprint": "971b1734",
+   "width": 1920,
+   "height": 1080,
+   "heading": "cv",
+   "titles": [
+    "cv"
+   ],
+   "captions": [],
+   "body": [
+    "alex markin · a@alex-markin.com",
+    "russian, native · english, fluent · bulgarian, passive",
+    "education",
+    "2024–2027 · nyborg gymnasium, denmark. international baccalaureate diploma; visual arts, english literature and history at higher level",
+    "2022–2024 · european gymnasium, moscow. ib and national middle-school diploma",
+    "courses and mentorship",
+    "2026– · mentorship with fine-art photographer alexey fokin, incl visual diary and self-portrait course",
+    "2026.08 · creative research school “person in history”, armenia. selected participant; co-directed a film from oral-history testimony",
+    "2025.07 · sciences po pre-university summer school; social sciences, eu foreign policy elective",
+    "2023–2024 · pushkin museum art-history programme for high-school students",
+    "2019–2023 · mentorships in painting and drawing with vladislav tatarinov and marfa abakumtseva",
+    "practice and exhibitions",
+    "2019– · independent work in painting, photography and video",
+    "2026– · louppe, aт open-source macos app for culling photo, videoб and audio archives",
+    "2024 · directed and edited a 15-minute documentary on soviet repression and the first gulag",
+    "2023 · group exhibition, european gymnasium, moscow; three photographs",
+    "work and volunteering",
+    "2026 · volunteer photographer and videographer in copenhagen: ovum sessions three and four, tinted issue magazine, gertrude",
+    "2025 · volunteer video editor for echo; three podcast episodes on russian colonialism",
+    "2025– · part-time barista, darcy’s kaffe, copenhagen",
+    "award",
+    "2025.06 · the new york times week 1 winner learning network summer reading contest"
+   ],
+   "alt": "the cv (text below)",
+   "files": [
+    {
+     "width": 960,
+     "path": "portfolio/img/122-320-971b1734-960.webp",
+     "bytes": 46772
+    },
+    {
+     "width": 1440,
+     "path": "portfolio/img/122-320-971b1734-1440.webp",
+     "bytes": 80420
+    },
+    {
+     "width": 1920,
+     "path": "portfolio/img/122-320-971b1734-1920.webp",
+     "bytes": 119156
+    }
+   ]
+  }
+ ]
+}

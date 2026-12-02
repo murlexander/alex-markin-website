@@ -224,7 +224,7 @@
         push(lines, "", metaCopy.textContent.trim());
       }
 
-      document.querySelectorAll(".columns section:not([hidden]):not([data-copy-page-ignore])").forEach(function (section) {
+      document.querySelectorAll(".columns section:not([hidden]):not([data-copy-page-ignore]), .slide-group").forEach(function (section) {
         // Product landing sections may use the display-sized .name treatment
         // for their subject instead of the smaller machine-voice heading.
         var heading = section.querySelector(".heading, .name");
@@ -277,6 +277,15 @@
 
         var recipeNote = section.querySelector(":scope > .recipe-note");
         if (recipeNote) push(lines, "", inlineMarkdown(recipeNote));
+
+        // portfolio slides: each image with its alt text, then any slide text
+        section.querySelectorAll(":scope > .slide").forEach(function (slide) {
+          var image = slide.querySelector("img");
+          if (image && image.alt) lines.push("", "![" + image.alt + "](" + (image.currentSrc || image.src) + ")");
+          slide.querySelectorAll(".slide-text-body > p").forEach(function (paragraph) {
+            push(lines, "\n", inlineMarkdown(paragraph));
+          });
+        });
       });
 
       var updated = document.querySelector(".footer > .footer-date");

@@ -252,7 +252,7 @@ Source photographs are black-and-white. On generative homepage images, wrap the 
 `.appearance-image`; add `.appearance-image--portrait` to the identity portrait. The wrapper
 owns the standard 1px `--border`, 2px radius, and crop, while the image stays semantically real
 and source-resolution independent. The portrait remains a 148px square (116px mobile).
-Non-generative pages retain the standard slight `grayscale(0.25)` image treatment.
+Non-generative pages retain the standard slight `grayscale(0.25)` image treatment. Portfolio slides are the exception: they show artwork, so they keep their color.
 
 Keep `photo.jpg` as the full-resolution source and metadata image. Visible portraits use
 `photo-720.webp`: 720 × 1080, WebP quality 90, 62,000 bytes. Preserve the complete source
@@ -561,6 +561,11 @@ use per-file color edits or change image-frame geometry for a look.
   and `coffee.js`. Presets supply editable quantities and a live method, with text/PNG sharing.
 - `/louppe/` → `louppe/index.html` — legacy redirect to the standalone louppe site at
   `https://louppe.eu/`. The homepage project entry links directly to the new domain.
+- `/portfolio/` → `portfolio/index.html`: an unlisted mirror of the portfolio deck. Nothing on the
+  site links to it; it stays `noindex` and out of `sitemap.xml`. `scripts/portfolio/build.py` generates
+  the HTML and images, so change the script, not the page. It uses the standard header, footer and
+  `.links` contents rows, then the full-width `.slides` pattern in `styles.css`: one bordered image per
+  slide, an olive `.heading` per titled section, and a `read the text` disclosure for long slide text.
 - `/trials/` → `trials/index.html` — a standalone, one-column catalogue of interactive
   webdesign experiments. It omits the portrait and personal identity block so the trials
   remain the page's only subject. It uses the narrow page shell, one muted explanatory line,
