@@ -52,6 +52,18 @@ function classify(t) {
   return 'body';
 }
 
+// figma's renderer draws GIF image fills blank, so exports of those slides
+// lose the animation. find them by their bytes (GIF87a / GIF89a).
+const gifHashes = new Map();
+async function isGif(hash) {
+  if (!gifHashes.has(hash)) {
+    const image = figma.getImageByHash(hash);
+    const bytes = image ? await image.getBytesAsync() : new Uint8Array();
+    gifHashes.set(hash, String.fromCharCode(bytes[0], bytes[1], bytes[2]) === 'GIF');
+  }
+  return gifHashes.get(hash);
+}
+
 const slides = [];
 let index = 0;
 for (const row of figma.getSlideGrid()) {
@@ -97,11 +109,22 @@ for (const row of figma.getSlideGrid()) {
       ('fills' in n && Array.isArray(n.fills) && n.fills.some(f => f.type === 'VIDEO'))
     ).length;
 
+    const gifs = [];
+    for (const n of all) {
+      if (!('fills' in n) || !Array.isArray(n.fills) || !isVisible(n, slide)) continue;
+      for (const f of n.fills) {
+        if (f.type !== 'IMAGE' || f.visible === false || !f.imageHash || !(await isGif(f.imageHash))) continue;
+        const b = n.absoluteBoundingBox;
+        gifs.push({ node: n.id, x: round(b.x - ox), y: round(b.y - oy), w: round(b.width), h: round(b.height), scaleMode: f.scaleMode });
+      }
+    }
+
     slides.push({
       index,
       id: slide.id,
       skipped: slide.isSkippedSlide,
       media,
+      gifs,
       width: Math.round(slide.width),
       height: Math.round(slide.height),
       fingerprint,

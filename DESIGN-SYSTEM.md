@@ -571,6 +571,8 @@ use per-file color edits or change image-frame geometry for a look.
   back), arrow keys, space and swipes move between slides; the controls fade while the pointer
   rests; escape, `close` or the back button returns to that slide in the scrolling page. `#present-07`
   opens at slide 7. On touch screens only the button opens it, so a tap while scrolling stays a scroll.
+  A slide built from a Figma GIF (`web / ai`) is an animated WebP inside `<picture>`, with a
+  `prefers-reduced-motion` source holding its first frame; present mode follows the same preference.
 - `/trials/` → `trials/index.html` — a standalone, one-column catalogue of interactive
   webdesign experiments. It omits the portrait and personal identity block so the trials
   remain the page's only subject. It uses the narrow page shell, one muted explanatory line,

@@ -18,6 +18,13 @@ Run it from an agent session that has the Figma MCP server. The deck is only rea
    and download the returned URL with curl to `png/<id>.png`, writing the id with `-` for `:`
    (`62:6` becomes `62-6.png`). If `get_screenshot` errors on a slide, retry it with
    `contentsOnly: true`, then with a smaller `maxDimension`.
+   A slide with a GIF fill (the manifest lists it under `gifs`, and `plan` flags it) still needs that
+   PNG as the background, because Figma draws GIF fills blank. Also put the GIF file that was placed
+   in Figma next to it as `png/<id>.gif`; the build reads its frames and frame time. When the GIF was
+   made from larger frames, put those PNGs in `png/<id>.frames/` instead, with a `frame-ms` file
+   (default 1500), for a sharper result. Replace either one whenever the GIF changes in Figma.
+   The build handles one GIF per slide, in a FILL rectangle; it ignores rotation, corner radius and
+   layers drawn above the GIF.
 4. `python3 scripts/portfolio/build.py build manifest.json --png-dir png` (add `--all` after a full
    export). It encodes WebP at 960, 1440 and 1920 px, writes `portfolio/index.html` and
    `portfolio/slides.json`, deletes images no slide uses any more, and prints the page weight.
@@ -42,4 +49,7 @@ Run it from an agent session that has the Figma MCP server. The deck is only rea
 - Image file names carry the slide's fingerprint, so a changed slide gets a new URL and no visitor
   sees a stale cached copy.
 
-Needs `cwebp` (`brew install webp`) and macOS `sips`. No Python packages.
+- A GIF slide becomes an animated WebP, plus a still first frame that visitors who prefer reduced
+  motion get on the page and in present mode.
+
+Needs `cwebp` and `img2webp` (`brew install webp`), `ffmpeg` and macOS `sips`. No Python packages.

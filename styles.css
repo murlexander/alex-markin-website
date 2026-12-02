@@ -614,6 +614,8 @@ a[target="_blank"]:not(.flickr-photo-link)::after {
   scroll-margin-top: 24px;
 }
 
+.slide picture { display: block; }
+
 .slide img {
   display: block;
   width: 100%;

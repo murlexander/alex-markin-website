@@ -10,10 +10,21 @@
   var main = document.querySelector("main");
   if (!figures.length || !start) return;
 
+  // an animated slide carries a still first frame for reduced motion; the
+  // slideshow honours the same preference as the page
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+
   var slides = figures.map(function (figure) {
     var img = figure.querySelector("img");
+    var still = figure.querySelector("source[data-still]");
     figure.tabIndex = -1; // focus lands here when the slideshow closes
-    return { figure: figure, img: img, srcset: img.getAttribute("srcset"), src: img.getAttribute("src"), alt: img.alt };
+    return {
+      figure: figure,
+      img: img,
+      alt: img.alt,
+      get srcset() { return still && reduceMotion && reduceMotion.matches ? still.getAttribute("srcset") : img.getAttribute("srcset"); },
+      get src() { return still && reduceMotion && reduceMotion.matches ? still.getAttribute("srcset").split(" ")[0] : img.getAttribute("src"); }
+    };
   });
 
   var root = document.createElement("div");

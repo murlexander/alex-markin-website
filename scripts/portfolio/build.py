@@ -10,7 +10,16 @@ as HTML. Refresh steps are in scripts/portfolio/README.md.
   build  encode the exported PNGs and write portfolio/index.html,
          portfolio/slides.json and portfolio/img/
 
-Needs `cwebp` (brew install webp) and macOS `sips`. No Python packages.
+A slide with a GIF image fill (manifest "gifs") can't use the still export,
+because Figma's renderer draws GIF fills blank. Put the GIF file placed in Figma
+next to <id>.png as <id>.gif, or its frames as PNGs in <id>.frames/ (sharper
+when the frames exist at a higher resolution; a frame-ms file sets their time,
+1500 ms by default). The build composites each frame into the GIF's rectangle
+over the still export, then writes an animated WebP plus a still first frame
+for visitors who prefer reduced motion.
+
+Needs `cwebp`, `img2webp` (brew install webp), `ffmpeg` and macOS `sips`.
+No Python packages.
 """
 
 import argparse
@@ -22,6 +31,7 @@ import shutil
 import struct
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -36,8 +46,8 @@ WEBP_QUALITY = "82"
 SIZES = "(max-width: 640px) calc(100vw - 48px), (max-width: 1100px) calc(100vw - 96px), 1004px"
 LONG_TEXT = 300  # characters of body text before a slide gets a readable text block
 
-STYLES_VERSION = "20261202-2"
-PORTFOLIO_JS_VERSION = "20261202-2"
+STYLES_VERSION = "20261202-3"
+PORTFOLIO_JS_VERSION = "20261202-3"
 FONTS_VERSION = "20260909-1"
 PRIVACY_CSS_VERSION = "20260923-3"
 PREFETCH_VERSION = "20261008-1"
@@ -84,7 +94,12 @@ def needs_export(slide, state):
     old = state.get(slide["id"])
     if not old or old.get("fingerprint") != slide["fingerprint"]:
         return True
-    return not all((ROOT / f["path"]).exists() for f in old.get("files", []))
+    files = old.get("files", []) + (old.get("still") or [])
+    return not all((ROOT / f["path"]).exists() for f in files)
+
+
+def frames_dir(png_dir, slide):
+    return png_dir / f"{slug_id(slide['id'])}.frames" if png_dir else None
 
 
 def cmd_plan(args):
@@ -94,13 +109,13 @@ def cmd_plan(args):
     todo = [s for s in visible if args.all or needs_export(s, state)]
     print(f"{len(visible)} visible slides, {len(slides) - len(visible)} skipped, {len(todo)} to export")
     for s in todo:
-        print(f"{s['index']:>3}  {s['id']:<10} -> {slug_id(s['id'])}.png")
+        extra = f"  + {slug_id(s['id'])}.frames/ (GIF fill, see build.py)" if s.get("gifs") else ""
+        print(f"{s['index']:>3}  {s['id']:<10} -> {slug_id(s['id'])}.png{extra}")
 
 
 def encode(png, dest_stem, src_width):
     files = []
-    widths = [w for w in WIDTHS if w < src_width] + [min(src_width, WIDTHS[-1])]
-    for w in sorted(set(widths)):
+    for w in widths_for(src_width):
         out = dest_stem.with_name(f"{dest_stem.name}-{w}.webp")
         cmd = ["cwebp", "-quiet", "-q", WEBP_QUALITY, "-m", "6", "-metadata", "none"]
         if w != src_width:
@@ -108,6 +123,90 @@ def encode(png, dest_stem, src_width):
         subprocess.run(cmd + [str(png), "-o", str(out)], check=True)
         files.append({"width": w, "path": str(out.relative_to(ROOT)), "bytes": out.stat().st_size})
     return files
+
+
+def widths_for(src_width):
+    return sorted(set([w for w in WIDTHS if w < src_width] + [min(src_width, WIDTHS[-1])]))
+
+
+def natural_key(path):
+    return [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", path.name)]
+
+
+def check_animated(slide, png_dir):
+    """Return the frame source for a slide with a GIF fill (a frames folder or
+    the GIF itself), or stop with the reason."""
+    gifs = slide.get("gifs") or []
+    if len(gifs) != 1:
+        sys.exit(f"slide {slide['index']} ({slide['id']}) has {len(gifs)} GIF fills; the build handles exactly one")
+    if gifs[0].get("scaleMode") != "FILL":
+        sys.exit(f"slide {slide['index']}: GIF fill uses {gifs[0].get('scaleMode')}; the build handles FILL only")
+    folder = frames_dir(png_dir, slide)
+    frames = sorted(folder.glob("*.png"), key=natural_key) if folder and folder.is_dir() else []
+    if len(frames) >= 2:
+        return frames
+    gif = png_dir / f"{slug_id(slide['id'])}.gif" if png_dir else None
+    if gif and gif.exists():
+        return gif
+    sys.exit(f"slide {slide['index']} ({slide['id']}) has a GIF fill, which figma exports blank: "
+             f"put the GIF next to its PNG as {slug_id(slide['id'])}.gif, "
+             f"or its frames as PNGs in {slug_id(slide['id'])}.frames/")
+
+
+def gif_frames(gif, tmp):
+    """Split a GIF into PNG frames and return them with the first frame's time in ms."""
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(gif), "-fps_mode", "passthrough",
+                    str(tmp / "g%04d.png")], check=True)
+    probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                            "frame=duration_time", "-of", "csv=p=0", str(gif)],
+                           check=True, capture_output=True, text=True).stdout.split()
+    ms = round(float(probe[0]) * 1000) if probe and probe[0] not in ("", "N/A") else 1500
+    return sorted(tmp.glob("g*.png")), ms
+
+
+def encode_animated(png, frames, slide, dest_stem):
+    """Composite each GIF frame into its rectangle over the still export, clipped
+    at the slide edge, then encode an animated WebP and a still of frame one."""
+    gif = slide["gifs"][0]
+    src_w, src_h = png_size(png)
+    k = src_w / slide["width"]
+    x, y = round(gif["x"] * k), round(gif["y"] * k)
+    w, h = round(gif["w"] * k), round(gif["h"] * k)
+    files, still = [], []
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        if isinstance(frames, Path):
+            frames, frame_ms = gif_frames(frames, tmp)
+        else:
+            ms_file = frames[0].parent / "frame-ms"
+            frame_ms = int(ms_file.read_text().strip()) if ms_file.exists() else 1500
+        for i, frame in enumerate(frames):
+            # FILL: cover the rectangle and crop the overflow from the centre
+            subprocess.run(
+                ["ffmpeg", "-v", "error", "-y", "-i", str(png), "-i", str(frame), "-filter_complex",
+                 f"[1:v]scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h}[f];"
+                 f"[0:v][f]overlay={x}:{y}:format=rgb,format=rgb24", "-frames:v", "1", str(tmp / f"c{i:03d}.png")],
+                check=True,
+            )
+        composed = sorted(tmp.glob("c*.png"))
+        for width in widths_for(src_w):
+            sized = composed
+            if width != src_w:
+                sized = []
+                for c in composed:
+                    out = tmp / f"w{width}-{c.name}"
+                    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(c), "-vf",
+                                    f"scale={width}:-2:flags=lanczos", str(out)], check=True)
+                    sized.append(out)
+            anim = dest_stem.with_name(f"{dest_stem.name}-{width}.webp")
+            subprocess.run(["img2webp", "-loop", "0", "-lossy", "-q", "75", "-m", "6", "-d", str(frame_ms)]
+                           + [str(f) for f in sized] + ["-o", str(anim)], check=True, capture_output=True)
+            files.append({"width": width, "path": str(anim.relative_to(ROOT)), "bytes": anim.stat().st_size})
+            first = dest_stem.with_name(f"{dest_stem.name}-still-{width}.webp")
+            subprocess.run(["cwebp", "-quiet", "-q", WEBP_QUALITY, "-m", "6", "-metadata", "none",
+                            str(sized[0]), "-o", str(first)], check=True)
+            still.append({"width": width, "path": str(first.relative_to(ROOT)), "bytes": first.stat().st_size})
+    return files, still
 
 
 def encode_og(png, fingerprint):
@@ -161,16 +260,25 @@ def paragraphs(slide):
     return out
 
 
+def srcset_of(files):
+    return ", ".join(f"/{f['path']} {f['width']}w" for f in files)
+
+
 def img_tag(slide, eager):
     files = slide["files"]
-    largest = files[-1]
-    srcset = ", ".join(f"/{f['path']} {f['width']}w" for f in files)
-    fallback = next((f for f in files if f["width"] >= 960), largest)
+    fallback = next((f for f in files if f["width"] >= 960), files[-1])
     loading = 'fetchpriority="high"' if eager else 'loading="lazy"'
-    return (
-        f'<img src="/{fallback["path"]}" srcset="{srcset}" sizes="{SIZES}" '
+    img = (
+        f'<img src="/{fallback["path"]}" srcset="{srcset_of(files)}" sizes="{SIZES}" '
         f'width="{slide["width"]}" height="{slide["height"]}" {loading} decoding="async" '
         f'alt="{html.escape(slide["alt"], quote=True)}" />'
+    )
+    if not slide.get("still"):
+        return img
+    # animated slide: visitors who prefer reduced motion get the first frame
+    return (
+        f'<picture><source media="(prefers-reduced-motion: reduce)" srcset="{srcset_of(slide["still"])}" '
+        f'sizes="{SIZES}" data-still />{img}</picture>'
     )
 
 
@@ -343,17 +451,23 @@ def cmd_build(args):
             w, h = png_size(png)
             if abs(w / h - s["width"] / s["height"]) > 0.01:
                 sys.exit(f"{png.name} is {w}x{h}, but the slide is {s['width']}x{s['height']}")
-            todo.append((s, png, w))
+            frames = check_animated(s, png_dir) if s.get("gifs") else None
+            todo.append((s, png, w, frames))
         else:
             s["files"] = state[s["id"]]["files"]
+            s["still"] = state[s["id"]].get("still")
     cover = visible[0]
     cover_png = png_dir / f"{slug_id(cover['id'])}.png" if png_dir else None
     og_name = f"img/og-{cover['fingerprint']}.jpg"
     if not (OUT / og_name).exists() and not (cover_png and cover_png.exists()):
         sys.exit(f"cover changed: export {slug_id(cover['id'])}.png for the social preview")
 
-    for s, png, w in todo:
-        s["files"] = encode(png, IMG / f"{slug_id(s['id'])}-{s['fingerprint']}", w)
+    for s, png, w, frames in todo:
+        stem = IMG / f"{slug_id(s['id'])}-{s['fingerprint']}"
+        if frames:
+            s["files"], s["still"] = encode_animated(png, frames, s, stem)
+        else:
+            s["files"], s["still"] = encode(png, stem, w), None
 
     groups = group_slides(visible)
     missing_alt = []
@@ -365,7 +479,7 @@ def cmd_build(args):
     og_path = encode_og(cover_png, cover["fingerprint"]) if not (OUT / og_name).exists() else f"portfolio/{og_name}"
     page = render(visible, groups, og_path, dt.date.today().isoformat())
 
-    keep = {f["path"] for s in visible for f in s["files"]} | {og_path}
+    keep = {f["path"] for s in visible for f in s["files"] + (s.get("still") or [])} | {og_path}
     (OUT / "index.html").write_text(page)
     record = {
         "fileKey": file_key or old_key,
@@ -373,7 +487,7 @@ def cmd_build(args):
         "builtAt": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "skipped": [{"index": s["index"], "id": s["id"]} for s in slides if s["skipped"]],
         "slides": [
-            {k: s.get(k) for k in ("index", "position", "id", "fingerprint", "width", "height", "heading", "titles", "captions", "body", "alt", "files")}
+            {k: s.get(k) for k in ("index", "position", "id", "fingerprint", "width", "height", "heading", "titles", "captions", "body", "alt", "gifs", "files", "still")}
             for s in visible
         ],
     }
