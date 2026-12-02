@@ -374,6 +374,16 @@ html[data-look] a.appearance-image:is(:hover, :focus-visible) {
   object-position: 46% 60%;
 }
 
+/* Flickr self-portraits are framed as whole pictures: show their centre
+   square without the authored portrait's closer face crop. */
+.appearance-image--portrait .photo--flickr {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-position: center;
+}
+
 .flickr-photo-link.appearance-image { margin-bottom: 8px; }
 
 html[data-look="simple"] .appearance-image img {
@@ -1681,6 +1691,13 @@ html[data-look="crt"] .appearance-image--portrait .photo {
   height: 60%;
   transform: scale(2);
   transform-origin: top left;
+}
+
+html[data-look="crt"] .appearance-image--portrait .photo--flickr {
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 50%;
 }
 
 html[data-look="crt"] :is(.copy-markdown, .copy-recipe, .calculator-input, .calculator-select, .appearance-option) { border-radius: 0; }

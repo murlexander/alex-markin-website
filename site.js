@@ -119,6 +119,38 @@
     }).catch(function () { /* the local fallback remains visible */ });
   }
 
+  // The profile portrait picks a self-portrait from its own album on every
+  // full load, avoiding an immediate repeat within the tab. The authored
+  // portrait stays until the chosen image has loaded.
+  var portrait = document.querySelector("[data-flickr-portrait]");
+  if (portrait) {
+    var portraitKey = "flickr-portrait-last";
+    fetch("flickr-portraits.json", { cache: "no-cache" }).then(function (response) {
+      if (!response.ok) throw new Error("Portrait selection unavailable");
+      return response.json();
+    }).then(function (photos) {
+      if (!Array.isArray(photos) || !photos.length) return;
+      var last = null;
+      try { last = sessionStorage.getItem(portraitKey); } catch (error) { /* no repeat guard */ }
+      var choices = photos.filter(function (photo) { return photo.src !== last; });
+      if (!choices.length) choices = photos;
+      var selected = choices[Math.floor(Math.random() * choices.length)];
+      var preview = new Image();
+      var show = function () {
+        portrait.classList.add("photo--flickr");
+        portrait.src = selected.src;
+        portrait.alt = "Self-portrait of alex markin";
+        try { sessionStorage.setItem(portraitKey, selected.src); } catch (error) { /* still shown */ }
+      };
+      // Decoding first avoids a blank frame in Safari during the swap.
+      preview.onload = function () {
+        if (preview.decode) preview.decode().then(show, show);
+        else show();
+      };
+      preview.src = selected.src;
+    }).catch(function () { /* the authored portrait remains visible */ });
+  }
+
   // Selected internal routes carry the active generated edition with them.
   // Watching the root keeps their URLs current after the homepage control
   // composes a new look without reloading the document.

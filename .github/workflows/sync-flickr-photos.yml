@@ -1,4 +1,4 @@
-name: Sync Flickr album
+name: Sync Flickr albums
 
 on:
   schedule:
@@ -42,20 +42,25 @@ jobs:
       - name: Test complete-album sync
         run: python3 -m unittest discover -s scripts -p 'test_flickr_sync.py'
       - name: Fetch every public album photo
+        id: fetch
         run: python3 scripts/sync-flickr-photos.py
-      - name: Save changed snapshot
+      # Each album saves its own complete snapshot, so one failing album still
+      # lets the other publish; the run stays red for the failed one.
+      - name: Save changed snapshots
+        if: ${{ !cancelled() && steps.fetch.outcome != 'skipped' }}
         run: |
-          git add flickr-photos.json flickr-photos/
+          git add flickr-photos.json flickr-photos/ flickr-portraits.json flickr-portraits/
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m 'Refresh complete Flickr album snapshot'
+            git commit -m 'Refresh complete Flickr album snapshots'
             git pull --rebase origin main
             git push origin HEAD:main
           fi
       # GITHUB_TOKEN commits do not trigger Pages automatically. Request a build
       # explicitly, including retries when an earlier build failed after a push.
-      - name: Publish snapshot through GitHub Pages
+      - name: Publish snapshots through GitHub Pages
+        if: ${{ !cancelled() && steps.fetch.outcome != 'skipped' }}
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}

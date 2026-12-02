@@ -3,3 +3,4 @@
 # local preview scaffolding (not part of the published site)
 .claude/launch.json
 .claude/serve.py
+__pycache__/

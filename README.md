@@ -89,10 +89,19 @@ used for a registered API key. If the API call, completeness check or a download
 manifest stays in place. Only publicly accessible photographs are included.
 Removed album entries leave the selection; old local image files are retained.
 
+The same script and workflow also sync the public "self portraits" album into
+`flickr-portraits.json` and `flickr-portraits/`. The homepage profile portrait picks one of
+these on each full load and skips the previous pick within the same tab. Portraits use Flickr's
+800px size, so their short side covers the 148px square crop on 3x screens. `photo-720.webp`
+stays in place until the chosen portrait has loaded, and remains when JavaScript or the
+manifest fails. Social and structured-data images keep using `photo.jpg`. Each album keeps
+its own last complete snapshot: if one album fails, the other still publishes and the run
+reports the failure.
+
 For an immediate local refresh: `python3 scripts/sync-flickr-photos.py`, then commit
 and push. Run sync regression checks with
 `python3 -m unittest discover -s scripts -p 'test_flickr_sync.py'` and homepage checks
-with `node --test scripts/test-flickr-photo.cjs`.
+with `node --test scripts/test-flickr-photo.cjs scripts/test-flickr-portrait.cjs`.
 
 API and deployment references: [Flickr album API](https://www.flickr.com/services/api/flickr.photosets.getPhotos.html),
 [GitHub token and Pages builds](https://docs.github.com/en/actions/concepts/security/github_token),

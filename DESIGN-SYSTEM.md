@@ -254,10 +254,11 @@ owns the standard 1px `--border`, 2px radius, and crop, while the image stays se
 and source-resolution independent. The portrait remains a 148px square (116px mobile).
 Non-generative pages retain the standard slight `grayscale(0.25)` image treatment. Portfolio slides are the exception: they show artwork, so they keep their color.
 
-Keep `photo.jpg` as the full-resolution source and metadata image. Visible portraits use
-`photo-720.webp`: 720 × 1080, WebP quality 90, 62,000 bytes. Preserve the complete source
-composition without baked-in cropping or color changes. The user prefers a 50–70 KB
-portrait for detail retention; do not restore the smaller 16–27 KB variants. The existing
+Keep `photo.jpg` as the full-resolution source and metadata image. The authored visible portrait,
+and the homepage fallback before a Flickr self-portrait loads, is `photo-720.webp`: 720 × 1080,
+WebP quality 90, 62,000 bytes. Preserve the complete source composition without baked-in
+cropping or color changes. The user prefers a 50–70 KB portrait for detail retention;
+do not restore the smaller 16–27 KB variants. The existing
 CSS continues to own the crop, frame dimensions, and every appearance treatment. Regenerate
 and version the derivative when the source changes.
 
@@ -294,6 +295,15 @@ dimensions, and both Flickr links update together after the chosen image loads. 
 page and preserves the last complete manifest if Flickr or an image download fails.
 Visitors make no requests to Flickr. The displayed image follows the standard content-photo
 border, radius, and grayscale treatment.
+
+The homepage identity portrait (`[data-flickr-portrait]`) works the same way with the public
+"self portraits" album and `flickr-portraits.json`. It picks a different self-portrait on each
+full load, never repeating the previous pick within a tab (`sessionStorage`), and swaps it in
+only after it has loaded. The authored `photo-720.webp` is the no-JavaScript and failure
+fallback, so first paint and layout never change. The swapped image gets `.photo--flickr` and
+the alt text “Self-portrait of alex markin”. The portrait stays unlinked. `photo.jpg`, the
+structured data and the social preview stay static.
+
 Not allowed: bevels, marquees, animated gifs, table layouts, coloured link-visited states,
 under-construction banners. The nostalgia is a seasoning, not the dish.
 
@@ -547,7 +557,9 @@ color appears only where the live page artwork is present at that position. Simp
 the baseline black-and-white conversion: no contrast, opacity, tint, or blend treatment. CRT and
 terminal retain bounded monochrome development, with the CRT page mask above the result. The
 homepage portrait alone uses a `120%` absolutely positioned inner image inside its clipped,
-unchanged frame for a closer face crop; do not use a transformed image layer. Do not
+unchanged frame for a closer face crop; do not use a transformed image layer. A Flickr
+self-portrait (`.photo--flickr`) fills the frame at `100%` with a centred crop instead, because
+those pictures are composed as whole frames; CRT keeps its half-resolution expansion for both. Do not
 use per-file color edits or change image-frame geometry for a look.
 
 ## pages

@@ -79,9 +79,24 @@ class FlickrSyncTests(unittest.TestCase):
                     return result
                 with patch.object(sync, "ROOT", root), patch.object(sync, "album_photos", return_value=[photo(1)]), patch.object(sync, "read_url", side_effect=read):
                     with self.assertRaises((OSError, ValueError)):
-                        sync.main()
+                        sync.sync_album(sync.PHOTOS)
                 self.assertEqual(manifest.read_text(), "previous complete snapshot")
                 self.assertFalse((root / "flickr-photos/1.jpg").exists())
+
+    def test_failed_download_removes_images_added_in_the_same_run(self):
+        jpeg = b"\xff\xd8\xffimage\xff\xd9"
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "flickr-photos").mkdir()
+            existing = root / "flickr-photos/1.jpg"
+            existing.write_bytes(b"existing image")
+            with patch.object(sync, "ROOT", root), patch.object(sync, "album_photos", return_value=[
+                    photo(1), photo(2), photo(3)]), patch.object(sync, "read_url", side_effect=[jpeg, OSError("offline")]):
+                with self.assertRaises(OSError):
+                    sync.sync_album(sync.PHOTOS)
+            self.assertEqual(sorted(p.name for p in (root / "flickr-photos").iterdir()), ["1.jpg"])
+            self.assertEqual(existing.read_bytes(), b"existing image")
+            self.assertFalse((root / "flickr-photos.json").exists())
 
     def test_membership_titles_dimensions_and_existing_downloads(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -94,7 +109,7 @@ class FlickrSyncTests(unittest.TestCase):
             jpeg = b"\xff\xd8\xffimage\xff\xd9"
             video = {"id": "3", "media": "video"}
             with patch.object(sync, "ROOT", root), patch.object(sync, "album_photos", return_value=[photo(1), photo(2), video]), patch.object(sync, "read_url", return_value=jpeg) as read:
-                sync.main()
+                sync.sync_album(sync.PHOTOS)
             photos = json.loads((root / "flickr-photos.json").read_text())
             self.assertEqual([p["src"] for p in photos], ["flickr-photos/1.jpg", "flickr-photos/2.jpg"])
             self.assertEqual(photos[1]["title"], "photo 2")
@@ -111,7 +126,7 @@ class FlickrSyncTests(unittest.TestCase):
                  "width_m": 500, "height_m": 300}
         with tempfile.TemporaryDirectory() as directory, patch.object(sync, "ROOT", Path(directory)), patch.object(
                 sync, "album_photos", return_value=[small]), patch.object(sync, "read_url", return_value=b"\xff\xd8\xffimage\xff\xd9"):
-            sync.main()
+            sync.sync_album(sync.PHOTOS)
             manifest = json.loads((Path(directory) / "flickr-photos.json").read_text())
             self.assertEqual((manifest[0]["width"], manifest[0]["height"]), (500, 300))
 
@@ -120,8 +135,63 @@ class FlickrSyncTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory, patch.object(sync, "ROOT", Path(directory)), patch.object(
                 sync, "album_photos", return_value=[photo(1), invalid]), patch.object(sync, "read_url") as read:
             with self.assertRaises(ValueError):
-                sync.main()
+                sync.sync_album(sync.PHOTOS)
             read.assert_not_called()
+
+
+    def test_portrait_album_prefers_larger_square_crop_source(self):
+        portrait = {"id": "7", "title": "Self-Portrait", "media": "photo",
+                    "url_c": "https://live.staticflickr.com/65535/7_test_c.jpg", "width_c": 800, "height_c": 533,
+                    "url_z": "https://live.staticflickr.com/65535/7_test_z.jpg", "width_z": 640, "height_z": 427}
+        jpeg = b"\xff\xd8\xffimage\xff\xd9"
+        with tempfile.TemporaryDirectory() as directory, patch.object(sync, "ROOT", Path(directory)), patch.object(
+                sync, "album_photos", return_value=[portrait, photo(8)]) as album, patch.object(
+                sync, "read_url", return_value=jpeg) as read:
+            sync.sync_album(sync.PORTRAITS)
+            manifest = json.loads((Path(directory) / "flickr-portraits.json").read_text())
+            self.assertFalse((Path(directory) / "flickr-photos.json").exists())
+            self.assertTrue((Path(directory) / "flickr-portraits/7.jpg").exists())
+        album.assert_called_once_with(sync.PORTRAITS)
+        self.assertEqual(read.call_args_list[0].args[0], portrait["url_c"])
+        self.assertEqual(manifest[0], {
+            "src": "flickr-portraits/7.jpg", "title": "self-portrait",
+            "href": f"https://www.flickr.com/photos/{sync.OWNER}/7/in/set-{sync.PORTRAIT_ALBUM}/",
+            "width": 800, "height": 533})
+        self.assertEqual((manifest[1]["src"], manifest[1]["width"]), ("flickr-portraits/8.jpg", 640))
+
+    def test_portrait_album_requests_its_own_photoset_and_sizes(self):
+        def read(url):
+            if url.startswith("https://www.flickr.com/photos/"):
+                self.assertEqual(url, sync.album_url(sync.PORTRAIT_ALBUM))
+                return b'api.site_key = "abcdef1234";'
+            query = parse_qs(urlparse(url).query)
+            self.assertEqual(query["photoset_id"], [sync.PORTRAIT_ALBUM])
+            self.assertEqual(query["extras"], ["url_c,url_z,url_m,url_n,media"])
+            return json.dumps({"stat": "ok", "photoset": {"id": sync.PORTRAIT_ALBUM, "owner": sync.OWNER,
+                "page": "1", "pages": 1, "total": 1, "photo": [photo(1)]}}).encode()
+        with patch.dict(sync.os.environ, {}, clear=True), patch.object(sync, "read_url", side_effect=read):
+            self.assertEqual(len(sync.album_photos(sync.PORTRAITS)), 1)
+        # A response for the other album is rejected rather than published as portraits.
+        with patch.dict(sync.os.environ, {"FLICKR_API_KEY": "test"}), patch.object(
+                sync, "read_url", return_value=response([photo(1)])):
+            with self.assertRaises(RuntimeError):
+                sync.album_photos(sync.PORTRAITS)
+
+    def test_one_failing_album_does_not_block_the_other(self):
+        jpeg = b"\xff\xd8\xffimage\xff\xd9"
+        def photos(config):
+            if config is sync.PORTRAITS:
+                raise RuntimeError("Flickr album is empty or incomplete; snapshot unchanged.")
+            return [photo(1)]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "flickr-portraits.json").write_text("previous portraits")
+            with patch.object(sync, "ROOT", root), patch.object(sync, "album_photos", side_effect=photos), patch.object(
+                    sync, "read_url", return_value=jpeg), patch("sys.stderr"):
+                with self.assertRaises(RuntimeError):
+                    sync.main()
+            self.assertEqual(json.loads((root / "flickr-photos.json").read_text())[0]["src"], "flickr-photos/1.jpg")
+            self.assertEqual((root / "flickr-portraits.json").read_text(), "previous portraits")
 
 
 if __name__ == "__main__":
