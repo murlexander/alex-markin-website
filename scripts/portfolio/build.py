@@ -37,7 +37,7 @@ SIZES = "(max-width: 640px) calc(100vw - 48px), (max-width: 1100px) calc(100vw -
 LONG_TEXT = 300  # characters of body text before a slide gets a readable text block
 
 STYLES_VERSION = "20261202-2"
-PORTFOLIO_JS_VERSION = "20261202-1"
+PORTFOLIO_JS_VERSION = "20261202-2"
 FONTS_VERSION = "20260909-1"
 PRIVACY_CSS_VERSION = "20260923-3"
 PREFETCH_VERSION = "20261008-1"

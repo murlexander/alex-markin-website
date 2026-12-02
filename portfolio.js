@@ -42,6 +42,7 @@
   var closeButton = root.querySelector(".presenter-close");
   var current = 0;
   var pushed = false;
+  var backPending = false;
   var idleTimer = 0;
   var preloads = [new Image(), new Image()];
   var touchScreen = window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches;
@@ -98,6 +99,7 @@
     if (root.hidden) return;
     root.hidden = true;
     pushed = false;
+    backPending = false;
     clearTimeout(idleTimer);
     if (main) main.inert = false;
     document.documentElement.classList.remove("is-presenting");
@@ -115,10 +117,13 @@
   }
 
   function close() {
-    if (root.hidden) return;
+    if (root.hidden || backPending) return;
     // undo the history entry added on open; popstate then finishes closing
     if (pushed && history.state && history.state.present) {
-      pushed = false; // a second close before popstate must not go back twice
+      // a second close before popstate must neither go back twice nor
+      // rewrite the entry that is about to be left
+      pushed = false;
+      backPending = true;
       history.back();
     } else finishClose();
   }
