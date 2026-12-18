@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Build /portfolio from the Figma Slides portfolio deck.
 
-The page mirrors the deck: one image per visible slide, in deck order, with the
-slide titles as real headings and long slide text (essays, the cv) written out
-as HTML. Refresh steps are in scripts/portfolio/README.md.
+The page mirrors the deck: one image per visible slide, in deck order, grouped
+into the chapters in CHAPTERS and, inside each, into projects by slide title.
+Chapter openers (text-only slides) are written out as live text, and long slide
+text (essays, the cv) is written out under the image. Refresh steps are in
+scripts/portfolio/README.md.
 
   plan   compare a fresh manifest with portfolio/slides.json and list the
          slides that need a new PNG export
@@ -51,13 +53,33 @@ REDACT = [re.compile(r"^student number: *\d+\n?", re.M)]
 SIZES = "(max-width: 640px) calc(100vw - 48px), (max-width: 1100px) calc(100vw - 96px), 1004px"
 LONG_TEXT = 300  # characters of body text before a slide gets a readable text block
 
-STYLES_VERSION = "20261202-4"
-PORTFOLIO_JS_VERSION = "20261202-3"
+STYLES_VERSION = "20261218-1"
+PORTFOLIO_JS_VERSION = "20261218-1"
 FONTS_VERSION = "20260909-1"
 PRIVACY_CSS_VERSION = "20260923-3"
 PREFETCH_VERSION = "20261008-1"
 SITE_JS_VERSION = "20261202-1"
 PRIVACY_JS_VERSION = "20261111-1"
+
+# the page's chapters, in deck order: (chapter name, first title of the slide that
+# starts it). hand-kept; the build stops if a start title is missing.
+CHAPTERS = [
+    ("about", "about"),
+    ("photography", "the self in the world, 2026"),  # no photography opener slide
+    ("abstraction", "abstraction"),
+    ("mixed and political art", "mixed and political art"),
+    ("painting and drawing", "painting and drawing"),
+    ("digital experiments", "digital experiments"),
+    ("cv", "cv"),
+]
+# chapter-start slides that hold only text: the page shows their text under the
+# chapter heading and hides the image, which present mode still shows
+OPENERS = {"about", "abstraction", "mixed and political art", "painting and drawing", "digital experiments"}
+# slides left off the page and out of present mode, by first title: the deck's own
+# table of contents, whose page numbers mean nothing on the web
+DROP_TITLES = {"contents"}
+# figma page-number layers come through as text that is only a number
+PAGE_NUMBER = re.compile(r"^\s*\d{1,3}\s*$")
 
 DESCRIPTION = "portfolio of alex markin: photography, painting, drawing and digital work, 2023–2026."
 
@@ -80,8 +102,14 @@ def load_manifest(path):
                 sys.exit(f"manifest slide is missing {key!r}: {s}")
         for key in ("titles", "captions", "body"):
             if key in s:
-                s[key] = [t for t in (redact(t) for t in s[key]) if t.strip()]
+                s[key] = [t for t in (redact(t) for t in s[key]) if t.strip() and not PAGE_NUMBER.match(t)]
     return data, slides
+
+
+def web_slides(slides):
+    """The slides the page shows: visible ones, minus DROP_TITLES."""
+    return [s for s in slides if not s["skipped"]
+            and not (s.get("titles") and s["titles"][0].strip() in DROP_TITLES)]
 
 
 def redact(text):
@@ -119,9 +147,9 @@ def frames_dir(png_dir, slide):
 def cmd_plan(args):
     _, slides = load_manifest(args.manifest)
     state = load_state()
-    visible = [s for s in slides if not s["skipped"]]
+    visible = web_slides(slides)
     todo = [s for s in visible if args.all or needs_export(s, state)]
-    print(f"{len(visible)} visible slides, {len(slides) - len(visible)} skipped, {len(todo)} to export")
+    print(f"{len(visible)} slides on the page, {len(slides) - len(visible)} skipped or dropped, {len(todo)} to export")
     for s in todo:
         extra = f"  + {slug_id(s['id'])}.frames/ (GIF fill, see build.py)" if s.get("gifs") else ""
         print(f"{s['index']:>3}  {s['id']:<10} -> {slug_id(s['id'])}.png{extra}")
@@ -262,6 +290,11 @@ def alt_text(slide, alts):
     """Slide text, then the alt.json description. The section heading is left
     out because the h2 right above the image already says it. A slide whose
     only content is its heading gets empty alt: the h2 carries it."""
+    if slide.get("opener"):
+        # the page hides an opener's image, so its alt (read out in present
+        # mode) carries the whole slide: heading, then text
+        text = " ".join(" ".join(t.split()) for t in slide["body"])
+        return ": ".join(p for p in (slide["heading"], text) if p)
     long_body = body_text_length(slide) >= LONG_TEXT
     label = slide["titles"] + slide["captions"] + ([] if long_body else slide["body"])
     label = [" ".join(t.split()) for t in label if t.strip() and t != slide.get("heading")]
@@ -283,6 +316,18 @@ def paragraphs(slide):
     out = []
     for block in slide["body"]:
         out += [p.strip() for p in block.split("\n") if p.strip()]
+    return out
+
+
+def opener_paragraphs(slide):
+    """An opener's body split into paragraphs on blank lines; each paragraph is a
+    list of its lines, so line breaks inside it (a quote's attribution) stay."""
+    out = []
+    for block in slide["body"]:
+        for para in re.split(r"\n\s*\n", block):
+            lines = [line.strip() for line in para.split("\n") if line.strip()]
+            if lines:
+                out.append(lines)
     return out
 
 
@@ -308,60 +353,121 @@ def img_tag(slide, eager):
     )
 
 
-def figure(slide, eager=False):
+def figure(slide, eager=False, indent=6):
     num = f"{slide['position']:02d}"
-    lines = [f'      <figure class="slide" id="slide-{num}">', f"        {img_tag(slide, eager)}"]
-    if body_text_length(slide) >= LONG_TEXT:
-        about = html.escape(slide.get("group") or "", quote=False)
+    pad = " " * indent
+    # an opener's image stays in the DOM for present mode; the page shows its text
+    attrs = " hidden" if slide.get("opener") else ""
+    lines = [f'<figure class="slide" id="slide-{num}"{attrs}>', f"  {img_tag(slide, eager)}"]
+    if body_text_length(slide) >= LONG_TEXT and not slide.get("opener"):
+        about = html.escape(" ".join((slide.get("group") or "").split()), quote=False)
         hidden = f'<span class="sr-only">: {about}</span>' if about else ""
-        lines.append('        <details class="slide-text">')
-        lines.append(f"          <summary>read the text{hidden}</summary>")
-        lines.append('          <div class="slide-text-body">')
+        lines.append('  <details class="slide-text">')
+        lines.append(f"    <summary>read as text{hidden}</summary>")
+        lines.append('    <div class="slide-text-body">')
         for p in paragraphs(slide):
-            lines.append(f"            <p>{html.escape(p, quote=False)}</p>")
-        lines.append("          </div>")
-        lines.append("        </details>")
-    lines.append("      </figure>")
-    return "\n".join(lines)
+            lines.append(f"      <p>{html.escape(p, quote=False)}</p>")
+        lines.append("    </div>")
+        lines.append("  </details>")
+    lines.append("</figure>")
+    return "\n".join(pad + line for line in lines)
 
 
 def group_slides(slides):
-    """Split the slides after the cover into titled sections, in deck order.
-    Section anchors never collide with each other or with the slide-NN ids."""
-    groups = []
+    """Split the slides after the cover into the CHAPTERS, then each chapter into
+    projects: a slide with a title (see heading_of) starts a new project. A
+    chapter's opener slide belongs to the chapter, not to a project. Anchors keep
+    the deck's titles, in deck order, and never collide with each other or with
+    the slide-NN ids."""
+    body = slides[1:]
+    firsts = [s["titles"][0].strip() if s["titles"] else None for s in body]
+    starts = []
+    for name, title in CHAPTERS:
+        if title not in firsts:
+            sys.exit(f"chapter {name!r} starts at a slide titled {title!r}, but no slide has that title; "
+                     "fix CHAPTERS in scripts/portfolio/build.py")
+        starts.append(firsts.index(title))
+    if starts != sorted(starts):
+        sys.exit("CHAPTERS is out of deck order: " + ", ".join(f"{n} at slide {body[i]['index']}"
+                 for (n, _), i in zip(CHAPTERS, starts)))
+    if starts[0] != 0:
+        sys.exit(f"slides before the first chapter ({CHAPTERS[0][1]!r}) belong to no chapter: "
+                 + ", ".join(f"{s['index']} ({s['id']})" for s in body[:starts[0]]))
+    unknown = OPENERS - {t for _, t in CHAPTERS}
+    if unknown:
+        sys.exit(f"OPENERS names titles that start no chapter: {', '.join(sorted(unknown))}")
+
     used = {f"slide-{s['position']:02d}" for s in slides}
-    for s in slides[1:]:
-        s["heading"] = heading_of(s)
-        if s["heading"] or not groups:
-            title = s["heading"] or "untitled"
-            base = anchor = slugify(title)
-            n = 1
-            while anchor in used:
-                n += 1
-                anchor = f"{base}-{n}"
-            used.add(anchor)
-            groups.append({"title": title, "anchor": anchor, "slides": []})
-        s["group"] = groups[-1]["title"]
-        groups[-1]["slides"].append(s)
-    return groups
+
+    def anchor_for(title):
+        base = anchor = slugify(title)
+        n = 1
+        while anchor in used:
+            n += 1
+            anchor = f"{base}-{n}"
+        used.add(anchor)
+        return anchor
+
+    chapters = []
+    bounds = starts[1:] + [len(body)]
+    for (name, title), a, b in zip(CHAPTERS, starts, bounds):
+        chapter = {"title": name, "anchor": anchor_for(name), "opener": None, "projects": []}
+        for i, s in enumerate(body[a:b]):
+            s["heading"] = heading_of(s)
+            if i == 0 and title in OPENERS:
+                s["opener"] = True
+                s["group"] = name
+                chapter["opener"] = s
+                continue
+            # a project titled like its chapter needs no heading of its own (the cv)
+            starts_project = s["heading"] or not chapter["projects"]
+            if starts_project:
+                project_title = s["heading"] if s["heading"] and s["heading"].strip() != name else None
+                chapter["projects"].append({
+                    "title": project_title,
+                    "anchor": anchor_for(project_title) if project_title else None,
+                    "slides": [],
+                })
+            s["group"] = chapter["projects"][-1]["title"] or name
+            chapter["projects"][-1]["slides"].append(s)
+        chapters.append(chapter)
+    return chapters
 
 
-def render(slides, groups, og_path, updated):
+def render_chapter(c):
+    """A chapter: its heading, the opener's text, then its projects. The opener
+    figure goes first and hidden, so present mode keeps deck order. A project
+    titled like the chapter (the cv) puts its slides straight in the chapter.
+    The slide-group class is what site.js reads for copy-as-markdown."""
+    title = html.escape(c["title"], quote=False)
+    out = [f'    <section class="slide-group chapter" aria-labelledby="{c["anchor"]}">']
+    if c["opener"]:
+        out.append(figure(c["opener"]))
+    out.append(f'      <h2 class="heading" id="{c["anchor"]}">{title}</h2>')
+    if c["opener"]:
+        out.append('      <div class="chapter-text">')
+        for lines in opener_paragraphs(c["opener"]):
+            out.append("        <p>" + "<br />".join(html.escape(l, quote=False) for l in lines) + "</p>")
+        out.append("      </div>")
+    for p in c["projects"]:
+        if not p["title"]:
+            out += [figure(s) for s in p["slides"]]
+            continue
+        out.append(f'      <div class="slide-group project" id="{p["anchor"]}">')
+        out.append(f'        <h3 class="heading sr-only">{html.escape(" ".join(p["title"].split()), quote=False)}</h3>')
+        out += [figure(s, indent=8) for s in p["slides"]]
+        out.append("      </div>")
+    out.append("    </section>")
+    return "\n".join(out)
+
+
+def render(slides, chapters, og_path, updated):
     cover = slides[0]
     contents_rows = "\n".join(
-        f'            <li class="row"><a href="#{g["anchor"]}">{html.escape(g["title"], quote=False)}</a>'
-        f'<span class="leader"></span><span class="tag">{len(g["slides"])} slide{"" if len(g["slides"]) == 1 else "s"}</span></li>'
-        for g in groups
+        f'            <li class="row"><a href="#{c["anchor"]}">{html.escape(c["title"], quote=False)}</a></li>'
+        for c in chapters
     )
-    sections = []
-    for g in groups:
-        body = "\n".join(figure(s) for s in g["slides"])
-        sections.append(
-            f'    <section class="slide-group" aria-labelledby="{g["anchor"]}">\n'
-            f'      <h2 class="heading" id="{g["anchor"]}">{html.escape(g["title"], quote=False)}</h2>\n'
-            f"{body}\n"
-            f"    </section>"
-        )
+    sections = [render_chapter(c) for c in chapters]
 
     og = f"https://alex-markin.com/{og_path}"
     return f"""<!DOCTYPE html>
@@ -403,19 +509,16 @@ def render(slides, groups, og_path, updated):
 </head>
 <body>
   <main class="page">
-    <div class="columns">
-      <div class="stack">
-        <header class="catalogue-header">
-          <h1 class="name"><a href="/">alex markin</a></h1>
-          <p class="tagline">portfolio</p>
-          <p class="meta">photography · painting · drawing · digital work</p>
-        </header>
+    <header class="catalogue-header portfolio-header">
+      <div class="portfolio-title">
+        <h1 class="name"><a href="/">alex markin</a></h1>
+        <p class="tagline">portfolio</p>
       </div>
-    </div>
+      <button class="present-button" type="button" data-present-start hidden>view as slides</button>
+    </header>
 
     <div class="portfolio-cover">
 {figure(cover, eager=True)}
-      <button class="present-button" type="button" data-present-start hidden>slides</button>
     </div>
 
     <div class="columns">
@@ -466,7 +569,7 @@ def cmd_build(args):
         if not args.all:
             sys.exit("--switch-deck needs --all: every slide must be exported from the new deck")
 
-    visible = [dict(s) for s in slides if not s["skipped"]]
+    visible = [dict(s) for s in web_slides(slides)]
     if not visible:
         sys.exit("no visible slides in the manifest")
 
@@ -492,6 +595,9 @@ def cmd_build(args):
     if not (OUT / og_name).exists() and not (cover_png and cover_png.exists()):
         sys.exit(f"cover changed: export {slug_id(cover['id'])}.png for the social preview")
 
+    # check CHAPTERS before any encoding, so a bad table stops the build early
+    chapters = group_slides(visible)
+
     for s, png, w, frames in todo:
         stem = IMG / f"{slug_id(s['id'])}-{s['fingerprint']}"
         if frames:
@@ -500,7 +606,6 @@ def cmd_build(args):
         else:
             s["files"], s["still"] = encode(png, stem, w), None
 
-    groups = group_slides(visible)
     missing_alt = []
     for s in visible:
         if s["id"] not in alts and not s["titles"] and not s["captions"]:
@@ -508,7 +613,7 @@ def cmd_build(args):
         s["alt"] = alt_text(s, alts)
 
     og_path = encode_og(cover_png, cover["fingerprint"]) if not (OUT / og_name).exists() else f"portfolio/{og_name}"
-    page = render(visible, groups, og_path, dt.date.today().isoformat())
+    page = render(visible, chapters, og_path, dt.date.today().isoformat())
 
     keep = {f["path"] for s in visible for f in s["files"] + (s.get("still") or [])} | {og_path}
     (OUT / "index.html").write_text(page)
@@ -517,8 +622,9 @@ def cmd_build(args):
         "readAt": meta.get("readAt") if isinstance(meta, dict) else None,
         "builtAt": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "skipped": [{"index": s["index"], "id": s["id"]} for s in slides if s["skipped"]],
+        "dropped": [{"index": s["index"], "id": s["id"]} for s in slides if not s["skipped"] and s not in web_slides(slides)],
         "slides": [
-            {k: s.get(k) for k in ("index", "position", "id", "fingerprint", "width", "height", "heading", "titles", "captions", "body", "alt", "gifs", "files", "still")}
+            {k: s.get(k) for k in ("index", "position", "id", "fingerprint", "width", "height", "heading", "opener", "titles", "captions", "body", "alt", "gifs", "files", "still")}
             for s in visible
         ],
     }
@@ -533,7 +639,8 @@ def cmd_build(args):
 
     total = sum(f["bytes"] for s in visible for f in s["files"])
     at = {w: sum(next((f["bytes"] for f in s["files"] if f["width"] == w), s["files"][-1]["bytes"]) for s in visible) for w in WIDTHS}
-    print(f"{len(visible)} slides, {len(record['skipped'])} skipped, {removed} stale files removed")
+    print(f"{len(visible)} slides, {len(record['skipped'])} skipped, {len(record['dropped'])} dropped, "
+          f"{len(chapters)} chapters, {removed} stale files removed")
     print("all slides at " + ", ".join(f"{w}w: {b / 1e6:.1f} MB" for w, b in at.items()) + f"; on disk {total / 1e6:.1f} MB")
     if missing_alt:
         print("no description in alt.json for slides: " + ", ".join(missing_alt))

@@ -44,16 +44,29 @@ Run it from an agent session that has the Figma MCP server. The deck is only rea
 
 ## what the build does
 
-- Skipped slides (hidden in presentations) are left out.
-- The first slide is the cover. On every other slide, the first title (layers named `Header 1`,
-  `Header 2`, `H1` or `Title`, or text of 35 px and up) starts a new section with a real `h2` and a
-  row in the contents list.
-- An essay slide whose caption ends in a year, like "(up)rooted. greece, 2023", also starts a
-  section under that caption.
+- Skipped slides (hidden in presentations) are left out. So is the deck's own contents slide (first
+  title `contents`, set in `DROP_TITLES`), whose page numbers mean nothing on the web.
+- Figma page-number layers come through the manifest as text that is only a number. Any title,
+  caption or body entry of one to three digits is dropped, so it never reaches alt text or the page.
+- The first slide is the cover. The rest are split into the chapters in the hand-kept `CHAPTERS`
+  table: each row is a chapter name and the first title of the slide that starts it. "photography"
+  starts at "the self in the world, 2026", because the deck has no photography opener slide. If a
+  start title is missing, or the rows are out of deck order, the build stops and names the problem;
+  update `CHAPTERS` when the deck's chapters change. Each chapter gets an `h2` with an anchor and a row
+  in the contents list.
+- Chapter openers (the titles in `OPENERS`) are text-only slides. Their text is written out under the
+  chapter heading, with paragraphs split on blank lines and line breaks kept inside a paragraph. Their
+  figure stays in the page, hidden, so present mode still shows it.
+- Inside a chapter, the first title on a slide (layers named `Header 1`, `Header 2`, `H1` or `Title`,
+  or text of 35 px and up) starts a new project. An essay slide whose caption ends in a year, like
+  "(up)rooted. greece, 2023", also starts one under that caption. A project's `h3` is visually hidden,
+  because the slide image already shows the title; its anchor still works. A project titled like its
+  chapter (the cv) gets no heading of its own.
 - Alt text is the slide's own title and caption text (`Header 3` layers) followed by the
-  description in `alt.json`.
-- A slide with 300 or more characters of other text (the essays, the cv) gets that text written
-  out under the image, so it can be read on a phone.
+  description in `alt.json`. An opener's alt text is its heading and full text, which present mode
+  reads out.
+- A slide with 300 or more characters of other text (the essays, the cv) gets that text under the
+  image, in a `read as text` disclosure, so it can be read on a phone.
 - The page loads `/portfolio.js` (present mode), which lives outside `portfolio/` because it is
   written by hand, not generated.
 - Image file names carry the slide's fingerprint, so a changed slide gets a new URL and no visitor

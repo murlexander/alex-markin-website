@@ -1,8 +1,10 @@
 /* Present mode for /portfolio/: one slide at a time, full screen.
-   Opens from the "present" button, or by clicking a slide with a mouse.
+   Opens from the "view as slides" button, or by clicking a slide with a mouse.
    Click, arrow keys, space and swipes move between slides; escape, "close"
    or the browser's back button return to the scrolling page at the slide you
-   stopped on. #present-07 opens at slide 7.
+   stopped on. #present-07 opens at slide 7. A chapter opener's slide is hidden
+   on the page (its text is written out there), so closing on one returns to
+   that chapter's heading instead.
    Without JavaScript the page stays a plain scrolling list. */
 (function () {
   var figures = Array.prototype.slice.call(document.querySelectorAll(".slide"));
@@ -115,14 +117,25 @@
     if (main) main.inert = false;
     document.documentElement.classList.remove("is-presenting");
     var figure = slides[current].figure;
-    history.replaceState(null, "", "#" + figure.id);
+    var target = figure;
+    var block = "center";
+    if (figure.hidden) {
+      var chapter = figure.closest(".chapter");
+      var heading = chapter && chapter.querySelector(":scope > .heading");
+      if (heading) {
+        heading.tabIndex = -1;
+        target = heading;
+        block = "start";
+      }
+    }
+    history.replaceState(null, "", "#" + target.id);
     var exiting = document.fullscreenElement ? document.exitFullscreen() : null;
     // leaving full screen restores the old scroll position and refuses focus
     // until it has ended, so scroll and focus only after that
     Promise.resolve(exiting).catch(function () {}).then(function () {
       requestAnimationFrame(function () {
-        figure.scrollIntoView({ block: "center" });
-        figure.focus({ preventScroll: true });
+        target.scrollIntoView({ block: block });
+        target.focus({ preventScroll: true });
       });
     });
   }
