@@ -32,6 +32,11 @@ Run it from an agent session that has the Figma MCP server. The deck is only rea
 4. `python3 scripts/portfolio/build.py build manifest.json --png-dir png` (add `--all` after a full
    export). To mirror a different deck, export every slide and add `--switch-deck --all`. It encodes WebP at 960, 1440 and 1920 px, writes `portfolio/index.html` and
    `portfolio/slides.json`, deletes images no slide uses any more, and prints the page weight.
+   The deck's cover shows Alex's HKU student number, which stays off the public page. `build.py`
+   strips it from the page text (`REDACT`), but the image needs a web-only export: whenever the cover
+   (`62:6`) has to be exported, clone it with `use_figma`, mark the clone skipped, delete the
+   "student number" line in the clone, export the clone as `png/62-6.png`, then delete the clone.
+   Never edit the cover itself; the deck stays as submitted.
 5. Run step 1 again. If any fingerprint changed during the export, repeat steps 2 to 4.
 6. If the build names slides with no description, add them to `alt.json`. Check the page locally
    (`python3 .claude/serve.py`, then http://127.0.0.1:4173/portfolio/), then commit and push.

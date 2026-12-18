@@ -1,7 +1,7 @@
 {
  "fileKey": "FW8revjFzUSg2pZ1736Wnz",
  "readAt": "2026-12-18T13:40:18.992Z",
- "builtAt": "2026-12-18T13:45:25+00:00",
+ "builtAt": "2026-12-18T13:57:41+00:00",
  "skipped": [
   {
    "index": 60,
@@ -37,26 +37,26 @@
     "hku fine art portfolio"
    ],
    "captions": [
-    "alex markin\nstudent number: 3077545\ndec 2026\n\nweb version: alex-markin.com/portfolio"
+    "alex markin\ndec 2026\n\nweb version: alex-markin.com/portfolio"
    ],
    "body": [],
-   "alt": "hku fine art portfolio; alex markin student number: 3077545 dec 2026 web version: alex-markin.com/portfolio: a blurred figure behind rain-covered glass in red light",
+   "alt": "hku fine art portfolio; alex markin dec 2026 web version: alex-markin.com/portfolio: a blurred figure behind rain-covered glass in red light",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/62-6-bc501e00-960.webp",
-     "bytes": 72396
+     "bytes": 70716
     },
     {
      "width": 1440,
      "path": "portfolio/img/62-6-bc501e00-1440.webp",
-     "bytes": 129002
+     "bytes": 127252
     },
     {
      "width": 1920,
      "path": "portfolio/img/62-6-bc501e00-1920.webp",
-     "bytes": 268568
+     "bytes": 266032
     }
    ],
    "still": null

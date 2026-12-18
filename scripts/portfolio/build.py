@@ -44,6 +44,10 @@ ALT = Path(__file__).with_name("alt.json")
 WIDTHS = (960, 1440, 1920)
 WEBP_QUALITY = "82"
 # content width: 100vw minus page padding, capped by the 1100px page shell
+# text in the deck that stays off the public page (the HKU deck's cover carries the
+# student number). the cover image itself comes from a web-only export, see README.
+REDACT = [re.compile(r"^student number: *\d+\n?", re.M)]
+
 SIZES = "(max-width: 640px) calc(100vw - 48px), (max-width: 1100px) calc(100vw - 96px), 1004px"
 LONG_TEXT = 300  # characters of body text before a slide gets a readable text block
 
@@ -74,7 +78,16 @@ def load_manifest(path):
         for key in ("id", "index", "skipped", "fingerprint", "width", "height"):
             if key not in s:
                 sys.exit(f"manifest slide is missing {key!r}: {s}")
+        for key in ("titles", "captions", "body"):
+            if key in s:
+                s[key] = [t for t in (redact(t) for t in s[key]) if t.strip()]
     return data, slides
+
+
+def redact(text):
+    for pattern in REDACT:
+        text = pattern.sub("", text)
+    return text
 
 
 def load_state():
