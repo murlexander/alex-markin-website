@@ -447,7 +447,11 @@ def cmd_build(args):
     file_key = meta.get("fileKey") if isinstance(meta, dict) else None
     old_key = json.loads(STATE.read_text()).get("fileKey") if STATE.exists() else None
     if file_key and old_key and file_key != old_key:
-        sys.exit(f"manifest is from figma file {file_key}, but the page was built from {old_key}")
+        if not args.switch_deck:
+            sys.exit(f"manifest is from figma file {file_key}, but the page was built from {old_key}; "
+                     "pass --switch-deck --all to rebuild from the new deck")
+        if not args.all:
+            sys.exit("--switch-deck needs --all: every slide must be exported from the new deck")
 
     visible = [dict(s) for s in slides if not s["skipped"]]
     if not visible:
@@ -535,6 +539,7 @@ def main():
     build.add_argument("manifest")
     build.add_argument("--png-dir", help="folder of <node-id>.png exports, e.g. 62-6.png")
     build.add_argument("--all", action="store_true", help="re-encode every slide from --png-dir")
+    build.add_argument("--switch-deck", action="store_true", help="accept a manifest from a different figma file (needs --all)")
     args = p.parse_args()
     {"plan": cmd_plan, "build": cmd_build}[args.cmd](args)
 
