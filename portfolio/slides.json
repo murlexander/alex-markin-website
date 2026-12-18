@@ -1,7 +1,7 @@
 {
  "fileKey": "FW8revjFzUSg2pZ1736Wnz",
  "readAt": "2026-12-18T13:40:18.992Z",
- "builtAt": "2026-12-18T13:58:01+00:00",
+ "builtAt": "2026-12-18T14:29:34+00:00",
  "skipped": [
   {
    "index": 60,
@@ -24,6 +24,12 @@
    "id": "38:52"
   }
  ],
+ "dropped": [
+  {
+   "index": 2,
+   "id": "2007:6"
+  }
+ ],
  "slides": [
   {
    "index": 1,
@@ -33,255 +39,217 @@
    "width": 1920,
    "height": 1080,
    "heading": null,
+   "opener": null,
    "titles": [
     "hku fine art portfolio"
    ],
    "captions": [
-    "alex markin\ndec 2026\n\nweb version: alex-markin.com/portfolio"
+    "alex markin\ndec 2026"
    ],
    "body": [],
-   "alt": "hku fine art portfolio; alex markin dec 2026 web version: alex-markin.com/portfolio: a blurred figure behind rain-covered glass in red light",
+   "alt": "hku fine art portfolio; alex markin dec 2026: a blurred figure behind rain-covered glass in red light",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/62-6-bc501e00-960.webp",
-     "bytes": 70716
+     "bytes": 68790
     },
     {
      "width": 1440,
      "path": "portfolio/img/62-6-bc501e00-1440.webp",
-     "bytes": 127252
+     "bytes": 120300
     },
     {
      "width": 1920,
      "path": "portfolio/img/62-6-bc501e00-1920.webp",
-     "bytes": 266032
-    }
-   ],
-   "still": null
-  },
-  {
-   "index": 2,
-   "position": 2,
-   "id": "2007:6",
-   "fingerprint": "d9f7e4ce",
-   "width": 1920,
-   "height": 1080,
-   "heading": "contents",
-   "titles": [
-    "contents"
-   ],
-   "captions": [],
-   "body": [
-    "about\nphotography\nabstraction\nmixed and political art\npainting and drawing\ndigital experiments\ncv · 3\n4\n24\n34\n38\n54\n59",
-    "2"
-   ],
-   "alt": "about photography abstraction mixed and political art painting and drawing digital experiments cv · 3 4 24 34 38 54 59; 2",
-   "gifs": [],
-   "files": [
-    {
-     "width": 960,
-     "path": "portfolio/img/2007-6-d9f7e4ce-960.webp",
-     "bytes": 5962
-    },
-    {
-     "width": 1440,
-     "path": "portfolio/img/2007-6-d9f7e4ce-1440.webp",
-     "bytes": 10324
-    },
-    {
-     "width": 1920,
-     "path": "portfolio/img/2007-6-d9f7e4ce-1920.webp",
-     "bytes": 15810
+     "bytes": 258060
     }
    ],
    "still": null
   },
   {
    "index": 3,
-   "position": 3,
+   "position": 2,
    "id": "2085:7",
    "fingerprint": "75e6045e",
    "width": 1920,
    "height": 1080,
    "heading": "about",
+   "opener": true,
    "titles": [
     "about"
    ],
    "captions": [],
    "body": [
-    "alex, born in moscow into a russian-bulgarian family, living in denmark since 2024\n\nmost of my work starts with photography. i photograph and gather long archives of images, then paint, draw, print or code over them until it stops looking automatic and you see it as if for the first time\n\ngerhard richter said “in painting, thinking is painting.” that is how i work",
-    "3"
+    "alex, born in moscow into a russian-bulgarian family, living in denmark since 2024\n\nmost of my work starts with photography. i photograph and gather long archives of images, then paint, draw, print or code over them until it stops looking automatic and you see it as if for the first time\n\ngerhard richter said “in painting, thinking is painting.” that is how i work"
    ],
-   "alt": "",
+   "alt": "about: alex, born in moscow into a russian-bulgarian family, living in denmark since 2024 most of my work starts with photography. i photograph and gather long archives of images, then paint, draw, print or code over them until it stops looking automatic and you see it as if for the first time gerhard richter said “in painting, thinking is painting.” that is how i work",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/2085-7-75e6045e-960.webp",
-     "bytes": 14048
+     "bytes": 14014
     },
     {
      "width": 1440,
      "path": "portfolio/img/2085-7-75e6045e-1440.webp",
-     "bytes": 23272
+     "bytes": 23236
     },
     {
      "width": 1920,
      "path": "portfolio/img/2085-7-75e6045e-1920.webp",
-     "bytes": 35814
+     "bytes": 35742
     }
    ],
    "still": null
   },
   {
    "index": 4,
-   "position": 4,
+   "position": 3,
    "id": "64:172",
    "fingerprint": "342a7224",
    "width": 1920,
    "height": 1080,
    "heading": "the self in the world, 2026",
+   "opener": null,
    "titles": [
     "the self in the world, 2026"
    ],
    "captions": [],
-   "body": [
-    "4"
-   ],
-   "alt": "4: six black-and-white photographs of the photographer reflected in shop windows, train doors, a mirror and a hand mirror",
+   "body": [],
+   "alt": "six black-and-white photographs of the photographer reflected in shop windows, train doors, a mirror and a hand mirror",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/64-172-342a7224-960.webp",
-     "bytes": 49618
+     "bytes": 49590
     },
     {
      "width": 1440,
      "path": "portfolio/img/64-172-342a7224-1440.webp",
-     "bytes": 80882
+     "bytes": 80850
     },
     {
      "width": 1920,
      "path": "portfolio/img/64-172-342a7224-1920.webp",
-     "bytes": 130316
+     "bytes": 130242
     }
    ],
    "still": null
   },
   {
    "index": 5,
-   "position": 5,
+   "position": 4,
    "id": "62:10",
    "fingerprint": "457102a3",
    "width": 1920,
    "height": 1080,
    "heading": null,
+   "opener": null,
    "titles": [],
    "captions": [],
    "body": [
-    "after moving to denmark in 2024 i struggled with derealization, so i started photographing myself to say “i am here”: in mirrors, windows, reflections\n\nphotography is also my way of seeing and being attentive to the world",
-    "5"
+    "after moving to denmark in 2024 i struggled with derealization, so i started photographing myself to say “i am here”: in mirrors, windows, reflections\n\nphotography is also my way of seeing and being attentive to the world"
    ],
-   "alt": "after moving to denmark in 2024 i struggled with derealization, so i started photographing myself to say “i am here”: in mirrors, windows, reflections photography is also my way of seeing and being attentive to the world; 5: black-and-white photograph of the photographer reflected in a train window above empty seats, holding up a camera",
+   "alt": "after moving to denmark in 2024 i struggled with derealization, so i started photographing myself to say “i am here”: in mirrors, windows, reflections photography is also my way of seeing and being attentive to the world: black-and-white photograph of the photographer reflected in a train window above empty seats, holding up a camera",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/62-10-457102a3-960.webp",
-     "bytes": 24344
+     "bytes": 24592
     },
     {
      "width": 1440,
      "path": "portfolio/img/62-10-457102a3-1440.webp",
-     "bytes": 39284
+     "bytes": 39246
     },
     {
      "width": 1920,
      "path": "portfolio/img/62-10-457102a3-1920.webp",
-     "bytes": 60210
+     "bytes": 60136
     }
    ],
    "still": null
   },
   {
    "index": 6,
-   "position": 6,
+   "position": 5,
    "id": "72:508",
    "fingerprint": "d424edd8",
    "width": 1920,
    "height": 1080,
    "heading": null,
+   "opener": null,
    "titles": [],
    "captions": [],
-   "body": [
-    "6"
-   ],
-   "alt": "6: black-and-white photograph of hands holding a camera, seen through raindrops on glass",
+   "body": [],
+   "alt": "black-and-white photograph of hands holding a camera, seen through raindrops on glass",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/72-508-d424edd8-960.webp",
-     "bytes": 32734
+     "bytes": 32698
     },
     {
      "width": 1440,
      "path": "portfolio/img/72-508-d424edd8-1440.webp",
-     "bytes": 56850
+     "bytes": 56802
     },
     {
      "width": 1920,
      "path": "portfolio/img/72-508-d424edd8-1920.webp",
-     "bytes": 141472
+     "bytes": 141392
     }
    ],
    "still": null
   },
   {
    "index": 7,
-   "position": 7,
+   "position": 6,
    "id": "72:491",
    "fingerprint": "d635ba3c",
    "width": 1920,
    "height": 1080,
    "heading": null,
+   "opener": null,
    "titles": [],
    "captions": [],
-   "body": [
-    "7"
-   ],
-   "alt": "7: six black-and-white self-portraits in convex mirrors, fisheye reflections and a curved chrome sculpture",
+   "body": [],
+   "alt": "six black-and-white self-portraits in convex mirrors, fisheye reflections and a curved chrome sculpture",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/72-491-d635ba3c-960.webp",
-     "bytes": 60014
+     "bytes": 58396
     },
     {
      "width": 1440,
      "path": "portfolio/img/72-491-d635ba3c-1440.webp",
-     "bytes": 98946
+     "bytes": 98914
     },
     {
      "width": 1920,
      "path": "portfolio/img/72-491-d635ba3c-1920.webp",
-     "bytes": 176780
+     "bytes": 176714
     }
    ],
    "still": null
   },
   {
    "index": 8,
-   "position": 8,
+   "position": 7,
    "id": "37:595",
    "fingerprint": "4dd70e32",
    "width": 1920,
    "height": 1080,
    "heading": "reference:\nlee friedlander",
+   "opener": null,
    "titles": [
     "reference:\nlee friedlander",
     "melissa auf der maur"
@@ -289,45 +257,44 @@
    "captions": [],
    "body": [
     "his street self-portraits started my own. human and positive self-awareness in the world",
-    "my ’90s rock photographs –\nphotography as means of reflecting on ever-changing space and self. also her framing made me look for more complex and embedded compositions",
-    "8"
+    "my ’90s rock photographs –\nphotography as means of reflecting on ever-changing space and self. also her framing made me look for more complex and embedded compositions"
    ],
-   "alt": "melissa auf der maur; his street self-portraits started my own. human and positive self-awareness in the world; my ’90s rock photographs – photography as means of reflecting on ever-changing space and self. also her framing made me look for more complex and embedded compositions; 8: reference works: self-portraits in mirrors and shop windows",
+   "alt": "melissa auf der maur; his street self-portraits started my own. human and positive self-awareness in the world; my ’90s rock photographs – photography as means of reflecting on ever-changing space and self. also her framing made me look for more complex and embedded compositions: reference works: self-portraits in mirrors and shop windows",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/37-595-4dd70e32-960.webp",
-     "bytes": 46784
+     "bytes": 46864
     },
     {
      "width": 1440,
      "path": "portfolio/img/37-595-4dd70e32-1440.webp",
-     "bytes": 77568
+     "bytes": 77522
     },
     {
      "width": 1920,
      "path": "portfolio/img/37-595-4dd70e32-1920.webp",
-     "bytes": 127266
+     "bytes": 127188
     }
    ],
    "still": null
   },
   {
    "index": 9,
-   "position": 9,
+   "position": 8,
    "id": "38:55",
    "fingerprint": "d068a850",
    "width": 1920,
    "height": 1080,
    "heading": "photo project “longing,” 2025",
+   "opener": null,
    "titles": [
     "photo project “longing,” 2025"
    ],
    "captions": [],
    "body": [
-    "writing and doodling... developing a thought\n\nare they gone for good? or is this the very beginning?\n\nfor months, the connection with a person dear to me had been in a blur. i was experiencing an immense loneliness; half avoiding, half clinging to everyone, i was stuck in a limbo of not belonging here and longing for some far-away there. the edge between the murky reality and the dream of belonging, being with them, evaporated\n\non those sleepless nights walking in a damp danish late-autumn, i felt an odd emotional proximity to water. the rain, the sea, the moisture on my jacket felt like a truer manifestation of myself than my own body. the water’s fluidity allows it to give no definite answer – ebbing and flowing forever in the liminal state\n\ni would set the shutter speed longer and longer trying to observe carefully – is there something the water could tell me about myself?",
-    "9"
+    "writing and doodling... developing a thought\n\nare they gone for good? or is this the very beginning?\n\nfor months, the connection with a person dear to me had been in a blur. i was experiencing an immense loneliness; half avoiding, half clinging to everyone, i was stuck in a limbo of not belonging here and longing for some far-away there. the edge between the murky reality and the dream of belonging, being with them, evaporated\n\non those sleepless nights walking in a damp danish late-autumn, i felt an odd emotional proximity to water. the rain, the sea, the moisture on my jacket felt like a truer manifestation of myself than my own body. the water’s fluidity allows it to give no definite answer – ebbing and flowing forever in the liminal state\n\ni would set the shutter speed longer and longer trying to observe carefully – is there something the water could tell me about myself?"
    ],
    "alt": "a handwritten shot list with thumbnail sketches, long-exposure photographs of a pier, bare branches and wet stones at night, and the essay text (text below)",
    "gifs": [],
@@ -335,212 +302,209 @@
     {
      "width": 960,
      "path": "portfolio/img/38-55-d068a850-960.webp",
-     "bytes": 72568
+     "bytes": 72540
     },
     {
      "width": 1440,
      "path": "portfolio/img/38-55-d068a850-1440.webp",
-     "bytes": 119364
+     "bytes": 119322
     },
     {
      "width": 1920,
      "path": "portfolio/img/38-55-d068a850-1920.webp",
-     "bytes": 187008
+     "bytes": 186940
     }
    ],
    "still": null
   },
   {
    "index": 10,
-   "position": 10,
+   "position": 9,
    "id": "62:29",
    "fingerprint": "362fd6f7",
    "width": 1920,
    "height": 1080,
    "heading": "“longing”",
+   "opener": null,
    "titles": [
     "“longing”"
    ],
    "captions": [],
    "body": [
-    "display test for five prints. longing, 2025. long exposures at night in nyborg. also published here",
-    "10"
+    "display test for five prints. longing, 2025. long exposures at night in nyborg. also published here"
    ],
-   "alt": "display test for five prints. longing, 2025. long exposures at night in nyborg. also published here; 10: five long-exposure night photographs of water, stones, rain and a jetty, printed and laid out in a row",
+   "alt": "display test for five prints. longing, 2025. long exposures at night in nyborg. also published here: five long-exposure night photographs of water, stones, rain and a jetty, printed and laid out in a row",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/62-29-362fd6f7-960.webp",
-     "bytes": 32244
+     "bytes": 32192
     },
     {
      "width": 1440,
      "path": "portfolio/img/62-29-362fd6f7-1440.webp",
-     "bytes": 60424
+     "bytes": 60348
     },
     {
      "width": 1920,
      "path": "portfolio/img/62-29-362fd6f7-1920.webp",
-     "bytes": 108932
+     "bytes": 108816
     }
    ],
    "still": null
   },
   {
    "index": 11,
-   "position": 11,
+   "position": 10,
    "id": "37:4",
    "fingerprint": "906401f2",
    "width": 1920,
    "height": 1080,
    "heading": "portraits, 2026",
+   "opener": null,
    "titles": [
     "portraits, 2026"
    ],
    "captions": [],
-   "body": [
-    "11"
-   ],
-   "alt": "11: four colour portraits: three young people and a man looking up",
+   "body": [],
+   "alt": "four colour portraits: three young people and a man looking up",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/37-4-906401f2-960.webp",
-     "bytes": 28678
+     "bytes": 28662
     },
     {
      "width": 1440,
      "path": "portfolio/img/37-4-906401f2-1440.webp",
-     "bytes": 48068
+     "bytes": 47960
     },
     {
      "width": 1920,
      "path": "portfolio/img/37-4-906401f2-1920.webp",
-     "bytes": 78266
+     "bytes": 78288
     }
    ],
    "still": null
   },
   {
    "index": 12,
-   "position": 12,
+   "position": 11,
    "id": "122:299",
    "fingerprint": "d87f5a31",
    "width": 1920,
    "height": 1080,
    "heading": null,
+   "opener": null,
    "titles": [],
    "captions": [],
-   "body": [
-    "12"
-   ],
-   "alt": "12: two colour photographs: a person in a red-curtained room behind dj equipment, and a woman in a long coat at dusk",
+   "body": [],
+   "alt": "two colour photographs: a person in a red-curtained room behind dj equipment, and a woman in a long coat at dusk",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/122-299-d87f5a31-960.webp",
-     "bytes": 17162
+     "bytes": 17102
     },
     {
      "width": 1440,
      "path": "portfolio/img/122-299-d87f5a31-1440.webp",
-     "bytes": 29954
+     "bytes": 29878
     },
     {
      "width": 1920,
      "path": "portfolio/img/122-299-d87f5a31-1920.webp",
-     "bytes": 47012
+     "bytes": 46888
     }
    ],
    "still": null
   },
   {
    "index": 13,
-   "position": 13,
+   "position": 12,
    "id": "122:288",
    "fingerprint": "cea02265",
    "width": 1920,
    "height": 1080,
    "heading": null,
+   "opener": null,
    "titles": [],
    "captions": [],
-   "body": [
-    "13"
-   ],
-   "alt": "13: colour portrait of a red-haired girl with freckles and a long earring, sitting on a patterned sofa",
+   "body": [],
+   "alt": "colour portrait of a red-haired girl with freckles and a long earring, sitting on a patterned sofa",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/122-288-cea02265-960.webp",
-     "bytes": 20092
+     "bytes": 20036
     },
     {
      "width": 1440,
      "path": "portfolio/img/122-288-cea02265-1440.webp",
-     "bytes": 35418
+     "bytes": 35338
     },
     {
      "width": 1920,
      "path": "portfolio/img/122-288-cea02265-1920.webp",
-     "bytes": 68888
+     "bytes": 68754
     }
    ],
    "still": null
   },
   {
    "index": 14,
-   "position": 14,
+   "position": 13,
    "id": "122:263",
    "fingerprint": "36171634",
    "width": 1920,
    "height": 1080,
    "heading": null,
+   "opener": null,
    "titles": [],
    "captions": [],
    "body": [
-    "portrait of my mother during yet another move",
-    "14"
+    "portrait of my mother during yet another move"
    ],
-   "alt": "portrait of my mother during yet another move; 14: colour photograph of a woman on the phone in a hotel armchair beside a bed",
+   "alt": "portrait of my mother during yet another move: colour photograph of a woman on the phone in a hotel armchair beside a bed",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/122-263-36171634-960.webp",
-     "bytes": 22166
+     "bytes": 22112
     },
     {
      "width": 1440,
      "path": "portfolio/img/122-263-36171634-1440.webp",
-     "bytes": 41164
+     "bytes": 41088
     },
     {
      "width": 1920,
      "path": "portfolio/img/122-263-36171634-1920.webp",
-     "bytes": 73648
+     "bytes": 73526
     }
    ],
    "still": null
   },
   {
    "index": 15,
-   "position": 15,
+   "position": 14,
    "id": "62:97",
    "fingerprint": "1dc1b2f3",
    "width": 1920,
    "height": 1080,
    "heading": "photo project “(up)rooted,” greece, 2023",
+   "opener": null,
    "titles": [
     "photo project “(up)rooted,” greece, 2023"
    ],
    "captions": [],
    "body": [
-    "i hate heat. it gets all over you. there’s no escape; you’re trapped\n\nwhatever plans i had that summer – they’d be spoiled. i suddenly left russia for bulgaria – from one no-home to the other. then my mum decided we should go visit her father who was staying at a small greek marine town at the time\n\ni hate sea. it blatantly wields all its might over you, suppressing\n\nthere, in northern greece lived our ancestors – trapped and suppressed by an imperial rule and having to flee eventually. my mum, who meticulously gathers each droplet of information she finds about our family’s roots, she “feels the influence” of the places where our ancestors lived\n\nthey faced the same sultriness, the same sea, the same sun that burns my pale skin. i don’t look like my mother – with her brunette hair, copper skin, and strong build – i’m frail, sensitive, white as chalk. i felt alien having nothing in common with this greek province i was seeing for the first time\n\ngetting tired of the family weight and arguments with my mum, i’d get out once the sun goes down. with my camera in hands, i distance from the repelling reality, yet found a means of making peace with it",
-    "15"
+    "i hate heat. it gets all over you. there’s no escape; you’re trapped\n\nwhatever plans i had that summer – they’d be spoiled. i suddenly left russia for bulgaria – from one no-home to the other. then my mum decided we should go visit her father who was staying at a small greek marine town at the time\n\ni hate sea. it blatantly wields all its might over you, suppressing\n\nthere, in northern greece lived our ancestors – trapped and suppressed by an imperial rule and having to flee eventually. my mum, who meticulously gathers each droplet of information she finds about our family’s roots, she “feels the influence” of the places where our ancestors lived\n\nthey faced the same sultriness, the same sea, the same sun that burns my pale skin. i don’t look like my mother – with her brunette hair, copper skin, and strong build – i’m frail, sensitive, white as chalk. i felt alien having nothing in common with this greek province i was seeing for the first time\n\ngetting tired of the family weight and arguments with my mum, i’d get out once the sun goes down. with my camera in hands, i distance from the repelling reality, yet found a means of making peace with it"
    ],
    "alt": "photographs of a taverna sign, a boat in a harbour at dusk and moored boats, with the essay text (text below)",
    "gifs": [],
@@ -548,746 +512,736 @@
     {
      "width": 960,
      "path": "portfolio/img/62-97-1dc1b2f3-960.webp",
-     "bytes": 89428
+     "bytes": 89376
     },
     {
      "width": 1440,
      "path": "portfolio/img/62-97-1dc1b2f3-1440.webp",
-     "bytes": 149584
+     "bytes": 149510
     },
     {
      "width": 1920,
      "path": "portfolio/img/62-97-1dc1b2f3-1920.webp",
-     "bytes": 254098
+     "bytes": 253984
     }
    ],
    "still": null
   },
   {
    "index": 16,
-   "position": 16,
+   "position": 15,
    "id": "91:38",
    "fingerprint": "4201cffd",
    "width": 1920,
    "height": 1080,
    "heading": null,
+   "opener": null,
    "titles": [],
    "captions": [],
-   "body": [
-    "16"
-   ],
-   "alt": "16: six colour photographs from greece: a blue chapel dome and bell, an island seen over a balustrade, a lit coastline at night, a candle-lit figure, a concrete shell framing the sea, and sunset over mountains",
+   "body": [],
+   "alt": "six colour photographs from greece: a blue chapel dome and bell, an island seen over a balustrade, a lit coastline at night, a candle-lit figure, a concrete shell framing the sea, and sunset over mountains",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/91-38-4201cffd-960.webp",
-     "bytes": 47094
+     "bytes": 47020
     },
     {
      "width": 1440,
      "path": "portfolio/img/91-38-4201cffd-1440.webp",
-     "bytes": 86038
+     "bytes": 85970
     },
     {
      "width": 1920,
      "path": "portfolio/img/91-38-4201cffd-1920.webp",
-     "bytes": 208668
+     "bytes": 208790
     }
    ],
    "still": null
   },
   {
    "index": 17,
-   "position": 17,
+   "position": 16,
    "id": "91:29",
    "fingerprint": "aa9e612b",
    "width": 1920,
    "height": 1080,
    "heading": null,
+   "opener": null,
    "titles": [],
    "captions": [],
-   "body": [
-    "17"
-   ],
-   "alt": "17: colour photograph of a beach at dusk with thatched umbrellas, sun loungers and a swimmer",
+   "body": [],
+   "alt": "colour photograph of a beach at dusk with thatched umbrellas, sun loungers and a swimmer",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/91-29-aa9e612b-960.webp",
-     "bytes": 64048
+     "bytes": 63990
     },
     {
      "width": 1440,
      "path": "portfolio/img/91-29-aa9e612b-1440.webp",
-     "bytes": 128850
+     "bytes": 128774
     },
     {
      "width": 1920,
      "path": "portfolio/img/91-29-aa9e612b-1920.webp",
-     "bytes": 297764
+     "bytes": 297640
     }
    ],
    "still": null
   },
   {
    "index": 18,
-   "position": 18,
+   "position": 17,
    "id": "2009:7",
    "fingerprint": "c069bb87",
    "width": 1920,
    "height": 1080,
    "heading": null,
+   "opener": null,
    "titles": [],
    "captions": [],
-   "body": [
-    "18"
-   ],
-   "alt": "18: colour photograph of mountains at dusk above a dark valley with street lights",
+   "body": [],
+   "alt": "colour photograph of mountains at dusk above a dark valley with street lights",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/2009-7-c069bb87-960.webp",
-     "bytes": 24602
+     "bytes": 25920
     },
     {
      "width": 1440,
      "path": "portfolio/img/2009-7-c069bb87-1440.webp",
-     "bytes": 50902
+     "bytes": 50814
     },
     {
      "width": 1920,
      "path": "portfolio/img/2009-7-c069bb87-1920.webp",
-     "bytes": 118438
+     "bytes": 118286
     }
    ],
    "still": null
   },
   {
    "index": 19,
-   "position": 19,
+   "position": 18,
    "id": "40:111",
    "fingerprint": "b49a82fd",
    "width": 1920,
    "height": 1080,
    "heading": "body, sex & gender, 2026",
+   "opener": null,
    "titles": [
     "body, sex & gender, 2026"
    ],
    "captions": [],
-   "body": [
-    "19"
-   ],
-   "alt": "19: four photographs of a bare back lit by red and blue patterned light",
+   "body": [],
+   "alt": "four photographs of a bare back lit by red and blue patterned light",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/40-111-b49a82fd-960.webp",
-     "bytes": 15620
+     "bytes": 15568
     },
     {
      "width": 1440,
      "path": "portfolio/img/40-111-b49a82fd-1440.webp",
-     "bytes": 27044
+     "bytes": 26972
     },
     {
      "width": 1920,
      "path": "portfolio/img/40-111-b49a82fd-1920.webp",
-     "bytes": 41814
+     "bytes": 41706
     }
    ],
    "still": null
   },
   {
    "index": 20,
-   "position": 20,
+   "position": 19,
    "id": "122:186",
    "fingerprint": "1988682b",
    "width": 1920,
    "height": 1080,
    "heading": null,
+   "opener": null,
    "titles": [],
    "captions": [],
    "body": [
-    "i see the body as material with own plasticity, the same source of pattern and form as everything else i photograph",
-    "20"
+    "i see the body as material with own plasticity, the same source of pattern and form as everything else i photograph"
    ],
-   "alt": "i see the body as material with own plasticity, the same source of pattern and form as everything else i photograph; 20: four black-and-white photographs of bodies: folded legs, a seated torso and close-ups of skin",
+   "alt": "i see the body as material with own plasticity, the same source of pattern and form as everything else i photograph: four black-and-white photographs of bodies: folded legs, a seated torso and close-ups of skin",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/122-186-1988682b-960.webp",
-     "bytes": 14100
+     "bytes": 14044
     },
     {
      "width": 1440,
      "path": "portfolio/img/122-186-1988682b-1440.webp",
-     "bytes": 24616
+     "bytes": 24568
     },
     {
      "width": 1920,
      "path": "portfolio/img/122-186-1988682b-1920.webp",
-     "bytes": 37600
+     "bytes": 37392
     }
    ],
    "still": null
   },
   {
    "index": 21,
-   "position": 21,
+   "position": 20,
    "id": "122:203",
    "fingerprint": "920bfb53",
    "width": 1920,
    "height": 1080,
    "heading": null,
+   "opener": null,
    "titles": [],
    "captions": [],
    "body": [
-    "photography as self-exploration: who am i?...",
-    "21"
+    "photography as self-exploration: who am i?..."
    ],
-   "alt": "photography as self-exploration: who am i?...; 21: four black-and-white photographs: a face with glasses and dark lips, a shoulder, a nude figure on a bed beside a mirror, and a room seen through a doorway",
+   "alt": "photography as self-exploration: who am i?...: four black-and-white photographs: a face with glasses and dark lips, a shoulder, a nude figure on a bed beside a mirror, and a room seen through a doorway",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/122-203-920bfb53-960.webp",
-     "bytes": 15124
+     "bytes": 15102
     },
     {
      "width": 1440,
      "path": "portfolio/img/122-203-920bfb53-1440.webp",
-     "bytes": 25748
+     "bytes": 25624
     },
     {
      "width": 1920,
      "path": "portfolio/img/122-203-920bfb53-1920.webp",
-     "bytes": 44296
+     "bytes": 44002
     }
    ],
    "still": null
   },
   {
    "index": 22,
-   "position": 22,
+   "position": 21,
    "id": "122:159",
    "fingerprint": "b0e3a0f8",
    "width": 1920,
    "height": 1080,
    "heading": null,
+   "opener": null,
    "titles": [],
    "captions": [],
-   "body": [
-    "22"
-   ],
-   "alt": "22: six black-and-white images in a grid: a spider, backs and shoulders, branching veins and liquid metal",
+   "body": [],
+   "alt": "six black-and-white images in a grid: a spider, backs and shoulders, branching veins and liquid metal",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/122-159-b0e3a0f8-960.webp",
-     "bytes": 14824
+     "bytes": 14768
     },
     {
      "width": 1440,
      "path": "portfolio/img/122-159-b0e3a0f8-1440.webp",
-     "bytes": 23298
+     "bytes": 23224
     },
     {
      "width": 1920,
      "path": "portfolio/img/122-159-b0e3a0f8-1920.webp",
-     "bytes": 37866
+     "bytes": 37740
     }
    ],
    "still": null
   },
   {
    "index": 23,
-   "position": 23,
+   "position": 22,
    "id": "58:156",
    "fingerprint": "7f4e3da4",
    "width": 1920,
    "height": 1080,
    "heading": "diary, 2026",
+   "opener": null,
    "titles": [
     "diary, 2026"
    ],
    "captions": [],
    "body": [
-    "august 2026: one day = one frame, printed and annotated notes",
-    "23"
+    "august 2026: one day = one frame, printed and annotated notes"
    ],
-   "alt": "august 2026: one day = one frame, printed and annotated notes; 23: three visual diary spreads with instant photos, handwriting, a boarding pass, pressed seeds and scribbled drawings",
+   "alt": "august 2026: one day = one frame, printed and annotated notes: three visual diary spreads with instant photos, handwriting, a boarding pass, pressed seeds and scribbled drawings",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/58-156-7f4e3da4-960.webp",
-     "bytes": 72682
+     "bytes": 72622
     },
     {
      "width": 1440,
      "path": "portfolio/img/58-156-7f4e3da4-1440.webp",
-     "bytes": 123182
+     "bytes": 123100
     },
     {
      "width": 1920,
      "path": "portfolio/img/58-156-7f4e3da4-1920.webp",
-     "bytes": 201778
+     "bytes": 201652
     }
    ],
    "still": null
   },
   {
    "index": 24,
-   "position": 24,
+   "position": 23,
    "id": "2007:20",
    "fingerprint": "4bf2a513",
    "width": 1920,
    "height": 1080,
    "heading": "abstraction",
+   "opener": true,
    "titles": [
     "abstraction"
    ],
    "captions": [],
    "body": [
-    "everything is a pattern. i wondered how far can a picture of sth real go before it stops showing anything?\n\n“if you look at the leaves, if you look at the pattern on the stone, if you look at the structure of the cell, if you look at the structure of the galaxies – all of them … are also part of what you call that abstraction”\n–shirazeh houshiary",
-    "24"
+    "everything is a pattern. i wondered how far can a picture of sth real go before it stops showing anything?\n\n“if you look at the leaves, if you look at the pattern on the stone, if you look at the structure of the cell, if you look at the structure of the galaxies – all of them … are also part of what you call that abstraction”\n–shirazeh houshiary"
    ],
-   "alt": "",
+   "alt": "abstraction: everything is a pattern. i wondered how far can a picture of sth real go before it stops showing anything? “if you look at the leaves, if you look at the pattern on the stone, if you look at the structure of the cell, if you look at the structure of the galaxies – all of them … are also part of what you call that abstraction” –shirazeh houshiary",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/2007-20-4bf2a513-960.webp",
-     "bytes": 13328
+     "bytes": 13272
     },
     {
      "width": 1440,
      "path": "portfolio/img/2007-20-4bf2a513-1440.webp",
-     "bytes": 22412
+     "bytes": 22334
     },
     {
      "width": 1920,
      "path": "portfolio/img/2007-20-4bf2a513-1920.webp",
-     "bytes": 33524
+     "bytes": 33418
     }
    ],
    "still": null
   },
   {
    "index": 25,
-   "position": 25,
+   "position": 24,
    "id": "38:29",
    "fingerprint": "0fbdefa4",
    "width": 1920,
    "height": 1080,
    "heading": "abstract earth, 2026",
+   "opener": null,
    "titles": [
     "abstract earth, 2026"
    ],
    "captions": [],
-   "body": [
-    "25"
-   ],
-   "alt": "25: google earth screenshot of snow-covered himalayan ridges around namjagbarwa peak",
+   "body": [],
+   "alt": "google earth screenshot of snow-covered himalayan ridges around namjagbarwa peak",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/38-29-0fbdefa4-960.webp",
-     "bytes": 138054
+     "bytes": 137986
     },
     {
      "width": 1440,
      "path": "portfolio/img/38-29-0fbdefa4-1440.webp",
-     "bytes": 241512
+     "bytes": 241434
     },
     {
      "width": 1920,
      "path": "portfolio/img/38-29-0fbdefa4-1920.webp",
-     "bytes": 391132
+     "bytes": 391008
     }
    ],
    "still": null
   },
   {
    "index": 26,
-   "position": 26,
+   "position": 25,
    "id": "118:87",
    "fingerprint": "f41bafe2",
    "width": 1920,
    "height": 1080,
    "heading": "google earth screenshots",
+   "opener": null,
    "titles": [
     "google earth screenshots"
    ],
    "captions": [],
-   "body": [
-    "26"
-   ],
-   "alt": "26: fifteen satellite views of deserts, river deltas, fields and coastlines",
+   "body": [],
+   "alt": "fifteen satellite views of deserts, river deltas, fields and coastlines",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/118-87-f41bafe2-960.webp",
-     "bytes": 90434
+     "bytes": 90372
     },
     {
      "width": 1440,
      "path": "portfolio/img/118-87-f41bafe2-1440.webp",
-     "bytes": 158940
+     "bytes": 158852
     },
     {
      "width": 1920,
      "path": "portfolio/img/118-87-f41bafe2-1920.webp",
-     "bytes": 311358
+     "bytes": 311222
     }
    ],
    "still": null
   },
   {
    "index": 27,
-   "position": 27,
+   "position": 26,
    "id": "2020:12",
    "fingerprint": "39004016",
    "width": 1920,
    "height": 1080,
    "heading": "earth patterns, process",
+   "opener": null,
    "titles": [
     "earth patterns, process"
    ],
    "captions": [],
    "body": [
-    "a google earth screenshot, two tiles in progress on the floor, a finished tile\ni collect the screenshots the way richter collected photographs for his atlas: as material to paint from",
-    "27"
+    "a google earth screenshot, two tiles in progress on the floor, a finished tile\ni collect the screenshots the way richter collected photographs for his atlas: as material to paint from"
    ],
-   "alt": "a google earth screenshot, two tiles in progress on the floor, a finished tile i collect the screenshots the way richter collected photographs for his atlas: as material to paint from; 27",
+   "alt": "a google earth screenshot, two tiles in progress on the floor, a finished tile i collect the screenshots the way richter collected photographs for his atlas: as material to paint from",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/2020-12-39004016-960.webp",
-     "bytes": 67694
+     "bytes": 67638
     },
     {
      "width": 1440,
      "path": "portfolio/img/2020-12-39004016-1440.webp",
-     "bytes": 116502
+     "bytes": 116430
     },
     {
      "width": 1920,
      "path": "portfolio/img/2020-12-39004016-1920.webp",
-     "bytes": 215836
+     "bytes": 215724
     }
    ],
    "still": null
   },
   {
    "index": 28,
-   "position": 28,
+   "position": 27,
    "id": "64:154",
    "fingerprint": "67eff88e",
    "width": 1920,
    "height": 1080,
    "heading": null,
+   "opener": null,
    "titles": [],
    "captions": [],
    "body": [
-    "painted earth patterns. landscape from orbit. i collected google earth screenshots of deserts, rivers and fields, then painted them as tiles, one more step away from the map",
-    "28"
+    "painted earth patterns. landscape from orbit. i collected google earth screenshots of deserts, rivers and fields, then painted them as tiles, one more step away from the map"
    ],
-   "alt": "painted earth patterns. landscape from orbit. i collected google earth screenshots of deserts, rivers and fields, then painted them as tiles, one more step away from the map; 28: six paintings based on satellite views, in rust, blue and cream",
+   "alt": "painted earth patterns. landscape from orbit. i collected google earth screenshots of deserts, rivers and fields, then painted them as tiles, one more step away from the map: six paintings based on satellite views, in rust, blue and cream",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/64-154-67eff88e-960.webp",
-     "bytes": 131896
+     "bytes": 131830
     },
     {
      "width": 1440,
      "path": "portfolio/img/64-154-67eff88e-1440.webp",
-     "bytes": 232064
+     "bytes": 231972
     },
     {
      "width": 1920,
      "path": "portfolio/img/64-154-67eff88e-1920.webp",
-     "bytes": 437124
+     "bytes": 436970
     }
    ],
    "still": null
   },
   {
    "index": 29,
-   "position": 29,
+   "position": 28,
    "id": "122:243",
    "fingerprint": "5c5770b9",
    "width": 1920,
    "height": 1080,
    "heading": "abstract photo",
+   "opener": null,
    "titles": [
     "abstract photo"
    ],
    "captions": [],
    "body": [
-    "from close up, leaves, water and branches stop being leaves, water and branches",
-    "29"
+    "from close up, leaves, water and branches stop being leaves, water and branches"
    ],
-   "alt": "from close up, leaves, water and branches stop being leaves, water and branches; 29: four photographs: leaves on a misty pane, black-and-white water ripples, bare branches reflected on a car, and blue reflections",
+   "alt": "from close up, leaves, water and branches stop being leaves, water and branches: four photographs: leaves on a misty pane, black-and-white water ripples, bare branches reflected on a car, and blue reflections",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/122-243-5c5770b9-960.webp",
-     "bytes": 97208
+     "bytes": 97150
     },
     {
      "width": 1440,
      "path": "portfolio/img/122-243-5c5770b9-1440.webp",
-     "bytes": 167230
+     "bytes": 167150
     },
     {
      "width": 1920,
      "path": "portfolio/img/122-243-5c5770b9-1920.webp",
-     "bytes": 299824
+     "bytes": 299698
     }
    ],
    "still": null
   },
   {
    "index": 30,
-   "position": 30,
+   "position": 29,
    "id": "118:63",
    "fingerprint": "6e5bca82",
    "width": 1920,
    "height": 1080,
    "heading": null,
+   "opener": null,
    "titles": [],
    "captions": [],
    "body": [
-    "broken tv screen on a rainy morning, leipzig",
-    "30"
+    "broken tv screen on a rainy morning, leipzig"
    ],
-   "alt": "broken tv screen on a rainy morning, leipzig; 30: close-up of shattered glass over white folds, scattered with droplets",
+   "alt": "broken tv screen on a rainy morning, leipzig: close-up of shattered glass over white folds, scattered with droplets",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/118-63-6e5bca82-960.webp",
-     "bytes": 136446
+     "bytes": 136324
     },
     {
      "width": 1440,
      "path": "portfolio/img/118-63-6e5bca82-1440.webp",
-     "bytes": 244712
+     "bytes": 245232
     },
     {
      "width": 1920,
      "path": "portfolio/img/118-63-6e5bca82-1920.webp",
-     "bytes": 443056
+     "bytes": 442908
     }
    ],
    "still": null
   },
   {
    "index": 31,
-   "position": 31,
+   "position": 30,
    "id": "118:131",
    "fingerprint": "4b07bcd8",
    "width": 1920,
    "height": 1080,
    "heading": null,
+   "opener": null,
    "titles": [],
    "captions": [],
-   "body": [
-    "31"
-   ],
-   "alt": "31: painting of tree reflections in dark water, flecked with blue and yellow",
+   "body": [],
+   "alt": "painting of tree reflections in dark water, flecked with blue and yellow",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/118-131-4b07bcd8-960.webp",
-     "bytes": 146718
+     "bytes": 146656
     },
     {
      "width": 1440,
      "path": "portfolio/img/118-131-4b07bcd8-1440.webp",
-     "bytes": 294472
+     "bytes": 294502
     },
     {
      "width": 1920,
      "path": "portfolio/img/118-131-4b07bcd8-1920.webp",
-     "bytes": 540920
+     "bytes": 540152
     }
    ],
    "still": null
   },
   {
    "index": 32,
-   "position": 32,
+   "position": 31,
    "id": "216:90",
    "fingerprint": "447c759e",
    "width": 1920,
    "height": 1080,
    "heading": null,
+   "opener": null,
    "titles": [],
    "captions": [],
-   "body": [
-    "32"
-   ],
-   "alt": "32: abstract painting of dragged vertical streaks in green, red, white and blue",
+   "body": [],
+   "alt": "abstract painting of dragged vertical streaks in green, red, white and blue",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/216-90-447c759e-960.webp",
-     "bytes": 98820
+     "bytes": 98744
     },
     {
      "width": 1440,
      "path": "portfolio/img/216-90-447c759e-1440.webp",
-     "bytes": 182624
+     "bytes": 182544
     },
     {
      "width": 1920,
      "path": "portfolio/img/216-90-447c759e-1920.webp",
-     "bytes": 344676
+     "bytes": 344532
     }
    ],
    "still": null
   },
   {
    "index": 33,
-   "position": 33,
+   "position": 32,
    "id": "122:260",
    "fingerprint": "b450e51a",
    "width": 1920,
    "height": 1080,
    "heading": "reference:\ngerhard richter",
+   "opener": null,
    "titles": [
     "reference:\ngerhard richter"
    ],
    "captions": [],
    "body": [
-    "his overpainted photographs, my favorite series, made me ask how much paint a real picture can take before it stops showing anything\n\nin the abstract paintings he drags paint across with a squeegee and only half controls what stays\n\nin strip and the cologne cathedral window, color turns into rhythm",
-    "33"
+    "his overpainted photographs, my favorite series, made me ask how much paint a real picture can take before it stops showing anything\n\nin the abstract paintings he drags paint across with a squeegee and only half controls what stays\n\nin strip and the cologne cathedral window, color turns into rhythm"
    ],
-   "alt": "reference: photo-paintings, squeegee abstracts, a striped painting and a cathedral window of coloured squares (text below)",
+   "alt": "his overpainted photographs, my favorite series, made me ask how much paint a real picture can take before it stops showing anything in the abstract paintings he drags paint across with a squeegee and only half controls what stays in strip and the cologne cathedral window, color turns into rhythm: reference: photo-paintings, squeegee abstracts, a striped painting and a cathedral window of coloured squares",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/122-260-b450e51a-960.webp",
-     "bytes": 83420
+     "bytes": 83358
     },
     {
      "width": 1440,
      "path": "portfolio/img/122-260-b450e51a-1440.webp",
-     "bytes": 147414
+     "bytes": 147328
     },
     {
      "width": 1920,
      "path": "portfolio/img/122-260-b450e51a-1920.webp",
-     "bytes": 254248
+     "bytes": 254108
     }
    ],
    "still": null
   },
   {
    "index": 34,
-   "position": 34,
+   "position": 33,
    "id": "2007:17",
    "fingerprint": "56a1bbc2",
    "width": 1920,
    "height": 1080,
    "heading": "mixed and political art",
+   "opener": true,
    "titles": [
     "mixed and political art"
    ],
    "captions": [],
    "body": [
-    "since the war in ukraine i have spent years reading history, trying to understand how that could happen, and i edited a podcast on russian colonialism for echo. in the city i photograph and paint what people leave on the street: stickers, protest signs, graffiti. not your friends, 2025, is about six tyrants; two of them are gone by now",
-    "34"
+    "since the war in ukraine i have spent years reading history, trying to understand how that could happen, and i edited a podcast on russian colonialism for echo. in the city i photograph and paint what people leave on the street: stickers, protest signs, graffiti. not your friends, 2025, is about six tyrants; two of them are gone by now"
    ],
-   "alt": "",
+   "alt": "mixed and political art: since the war in ukraine i have spent years reading history, trying to understand how that could happen, and i edited a podcast on russian colonialism for echo. in the city i photograph and paint what people leave on the street: stickers, protest signs, graffiti. not your friends, 2025, is about six tyrants; two of them are gone by now",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/2007-17-56a1bbc2-960.webp",
-     "bytes": 14068
+     "bytes": 14020
     },
     {
      "width": 1440,
      "path": "portfolio/img/2007-17-56a1bbc2-1440.webp",
-     "bytes": 22706
+     "bytes": 22654
     },
     {
      "width": 1920,
      "path": "portfolio/img/2007-17-56a1bbc2-1920.webp",
-     "bytes": 35332
+     "bytes": 35218
     }
    ],
    "still": null
   },
   {
    "index": 35,
-   "position": 35,
+   "position": 34,
    "id": "2068:61",
    "fingerprint": "38866cfd",
    "width": 1920,
    "height": 1080,
    "heading": "urban as extension of political",
+   "opener": null,
    "titles": [
     "urban as extension of political"
    ],
    "captions": [],
-   "body": [
-    "35"
-   ],
-   "alt": "35: photographs of protest stickers and graffiti, among them “free the media”, “i can't believe i still have to protest this shit” and “exist”, with collaged street signs, a stop sign and a bus",
+   "body": [],
+   "alt": "photographs of protest stickers and graffiti, among them “free the media”, “i can't believe i still have to protest this shit” and “exist”, with collaged street signs, a stop sign and a bus",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/2068-61-38866cfd-960.webp",
-     "bytes": 71540
+     "bytes": 71474
     },
     {
      "width": 1440,
      "path": "portfolio/img/2068-61-38866cfd-1440.webp",
-     "bytes": 121472
+     "bytes": 121398
     },
     {
      "width": 1920,
      "path": "portfolio/img/2068-61-38866cfd-1920.webp",
-     "bytes": 224020
+     "bytes": 223882
     }
    ],
    "still": null
   },
   {
    "index": 36,
-   "position": 36,
+   "position": 35,
    "id": "2009:5",
    "fingerprint": "5dd3db56",
    "width": 1920,
    "height": 1080,
    "heading": "political art, 2025",
+   "opener": null,
    "titles": [
     "political art, 2025"
    ],
    "captions": [],
    "body": [
-    "reacting to trump’s presidency and the feel of creeping authoritarianization i made not your friends, 2025, assignment-based work\n\nlater, i put a pussy riot (russian punk-feminist art collective) balaclava over\n\nevery time each tyrant is gone (2 out of 6 by now!) i’m having a little smile looking back at this",
-    "36"
+    "reacting to trump’s presidency and the feel of creeping authoritarianization i made not your friends, 2025, assignment-based work\n\nlater, i put a pussy riot (russian punk-feminist art collective) balaclava over\n\nevery time each tyrant is gone (2 out of 6 by now!) i’m having a little smile looking back at this"
    ],
    "alt": "two stencil prints of dictators' faces with dripping red mouths and the words “not your friends”, one half-covered by a pink balaclava (text below)",
    "gifs": [],
@@ -1295,811 +1249,801 @@
     {
      "width": 960,
      "path": "portfolio/img/2009-5-5dd3db56-960.webp",
-     "bytes": 54274
+     "bytes": 54220
     },
     {
      "width": 1440,
      "path": "portfolio/img/2009-5-5dd3db56-1440.webp",
-     "bytes": 90760
+     "bytes": 90688
     },
     {
      "width": 1920,
      "path": "portfolio/img/2009-5-5dd3db56-1920.webp",
-     "bytes": 153700
+     "bytes": 153574
     }
    ],
    "still": null
   },
   {
    "index": 37,
-   "position": 37,
+   "position": 36,
    "id": "2009:6",
    "fingerprint": "7e653b74",
    "width": 1920,
    "height": 1080,
    "heading": null,
+   "opener": null,
    "titles": [],
    "captions": [],
    "body": [
-    "tiananmen, 2026. watercolor",
-    "37"
+    "tiananmen, 2026. watercolor"
    ],
-   "alt": "tiananmen, 2026. watercolor; 37: grey watercolour of the tank man standing in front of a column of tanks",
+   "alt": "tiananmen, 2026. watercolor: grey watercolour of the tank man standing in front of a column of tanks",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/2009-6-7e653b74-960.webp",
-     "bytes": 56572
+     "bytes": 56516
     },
     {
      "width": 1440,
      "path": "portfolio/img/2009-6-7e653b74-1440.webp",
-     "bytes": 93470
+     "bytes": 93390
     },
     {
      "width": 1920,
      "path": "portfolio/img/2009-6-7e653b74-1920.webp",
-     "bytes": 154094
+     "bytes": 153964
     }
    ],
    "still": null
   },
   {
    "index": 38,
-   "position": 38,
+   "position": 37,
    "id": "2007:14",
    "fingerprint": "968f382c",
    "width": 1920,
    "height": 1080,
    "heading": "painting and drawing",
+   "opener": true,
    "titles": [
     "painting and drawing"
    ],
    "captions": [],
    "body": [
-    "i rarely paint from life. most of these start from a photograph, mine or someone else’s, like greg girard’s kowloon walled city. from cézanne i learned to layer watercolor and leave paper blank. basquiat’s show at louisiana pushed my drawing toward a faster, cruder line",
-    "38"
+    "i rarely paint from life. most of these start from a photograph, mine or someone else’s, like greg girard’s kowloon walled city. from cézanne i learned to layer watercolor and leave paper blank. basquiat’s show at louisiana pushed my drawing toward a faster, cruder line"
    ],
-   "alt": "i rarely paint from life. most of these start from a photograph, mine or someone else’s, like greg girard’s kowloon walled city. from cézanne i learned to layer watercolor and leave paper blank. basquiat’s show at louisiana pushed my drawing toward a faster, cruder line; 38",
+   "alt": "painting and drawing: i rarely paint from life. most of these start from a photograph, mine or someone else’s, like greg girard’s kowloon walled city. from cézanne i learned to layer watercolor and leave paper blank. basquiat’s show at louisiana pushed my drawing toward a faster, cruder line",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/2007-14-968f382c-960.webp",
-     "bytes": 11914
+     "bytes": 11856
     },
     {
      "width": 1440,
      "path": "portfolio/img/2007-14-968f382c-1440.webp",
-     "bytes": 19156
+     "bytes": 19076
     },
     {
      "width": 1920,
      "path": "portfolio/img/2007-14-968f382c-1920.webp",
-     "bytes": 30148
+     "bytes": 30000
     }
    ],
    "still": null
   },
   {
    "index": 39,
-   "position": 39,
+   "position": 38,
    "id": "58:134",
    "fingerprint": "2fe103fd",
    "width": 1920,
    "height": 1080,
    "heading": "self portraits, 2026",
+   "opener": null,
    "titles": [
     "self portraits, 2026"
    ],
    "captions": [],
    "body": [
-    "drawn around the visit to basquiat’s exhibition at the louisiana museum. inspired by his speed and crude, opinionated line",
-    "39"
+    "drawn around the visit to basquiat’s exhibition at the louisiana museum. inspired by his speed and crude, opinionated line"
    ],
-   "alt": "drawn around the visit to basquiat’s exhibition at the louisiana museum. inspired by his speed and crude, opinionated line; 39: six continuous-line and coloured-pencil self-portrait drawings on white and black paper",
+   "alt": "drawn around the visit to basquiat’s exhibition at the louisiana museum. inspired by his speed and crude, opinionated line: six continuous-line and coloured-pencil self-portrait drawings on white and black paper",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/58-134-2fe103fd-960.webp",
-     "bytes": 63732
+     "bytes": 63686
     },
     {
      "width": 1440,
      "path": "portfolio/img/58-134-2fe103fd-1440.webp",
-     "bytes": 114360
+     "bytes": 114302
     },
     {
      "width": 1920,
      "path": "portfolio/img/58-134-2fe103fd-1920.webp",
-     "bytes": 206358
+     "bytes": 206442
     }
    ],
    "still": null
   },
   {
    "index": 40,
-   "position": 40,
+   "position": 39,
    "id": "62:82",
    "fingerprint": "94380de4",
    "width": 1920,
    "height": 1080,
    "heading": "acrylic painting, 2026",
+   "opener": null,
    "titles": [
     "acrylic painting, 2026"
    ],
    "captions": [],
-   "body": [
-    "40"
-   ],
-   "alt": "40: a thick palette-knife abstract in blue, grey and red, beside paintings of a coastal path, an open doorway at sunset, an orange sky over the sea, an arched gateway and a facade of windows over red brickwork",
+   "body": [],
+   "alt": "a thick palette-knife abstract in blue, grey and red, beside paintings of a coastal path, an open doorway at sunset, an orange sky over the sea, an arched gateway and a facade of windows over red brickwork",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/62-82-94380de4-960.webp",
-     "bytes": 107616
+     "bytes": 107600
     },
     {
      "width": 1440,
      "path": "portfolio/img/62-82-94380de4-1440.webp",
-     "bytes": 188950
+     "bytes": 188908
     },
     {
      "width": 1920,
      "path": "portfolio/img/62-82-94380de4-1920.webp",
-     "bytes": 363032
+     "bytes": 362958
     }
    ],
    "still": null
   },
   {
    "index": 41,
-   "position": 41,
+   "position": 40,
    "id": "58:82",
    "fingerprint": "26b7d6e3",
    "width": 1920,
    "height": 1080,
    "heading": null,
+   "opener": null,
    "titles": [],
    "captions": [],
-   "body": [
-    "41"
-   ],
-   "alt": "41: two paintings: water lily leaves and fish in a pond, and black branches reflected in water",
+   "body": [],
+   "alt": "two paintings: water lily leaves and fish in a pond, and black branches reflected in water",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/58-82-26b7d6e3-960.webp",
-     "bytes": 144130
+     "bytes": 144076
     },
     {
      "width": 1440,
      "path": "portfolio/img/58-82-26b7d6e3-1440.webp",
-     "bytes": 271346
+     "bytes": 271274
     },
     {
      "width": 1920,
      "path": "portfolio/img/58-82-26b7d6e3-1920.webp",
-     "bytes": 535680
+     "bytes": 535892
     }
    ],
    "still": null
   },
   {
    "index": 42,
-   "position": 42,
+   "position": 41,
    "id": "118:45",
    "fingerprint": "84096726",
    "width": 1920,
    "height": 1080,
    "heading": "watercolor",
+   "opener": null,
    "titles": [
     "watercolor"
    ],
    "captions": [],
    "body": [
-    "watercolor is a new medium for me. a year ago i hated doing it",
-    "42"
+    "watercolor is a new medium for me. a year ago i hated doing it"
    ],
-   "alt": "watercolor is a new medium for me. a year ago i hated doing it; 42: a crumbling apartment facade with red brick showing through the plaster",
+   "alt": "watercolor is a new medium for me. a year ago i hated doing it: a crumbling apartment facade with red brick showing through the plaster",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/118-45-84096726-960.webp",
-     "bytes": 89720
+     "bytes": 89668
     },
     {
      "width": 1440,
      "path": "portfolio/img/118-45-84096726-1440.webp",
-     "bytes": 153200
+     "bytes": 153128
     },
     {
      "width": 1920,
      "path": "portfolio/img/118-45-84096726-1920.webp",
-     "bytes": 275926
+     "bytes": 275782
     }
    ],
    "still": null
   },
   {
    "index": 43,
-   "position": 43,
+   "position": 42,
    "id": "63:149",
    "fingerprint": "89fa2c0b",
    "width": 1920,
    "height": 1080,
    "heading": "berlin entrances, 2026",
+   "opener": null,
    "titles": [
     "berlin entrances, 2026"
    ],
    "captions": [],
-   "body": [
-    "43"
-   ],
-   "alt": "43: four watercolours of graffiti-covered doorways",
+   "body": [],
+   "alt": "four watercolours of graffiti-covered doorways",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/63-149-89fa2c0b-960.webp",
-     "bytes": 69618
+     "bytes": 69638
     },
     {
      "width": 1440,
      "path": "portfolio/img/63-149-89fa2c0b-1440.webp",
-     "bytes": 122548
+     "bytes": 122474
     },
     {
      "width": 1920,
      "path": "portfolio/img/63-149-89fa2c0b-1920.webp",
-     "bytes": 232672
+     "bytes": 232538
     }
    ],
    "still": null
   },
   {
    "index": 44,
-   "position": 44,
+   "position": 43,
    "id": "109:18",
    "fingerprint": "ef43a41d",
    "width": 1920,
    "height": 1080,
    "heading": "watercolor walls, 2026",
+   "opener": null,
    "titles": [
     "watercolor walls, 2026"
    ],
    "captions": [],
    "body": [
-    "writing, cracks and openings: a wall records who was here and hints at what is behind it\n\ni paint only the walls that catch me. brassaï’s graffiti photographs gave me permission to sort them my own way",
-    "44"
+    "writing, cracks and openings: a wall records who was here and hints at what is behind it\n\ni paint only the walls that catch me. brassaï’s graffiti photographs gave me permission to sort them my own way"
    ],
-   "alt": "writing, cracks and openings: a wall records who was here and hints at what is behind it i paint only the walls that catch me. brassaï’s graffiti photographs gave me permission to sort them my own way; 44: four watercolours: a rusted door, a stained-glass window, a white grid over a window, and an archway",
+   "alt": "writing, cracks and openings: a wall records who was here and hints at what is behind it i paint only the walls that catch me. brassaï’s graffiti photographs gave me permission to sort them my own way: four watercolours: a rusted door, a stained-glass window, a white grid over a window, and an archway",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/109-18-ef43a41d-960.webp",
-     "bytes": 104914
+     "bytes": 104866
     },
     {
      "width": 1440,
      "path": "portfolio/img/109-18-ef43a41d-1440.webp",
-     "bytes": 191628
+     "bytes": 191556
     },
     {
      "width": 1920,
      "path": "portfolio/img/109-18-ef43a41d-1920.webp",
-     "bytes": 372730
+     "bytes": 368006
     }
    ],
    "still": null
   },
   {
    "index": 45,
-   "position": 45,
+   "position": 44,
    "id": "118:137",
    "fingerprint": "c02dfbf1",
    "width": 1920,
    "height": 1080,
    "heading": null,
+   "opener": null,
    "titles": [],
    "captions": [],
-   "body": [
-    "45"
-   ],
-   "alt": "45: four watercolours of peeling plaster and exposed brick",
+   "body": [],
+   "alt": "four watercolours of peeling plaster and exposed brick",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/118-137-c02dfbf1-960.webp",
-     "bytes": 84298
+     "bytes": 83962
     },
     {
      "width": 1440,
      "path": "portfolio/img/118-137-c02dfbf1-1440.webp",
-     "bytes": 154256
+     "bytes": 154182
     },
     {
      "width": 1920,
      "path": "portfolio/img/118-137-c02dfbf1-1920.webp",
-     "bytes": 310200
+     "bytes": 307488
     }
    ],
    "still": null
   },
   {
    "index": 46,
-   "position": 46,
+   "position": 45,
    "id": "109:9",
    "fingerprint": "7e5408f3",
    "width": 1920,
    "height": 1080,
    "heading": null,
+   "opener": null,
    "titles": [],
    "captions": [],
-   "body": [
-    "46"
-   ],
-   "alt": "46: four watercolours of walls with protest writing, among them “is freedom just an illusion?” and the russian “нет войне” (no to war), and barred windows dated 2003, 2010 and 2020",
+   "body": [],
+   "alt": "four watercolours of walls with protest writing, among them “is freedom just an illusion?” and the russian “нет войне” (no to war), and barred windows dated 2003, 2010 and 2020",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/109-9-7e5408f3-960.webp",
-     "bytes": 91546
+     "bytes": 92382
     },
     {
      "width": 1440,
      "path": "portfolio/img/109-9-7e5408f3-1440.webp",
-     "bytes": 169354
+     "bytes": 169280
     },
     {
      "width": 1920,
      "path": "portfolio/img/109-9-7e5408f3-1920.webp",
-     "bytes": 329144
+     "bytes": 329004
     }
    ],
    "still": null
   },
   {
    "index": 47,
-   "position": 47,
+   "position": 46,
    "id": "107:4",
    "fingerprint": "a4422a4b",
    "width": 1920,
    "height": 1080,
    "heading": "digital painting, 2024–2026",
+   "opener": null,
    "titles": [
     "digital painting, 2024–2026"
    ],
    "captions": [],
    "body": [
-    "abandoned kindergarten of wwii times on the border between norway and russia",
-    "47"
+    "abandoned kindergarten of wwii times on the border between norway and russia"
    ],
-   "alt": "abandoned kindergarten of wwii times on the border between norway and russia; 47: digital painting of a bare blue room whose two windows look out on a sunset over the sea",
+   "alt": "abandoned kindergarten of wwii times on the border between norway and russia: digital painting of a bare blue room whose two windows look out on a sunset over the sea",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/107-4-a4422a4b-960.webp",
-     "bytes": 33532
+     "bytes": 33490
     },
     {
      "width": 1440,
      "path": "portfolio/img/107-4-a4422a4b-1440.webp",
-     "bytes": 56348
+     "bytes": 56280
     },
     {
      "width": 1920,
      "path": "portfolio/img/107-4-a4422a4b-1920.webp",
-     "bytes": 95118
+     "bytes": 94996
     }
    ],
    "still": null
   },
   {
    "index": 48,
-   "position": 48,
+   "position": 47,
    "id": "2083:133",
    "fingerprint": "c9bf06c7",
    "width": 1920,
    "height": 1080,
    "heading": null,
+   "opener": null,
    "titles": [],
    "captions": [],
-   "body": [
-    "48"
-   ],
-   "alt": "48: digital painting of a shipwreck on rocks at sunset",
+   "body": [],
+   "alt": "digital painting of a shipwreck on rocks at sunset",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/2083-133-c9bf06c7-960.webp",
-     "bytes": 35950
+     "bytes": 35900
     },
     {
      "width": 1440,
      "path": "portfolio/img/2083-133-c9bf06c7-1440.webp",
-     "bytes": 59318
+     "bytes": 59242
     },
     {
      "width": 1920,
      "path": "portfolio/img/2083-133-c9bf06c7-1920.webp",
-     "bytes": 103794
+     "bytes": 103646
     }
    ],
    "still": null
   },
   {
    "index": 49,
-   "position": 49,
+   "position": 48,
    "id": "2020:5",
    "fingerprint": "e58cb730",
    "width": 1920,
    "height": 1080,
    "heading": null,
+   "opener": null,
    "titles": [],
    "captions": [],
-   "body": [
-    "49"
-   ],
-   "alt": "49: two early stages and the finished digital painting of two sturgeons and a herring lying on ice",
+   "body": [],
+   "alt": "two early stages and the finished digital painting of two sturgeons and a herring lying on ice",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/2020-5-e58cb730-960.webp",
-     "bytes": 57156
+     "bytes": 57134
     },
     {
      "width": 1440,
      "path": "portfolio/img/2020-5-e58cb730-1440.webp",
-     "bytes": 96264
+     "bytes": 96192
     },
     {
      "width": 1920,
      "path": "portfolio/img/2020-5-e58cb730-1920.webp",
-     "bytes": 161524
+     "bytes": 161396
     }
    ],
    "still": null
   },
   {
    "index": 50,
-   "position": 50,
+   "position": 49,
    "id": "58:49",
    "fingerprint": "a7a2c365",
    "width": 1920,
    "height": 1080,
    "heading": null,
+   "opener": null,
    "titles": [],
    "captions": [],
    "body": [
     "kowloon walled city painted from greg girard’s photograph",
-    "norilsk, russia",
-    "50"
+    "norilsk, russia"
    ],
-   "alt": "kowloon walled city painted from greg girard’s photograph; norilsk, russia; 50: two digital paintings of weathered apartment blocks, one with chinese signage and patched balconies, one under snowy mountains",
+   "alt": "kowloon walled city painted from greg girard’s photograph; norilsk, russia: two digital paintings of weathered apartment blocks, one with chinese signage and patched balconies, one under snowy mountains",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/58-49-a7a2c365-960.webp",
-     "bytes": 75144
+     "bytes": 75088
     },
     {
      "width": 1440,
      "path": "portfolio/img/58-49-a7a2c365-1440.webp",
-     "bytes": 125808
+     "bytes": 125726
     },
     {
      "width": 1920,
      "path": "portfolio/img/58-49-a7a2c365-1920.webp",
-     "bytes": 224880
+     "bytes": 224732
     }
    ],
    "still": null
   },
   {
    "index": 51,
-   "position": 51,
+   "position": 50,
    "id": "62:51",
    "fingerprint": "482e2333",
    "width": 1920,
    "height": 1080,
    "heading": null,
+   "opener": null,
    "titles": [],
    "captions": [],
    "body": [
-    "i like playing with media and tricking the viewer into thinking the work was made in a different technique. here: oil paint and oil pastel that look digital",
-    "51"
+    "i like playing with media and tricking the viewer into thinking the work was made in a different technique. here: oil paint and oil pastel that look digital"
    ],
-   "alt": "i like playing with media and tricking the viewer into thinking the work was made in a different technique. here: oil paint and oil pastel that look digital; 51: oil painting of a dark barn by a road in low autumn sun",
+   "alt": "i like playing with media and tricking the viewer into thinking the work was made in a different technique. here: oil paint and oil pastel that look digital: oil painting of a dark barn by a road in low autumn sun",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/62-51-482e2333-960.webp",
-     "bytes": 65556
+     "bytes": 65494
     },
     {
      "width": 1440,
      "path": "portfolio/img/62-51-482e2333-1440.webp",
-     "bytes": 117584
+     "bytes": 117512
     },
     {
      "width": 1920,
      "path": "portfolio/img/62-51-482e2333-1920.webp",
-     "bytes": 209788
+     "bytes": 209664
     }
    ],
    "still": null
   },
   {
    "index": 52,
-   "position": 52,
+   "position": 51,
    "id": "1:6123",
    "fingerprint": "4ee91a05",
    "width": 1920,
    "height": 1080,
    "heading": null,
+   "opener": null,
    "titles": [],
    "captions": [],
-   "body": [
-    "52"
-   ],
-   "alt": "52: five digital paintings: a blurred abstract face, a scarf beside a portrait with curly hair, a pink abstract face with purple lips, a young woman with red curly hair and freckles, and a dark stairwell opening onto a red-lit courtyard",
+   "body": [],
+   "alt": "five digital paintings: a blurred abstract face, a scarf beside a portrait with curly hair, a pink abstract face with purple lips, a young woman with red curly hair and freckles, and a dark stairwell opening onto a red-lit courtyard",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/1-6123-4ee91a05-960.webp",
-     "bytes": 55696
+     "bytes": 55628
     },
     {
      "width": 1440,
      "path": "portfolio/img/1-6123-4ee91a05-1440.webp",
-     "bytes": 98286
+     "bytes": 98208
     },
     {
      "width": 1920,
      "path": "portfolio/img/1-6123-4ee91a05-1920.webp",
-     "bytes": 185486
+     "bytes": 185340
     }
    ],
    "still": null
   },
   {
    "index": 53,
-   "position": 53,
+   "position": 52,
    "id": "2082:5",
    "fingerprint": "5d223667",
    "width": 1920,
    "height": 1080,
    "heading": null,
+   "opener": null,
    "titles": [],
    "captions": [],
-   "body": [
-    "53"
-   ],
-   "alt": "53: five paintings: a curled-up nude figure beside a breaking wave, a mirror reflecting a room with a samovar on the windowsill, stones under running water, autumn leaves in a puddle by a curb, and branches reflected in a puddle",
+   "body": [],
+   "alt": "five paintings: a curled-up nude figure beside a breaking wave, a mirror reflecting a room with a samovar on the windowsill, stones under running water, autumn leaves in a puddle by a curb, and branches reflected in a puddle",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/2082-5-5d223667-960.webp",
-     "bytes": 79338
+     "bytes": 79280
     },
     {
      "width": 1440,
      "path": "portfolio/img/2082-5-5d223667-1440.webp",
-     "bytes": 129494
+     "bytes": 129414
     },
     {
      "width": 1920,
      "path": "portfolio/img/2082-5-5d223667-1920.webp",
-     "bytes": 215444
+     "bytes": 215300
     }
    ],
    "still": null
   },
   {
    "index": 54,
-   "position": 54,
+   "position": 53,
    "id": "2085:16",
    "fingerprint": "5601ef74",
    "width": 1920,
    "height": 1080,
    "heading": "digital experiments",
+   "opener": true,
    "titles": [
     "digital experiments"
    ],
    "captions": [],
    "body": [
-    "i also make software with coding agents. my website, alex-markin.com, is different on every load and switches between visual themes. meld turns a folder of my photos and textures into abstract patterns that i use as references for painting, so the code loops back into the studio. my model is brian eno: a system of rules, then chance",
-    "54"
+    "i also make software with coding agents. my website, alex-markin.com, is different on every load and switches between visual themes. meld turns a folder of my photos and textures into abstract patterns that i use as references for painting, so the code loops back into the studio. my model is brian eno: a system of rules, then chance"
    ],
-   "alt": "",
+   "alt": "digital experiments: i also make software with coding agents. my website, alex-markin.com, is different on every load and switches between visual themes. meld turns a folder of my photos and textures into abstract patterns that i use as references for painting, so the code loops back into the studio. my model is brian eno: a system of rules, then chance",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/2085-16-5601ef74-960.webp",
-     "bytes": 13990
+     "bytes": 13956
     },
     {
      "width": 1440,
      "path": "portfolio/img/2085-16-5601ef74-1440.webp",
-     "bytes": 22488
+     "bytes": 22418
     },
     {
      "width": 1920,
      "path": "portfolio/img/2085-16-5601ef74-1920.webp",
-     "bytes": 35142
+     "bytes": 35026
     }
    ],
    "still": null
   },
   {
    "index": 55,
-   "position": 55,
+   "position": 54,
    "id": "202:7",
    "fingerprint": "ca4c01af",
    "width": 1920,
    "height": 1080,
    "heading": "website",
+   "opener": null,
    "titles": [
     "website"
    ],
    "captions": [],
    "body": [
-    "alex-markin.com, personal website. each load has a new look and randomized styles. generative ai used for coding",
-    "55"
+    "alex-markin.com, personal website. each load has a new look and randomized styles. generative ai used for coding"
    ],
-   "alt": "alex-markin.com, personal website. each load has a new look and randomized styles. generative ai used for coding; 55: four screenshots of the alex-markin.com homepage, each load in a different visual theme",
+   "alt": "alex-markin.com, personal website. each load has a new look and randomized styles. generative ai used for coding: four screenshots of the alex-markin.com homepage, each load in a different visual theme",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/202-7-ca4c01af-960.webp",
-     "bytes": 36364
+     "bytes": 36306
     },
     {
      "width": 1440,
      "path": "portfolio/img/202-7-ca4c01af-1440.webp",
-     "bytes": 63578
+     "bytes": 63506
     },
     {
      "width": 1920,
      "path": "portfolio/img/202-7-ca4c01af-1920.webp",
-     "bytes": 109354
+     "bytes": 109230
     }
    ],
    "still": null
   },
   {
    "index": 56,
-   "position": 56,
+   "position": 55,
    "id": "122:248",
    "fingerprint": "91520e60",
    "width": 1920,
    "height": 1080,
    "heading": "meld, 2026",
+   "opener": null,
    "titles": [
     "meld, 2026"
    ],
    "captions": [],
-   "body": [
-    "56"
-   ],
-   "alt": "56: screenshot of meld, an image editor layering photographs with noise and pattern adjustments",
+   "body": [],
+   "alt": "screenshot of meld, an image editor layering photographs with noise and pattern adjustments",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/122-248-91520e60-960.webp",
-     "bytes": 28162
+     "bytes": 28108
     },
     {
      "width": 1440,
      "path": "portfolio/img/122-248-91520e60-1440.webp",
-     "bytes": 46154
+     "bytes": 46076
     },
     {
      "width": 1920,
      "path": "portfolio/img/122-248-91520e60-1920.webp",
-     "bytes": 69180
+     "bytes": 68712
     }
    ],
    "still": null
   },
   {
    "index": 57,
-   "position": 57,
+   "position": 56,
    "id": "58:160",
    "fingerprint": "639c14e2",
    "width": 1920,
    "height": 1080,
    "heading": null,
+   "opener": null,
    "titles": [],
    "captions": [],
    "body": [
-    "meld turns a folder of my photos and textures into abstract patterns. so far i use them as references for painting\n\nmeld, 2026. macos app i designed and built (generative ai used for coding)",
-    "57"
+    "meld turns a folder of my photos and textures into abstract patterns. so far i use them as references for painting\n\nmeld, 2026. macos app i designed and built (generative ai used for coding)"
    ],
-   "alt": "meld turns a folder of my photos and textures into abstract patterns. so far i use them as references for painting meld, 2026. macos app i designed and built (generative ai used for coding); 57: four swirled, distorted photographs of streets and a figure",
+   "alt": "meld turns a folder of my photos and textures into abstract patterns. so far i use them as references for painting meld, 2026. macos app i designed and built (generative ai used for coding): four swirled, distorted photographs of streets and a figure",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/58-160-639c14e2-960.webp",
-     "bytes": 61354
+     "bytes": 61296
     },
     {
      "width": 1440,
      "path": "portfolio/img/58-160-639c14e2-1440.webp",
-     "bytes": 102468
+     "bytes": 102436
     },
     {
      "width": 1920,
      "path": "portfolio/img/58-160-639c14e2-1920.webp",
-     "bytes": 169230
+     "bytes": 169092
     }
    ],
    "still": null
   },
   {
    "index": 58,
-   "position": 58,
+   "position": 57,
    "id": "2020:19",
    "fingerprint": "52e7beb9",
    "width": 1920,
    "height": 1080,
    "heading": "meld: looping back to abstract painting",
+   "opener": null,
    "titles": [
     "meld: looping back to abstract painting"
    ],
    "captions": [],
-   "body": [
-    "58"
-   ],
-   "alt": "58: abstract painting in blues, greens and white, painted from a meld pattern",
+   "body": [],
+   "alt": "abstract painting in blues, greens and white, painted from a meld pattern",
    "gifs": [],
    "files": [
     {
      "width": 960,
      "path": "portfolio/img/2020-19-52e7beb9-960.webp",
-     "bytes": 62350
+     "bytes": 62288
     },
     {
      "width": 1440,
      "path": "portfolio/img/2020-19-52e7beb9-1440.webp",
-     "bytes": 105656
+     "bytes": 105574
     },
     {
      "width": 1920,
      "path": "portfolio/img/2020-19-52e7beb9-1920.webp",
-     "bytes": 176576
+     "bytes": 176426
     }
    ],
    "still": null
   },
   {
    "index": 59,
-   "position": 59,
+   "position": 58,
    "id": "122:320",
    "fingerprint": "9bdbc0d8",
    "width": 1920,
    "height": 1080,
    "heading": "cv",
+   "opener": null,
    "titles": [
     "cv"
    ],
@@ -2126,8 +2070,7 @@
     "2025 · volunteer video editor for echo, russian media in exile; three podcast episodes on russian colonialism",
     "2025– · part-time barista, darcy’s kaffe, copenhagen",
     "award",
-    "2025.06 · the new york times week 1 winner learning network summer reading contest",
-    "59"
+    "2025.06 · the new york times week 1 winner learning network summer reading contest"
    ],
    "alt": "the cv (text below)",
    "gifs": [],
@@ -2135,17 +2078,17 @@
     {
      "width": 960,
      "path": "portfolio/img/122-320-9bdbc0d8-960.webp",
-     "bytes": 48178
+     "bytes": 48124
     },
     {
      "width": 1440,
      "path": "portfolio/img/122-320-9bdbc0d8-1440.webp",
-     "bytes": 81922
+     "bytes": 81854
     },
     {
      "width": 1920,
      "path": "portfolio/img/122-320-9bdbc0d8-1920.webp",
-     "bytes": 123462
+     "bytes": 123340
     }
    ],
    "still": null

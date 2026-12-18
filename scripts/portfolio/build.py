@@ -48,7 +48,7 @@ WEBP_QUALITY = "82"
 # content width: 100vw minus page padding, capped by the 1100px page shell
 # text in the deck that stays off the public page (the HKU deck's cover carries the
 # student number). the cover image itself comes from a web-only export, see README.
-REDACT = [re.compile(r"^student number: *\d+\n?", re.M)]
+REDACT = [re.compile(r"^student number: *\d+\n?", re.M), re.compile(r"\n*^web version: .*$", re.M)]
 
 SIZES = "(max-width: 640px) calc(100vw - 48px), (max-width: 1100px) calc(100vw - 96px), 1004px"
 LONG_TEXT = 300  # characters of body text before a slide gets a readable text block

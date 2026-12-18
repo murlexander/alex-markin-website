@@ -32,12 +32,16 @@ Run it from an agent session that has the Figma MCP server. The deck is only rea
 4. `python3 scripts/portfolio/build.py build manifest.json --png-dir png` (add `--all` after a full
    export). To mirror a different deck, export every slide and add `--switch-deck --all`. It encodes WebP at 960, 1440 and 1920 px, writes `portfolio/index.html` and
    `portfolio/slides.json`, deletes images no slide uses any more, and prints the page weight.
-   The deck's cover shows Alex's HKU student number, which stays off the public page. `build.py`
-   strips it from the page text (`REDACT`), but the image needs a web-only export: whenever the cover
-   (`62:6`) has to be exported, clone it with `use_figma`, mark the clone skipped, delete the
-   "student number" line in the clone, export the clone as `png/62-6.png`, then delete the clone. If the cover's fingerprint is
-   unchanged, delete `portfolio/img/62-6-*` and the matching `og-*.jpg` first, or the build keeps them.
-   Never edit the cover itself; the deck stays as submitted.
+   The slide images go on the web without the deck's page numbers, and the cover without Alex's HKU
+   student number or the "web version" line. `build.py` strips those from the page text (`REDACT`
+   and the page-number rule below), but the images need web-only exports: with `use_figma`, clone
+   each slide to export, mark the clone skipped, delete its page-number text (a text layer that is
+   only one to three digits) and, on the cover (`62:6`), the "student number" and "web version"
+   lines, export the clone as `png/<id>.png` under the original slide's id, then delete the clones
+   by node id (their names don't stick). If a slide's fingerprint is unchanged, delete its
+   `portfolio/img/<id>-*` files (and, for the cover, the matching `og-*.jpg`) first, or the build
+   keeps the old images.
+   Never edit the deck's slides themselves; the deck stays as submitted.
 5. Run step 1 again. If any fingerprint changed during the export, repeat steps 2 to 4.
 6. If the build names slides with no description, add them to `alt.json`. Check the page locally
    (`python3 .claude/serve.py`, then http://127.0.0.1:4173/portfolio/), then commit and push.
