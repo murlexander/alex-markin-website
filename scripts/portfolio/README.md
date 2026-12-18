@@ -66,6 +66,9 @@ Run it from an agent session that has the Figma MCP server. The deck is only rea
   "(up)rooted. greece, 2023", also starts one under that caption. A project's `h3` is visually hidden,
   because the slide image already shows the title; its anchor still works. A project titled like its
   chapter (the cv) gets no heading of its own.
+- Titled slides listed in `CONTINUES` (process shots, references, a project's second page) stay in
+  the project before them instead of starting their own. The build stops if a listed title is no
+  longer in the deck; update the set when the deck changes.
 - Alt text is the slide's own title and caption text (`Header 3` layers) followed by the
   description in `alt.json`. An opener's alt text is its heading and full text, which present mode
   reads out.
