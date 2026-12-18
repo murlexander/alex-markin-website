@@ -58,7 +58,7 @@ PORTFOLIO_JS_VERSION = "20261218-1"
 FONTS_VERSION = "20260909-1"
 PRIVACY_CSS_VERSION = "20260923-3"
 PREFETCH_VERSION = "20261008-1"
-SITE_JS_VERSION = "20261202-1"
+SITE_JS_VERSION = "20261218-1"
 PRIVACY_JS_VERSION = "20261111-1"
 
 # the page's chapters, in deck order: (chapter name, first title of the slide that
@@ -78,6 +78,13 @@ OPENERS = {"about", "abstraction", "mixed and political art", "painting and draw
 # slides left off the page and out of present mode, by first title: the deck's own
 # table of contents, whose page numbers mean nothing on the web
 DROP_TITLES = {"contents"}
+# titled slides that continue the project before them (process, references, a
+# second page): they join that project instead of starting their own
+CONTINUES = {
+    "reference: lee friedlander", "“longing”", "google earth screenshots",
+    "earth patterns, process", "reference: gerhard richter",
+    "meld: looping back to abstract painting",
+}
 # figma page-number layers come through as text that is only a number
 PAGE_NUMBER = re.compile(r"^\s*\d{1,3}\s*$")
 
@@ -396,6 +403,9 @@ def group_slides(slides):
     unknown = OPENERS - {t for _, t in CHAPTERS}
     if unknown:
         sys.exit(f"OPENERS names titles that start no chapter: {', '.join(sorted(unknown))}")
+    missing = CONTINUES - {" ".join(h.split()) for h in (heading_of(s) for s in body) if h}
+    if missing:
+        sys.exit(f"CONTINUES names titles no slide has: {', '.join(sorted(missing))}")
 
     used = {f"slide-{s['position']:02d}" for s in slides}
 
@@ -420,7 +430,8 @@ def group_slides(slides):
                 chapter["opener"] = s
                 continue
             # a project titled like its chapter needs no heading of its own (the cv)
-            starts_project = s["heading"] or not chapter["projects"]
+            continues = s["heading"] and " ".join(s["heading"].split()) in CONTINUES
+            starts_project = (s["heading"] and not continues) or not chapter["projects"]
             if starts_project:
                 project_title = s["heading"] if s["heading"] and s["heading"].strip() != name else None
                 chapter["projects"].append({

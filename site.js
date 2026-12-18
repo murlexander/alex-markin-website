@@ -261,7 +261,14 @@
         // for their subject instead of the smaller machine-voice heading.
         var heading = section.querySelector(".heading, .name");
         if (!heading) return;
-        if (heading !== title) lines.push("", "## " + heading.textContent.trim(), "");
+        // portfolio projects sit inside chapters, one level down
+        var level = section.matches(".project") ? "### " : "## ";
+        if (heading !== title) lines.push("", level + heading.textContent.trim(), "");
+
+        // portfolio chapter openers: their text is live on the page
+        section.querySelectorAll(":scope > .chapter-text > p").forEach(function (paragraph, index) {
+          push(lines, index ? "\n" : "", inlineMarkdown(paragraph));
+        });
 
         var flickrPhoto = section.querySelector("[data-flickr-photo]");
         var flickrPhotoLink = section.querySelector("[data-flickr-photo-link]");
@@ -311,7 +318,7 @@
         if (recipeNote) push(lines, "", inlineMarkdown(recipeNote));
 
         // portfolio slides: each image with its alt text, then any slide text
-        section.querySelectorAll(":scope > .slide").forEach(function (slide) {
+        section.querySelectorAll(":scope > .slide:not([hidden])").forEach(function (slide) {
           var image = slide.querySelector("img");
           if (image && image.alt) lines.push("", "![" + image.alt + "](" + (image.currentSrc || image.src) + ")");
           slide.querySelectorAll(".slide-text-body > p").forEach(function (paragraph) {
