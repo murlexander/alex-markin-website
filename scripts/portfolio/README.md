@@ -35,7 +35,8 @@ Run it from an agent session that has the Figma MCP server. The deck is only rea
    The deck's cover shows Alex's HKU student number, which stays off the public page. `build.py`
    strips it from the page text (`REDACT`), but the image needs a web-only export: whenever the cover
    (`62:6`) has to be exported, clone it with `use_figma`, mark the clone skipped, delete the
-   "student number" line in the clone, export the clone as `png/62-6.png`, then delete the clone.
+   "student number" line in the clone, export the clone as `png/62-6.png`, then delete the clone. If the cover's fingerprint is
+   unchanged, delete `portfolio/img/62-6-*` and the matching `og-*.jpg` first, or the build keeps them.
    Never edit the cover itself; the deck stays as submitted.
 5. Run step 1 again. If any fingerprint changed during the export, repeat steps 2 to 4.
 6. If the build names slides with no description, add them to `alt.json`. Check the page locally
