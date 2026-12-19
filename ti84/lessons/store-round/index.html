@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../../">
+<title>Store values, round to 3 s.f. at the end | TI-84 for IB Math AA SL</title>
+<meta name="claude:search" content="A study guide and practice set for using the TI-84 Plus CE graphing calculator on IB Mathematics Analysis and Approaches SL paper 2. Lessons give the key sequences for graphs, statistics, calculus and the Python app, with worked examples and common traps. A calculator simulator on the same page demonstrates each sequence, and exam-style tasks are checked to 3 significant figures.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Early rounding loses accuracy marks. Keep every digit in the calculator, write 3 s.f. on the paper, and never type a rounded number back in.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://alex-markin.com/ti84/lessons/store-round/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="author" content="alex markin">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="alex markin">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://alex-markin.com/ti84/lessons/store-round/">
+<meta property="og:title" content="Store values, round to 3 s.f. at the end | TI-84 for IB Math AA SL">
+<meta property="og:description" content="Early rounding loses accuracy marks. Keep every digit in the calculator, write 3 s.f. on the paper, and never type a rounded number back in.">
+<meta property="og:image" content="https://alex-markin.com/ti84/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GDC Lab: the TI-84 Plus CE simulator next to the lesson list for IB Math paper 2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Store values, round to 3 s.f. at the end | TI-84 for IB Math AA SL">
+<meta name="twitter:description" content="Early rounding loses accuracy marks. Keep every digit in the calculator, write 3 s.f. on the paper, and never type a rounded number back in.">
+<meta name="twitter:image" content="https://alex-markin.com/ti84/img/og.png">
+<meta name="twitter:image:alt" content="GDC Lab: the TI-84 Plus CE simulator next to the lesson list for IB Math paper 2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://alex-markin.com/ti84/lessons/store-round/#lesson",
+      "url": "https://alex-markin.com/ti84/lessons/store-round/",
+      "name": "Store values, round to 3 s.f. at the end",
+      "headline": "Store values, round to 3 s.f. at the end | TI-84 for IB Math AA SL",
+      "description": "Early rounding loses accuracy marks. Keep every digit in the calculator, write 3 s.f. on the paper, and never type a rounded number back in.",
+      "inLanguage": "en",
+      "learningResourceType": "lesson",
+      "educationalLevel": "IB Diploma Programme",
+      "isAccessibleForFree": true,
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "TI-84 Plus CE graphing calculator (GDC)"
+        },
+        {
+          "@type": "Thing",
+          "name": "Setup & exam habits"
+        }
+      ],
+      "image": "https://alex-markin.com/ti84/img/og.png",
+      "isPartOf": {
+        "@id": "https://alex-markin.com/ti84/#app"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://alex-markin.com/#alex-markin",
+        "name": "alex markin",
+        "url": "https://alex-markin.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "TI-84 guide for IB Math AA SL",
+          "item": "https://alex-markin.com/ti84/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Store values, round to 3 s.f. at the end",
+          "item": "https://alex-markin.com/ti84/lessons/store-round/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="js/early.js"></script>
+<meta name="color-scheme" content="light dark">
+<link rel="modulepreload" href="./js/main.js">
+<link rel="modulepreload" href="./js/ui/calculator.js">
+<link rel="modulepreload" href="./js/ui/core.js">
+<link rel="modulepreload" href="./js/engine/index.js">
+<link rel="preload" href="fonts/stixtwotext-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/martianmono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/calc.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-view="guide" data-page="lesson" data-lesson="store-round">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <header class="top">
+    <a class="brand" href="#guide">GDC Lab</a>
+    <p class="top__what">Free online TI-84 Plus CE simulator and guide for IB Math AA SL</p>
+    <a class="home" href="../">alex-markin.com</a>
+  </header>
+  <nav class="tabs" aria-label="Views">
+    <div class="tabs__in">
+      <a href="#guide" data-tab="guide">Guide</a>
+      <a href="#practice" data-tab="practice">Practice</a>
+      <a href="#sim" data-tab="sim"><span class="tabs__narrow">Calculator</span><span class="tabs__wide">Key finder</span></a>
+    </div>
+  </nav>
+  <main id="main" tabindex="-1">
+    <div id="view">
+    <article class="lesson page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#guide">Guide</a> <span aria-hidden="true">/</span> <span>Setup &amp; exam habits</span></nav>
+      <header class="lesson__head">
+        <p class="lesson__ref"><span class="ref">Exam habit</span></p>
+        <h1>Store values, round to 3 s.f. at the end</h1>
+        <p class="lesson__why">Early rounding loses accuracy marks. Keep every digit in the calculator, write 3 s.f. on the paper, and never type a rounded number back in.</p>
+        <div class="lesson__go">
+          <button type="button" class="btn btn--primary btn--big" data-act="show">Show me</button>
+          <a class="btn" href="#lesson-store-round" data-act="practice">Practise (4)</a>
+        </div>
+        
+      </header>
+
+      <section>
+        <h2>Steps</h2>
+        <ol class="steps"><li class="step">
+    <p>Store the first value in a letter. Here e<sup>2.3</sup> goes into A.</p>
+    <span class="keys" role="img" aria-label="Keys: 2nd, ln (eˣ), 2, ., 3, ), sto→, alpha, math (A), enter"><span class="key key--second" data-at="0" data-count="1" title="2nd"><span class="key__face">2nd</span></span><span class="key key--fn key--as-2nd" data-at="1" data-count="1" title="eˣ (2nd ln)"><span class="key__fn">eˣ</span><span class="key__base">ln</span></span><span class="key key--num" data-at="2" data-count="1" title="2"><span class="key__face">2</span></span><span class="key key--num" data-at="3" data-count="1" title="."><span class="key__face">.</span></span><span class="key key--num" data-at="4" data-count="1" title="3"><span class="key__face">3</span></span><span class="key key--fn" data-at="5" data-count="1" title=")"><span class="key__face">)</span></span><span class="key key--fn" data-at="6" data-count="1" title="sto→"><span class="key__face">sto→</span></span><span class="key key--alpha" data-at="7" data-count="1" title="alpha"><span class="key__face">alpha</span></span><span class="key key--fn key--as-alpha" data-at="8" data-count="1" title="A (alpha math)"><span class="key__fn">A</span><span class="key__base">math</span></span><span class="key key--enter" data-at="9" data-count="1" title="enter"><span class="key__face">enter</span></span></span>
+    
+    <figure class="lcd"><figcaption>Screen</figcaption><pre>ℯ^(2.3)→A
+               9.974182455</pre></figure>
+  </li><li class="step">
+    <p>Use the letter, not the digits, in the next calculation.</p>
+    <span class="keys" role="img" aria-label="Keys: (, alpha, math (A), −, 9, ., 9, ), ×, 1, 0, 0, enter"><span class="key key--fn" data-at="0" data-count="1" title="("><span class="key__face">(</span></span><span class="key key--alpha" data-at="1" data-count="1" title="alpha"><span class="key__face">alpha</span></span><span class="key key--fn key--as-alpha" data-at="2" data-count="1" title="A (alpha math)"><span class="key__fn">A</span><span class="key__base">math</span></span><span class="key key--op" data-at="3" data-count="1" title="−"><span class="key__face">−</span></span><span class="key key--num" data-at="4" data-count="1" title="9"><span class="key__face">9</span></span><span class="key key--num" data-at="5" data-count="1" title="."><span class="key__face">.</span></span><span class="key key--num" data-at="6" data-count="1" title="9"><span class="key__face">9</span></span><span class="key key--fn" data-at="7" data-count="1" title=")"><span class="key__face">)</span></span><span class="key key--op" data-at="8" data-count="1" title="×"><span class="key__face">×</span></span><span class="key key--num" data-at="9" data-count="1" title="1"><span class="key__face">1</span></span><span class="key key--num" data-at="10" data-count="1" title="0"><span class="key__face">0</span></span><span class="key key--num" data-at="11" data-count="1" title="0"><span class="key__face">0</span></span><span class="key key--enter" data-at="12" data-count="1" title="enter"><span class="key__face">enter</span></span></span>
+    
+    <figure class="lcd"><figcaption>Screen</figcaption><pre>(A-9.9)*100
+               7.418245481</pre></figure>
+  </li><li class="step">
+    <p>Forgot to store? Press sto→ straight after the answer to store Ans.</p>
+    <span class="keys" role="img" aria-label="Keys: sto→, alpha, apps (B), enter"><span class="key key--fn" data-at="0" data-count="1" title="sto→"><span class="key__face">sto→</span></span><span class="key key--alpha" data-at="1" data-count="1" title="alpha"><span class="key__face">alpha</span></span><span class="key key--fn key--as-alpha" data-at="2" data-count="1" title="B (alpha apps)"><span class="key__fn">B</span><span class="key__base">apps</span></span><span class="key key--enter" data-at="3" data-count="1" title="enter"><span class="key__face">enter</span></span></span>
+    
+    <figure class="lcd"><figcaption>Screen</figcaption><pre>Ans→B
+               7.418245481</pre></figure>
+  </li><li class="step">
+    <p>Round only on the paper: 7.42. Write intermediate values to at least four figures, such as A = 9.974…, so the examiner can follow you.</p>
+    
+    
+    
+  </li></ol>
+        <p class="note"><b>Counting significant figures.</b> Start at the first non-zero digit. 0.030496 becomes 0.0305, 12 345.6 becomes 12 300, and 0.99016 becomes 0.990. Exact answers such as 12, 3/8 or 2π need no rounding. If the question says "exact", a decimal is wrong.</p>
+      </section>
+
+      
+
+      <section class="example">
+        <h2>Example</h2>
+        <p class="example__q">A = e<sup>2.3</sup>. Find 100(A − 9.9).</p>
+        <ol class="example__work"><li>A = 9.974182455…, stored in A.</li><li>100(A − 9.9) = 7.418…</li><li>Rounding A to 9.97 first gives 7.00, which is wrong.</li></ol>
+        <p class="example__a"><span class="label">Answer</span> 7.42</p>
+      </section>
+
+      <section class="traps">
+        <h2>Traps</h2>
+        <ul><li>Typing 9.97 back in turns 7.42 into 7.00. Subtractions and long chains make early rounding worse.</li><li>3 s.f. is not 3 decimal places: 0.0305, not 0.030.</li><li>Fewer than 3 s.f. loses the accuracy mark. More figures are fine.</li><li>Money and "nearest whole number" answers follow the question, not the 3 s.f. rule.</li></ul>
+      </section>
+
+      <section>
+        <h2>Practice</h2>
+        <ul class="plist"><li><span class="ref">Exam habit</span> r = √50. Find the value of 1 ÷ (r − 7). </li><li><span class="ref">Exam habit</span> a = 17.3 sin(0.62), with the angle in radians. Find a² − 99. </li><li><span class="ref">Exam habit</span> Store e1.2 in A. Then press &quot;Check my calculator&quot;. </li><li><span class="ref">Exam habit</span> Write 0.0304962 correct to 3 significant figures. </li></ul>
+        <p><a class="btn btn--primary" href="#lesson-store-round" data-act="practice">Practise these 4</a></p>
+      </section>
+
+      <nav class="pager" aria-label="Lessons">
+        <a href="lessons/home-basics/" data-lesson="home-basics" rel="prev"><span>Previous</span>Home screen basics: (−), Ans, EE and entry</a>
+        <a href="lessons/gdc-working/" data-lesson="gdc-working" rel="next"><span>Next</span>What to write on the paper</a>
+      </nav>
+    </article></div>
+  </main>
+  <aside id="dock" class="dock" aria-label="Calculator">
+    <div id="demo" class="demo" hidden></div>
+    <div id="calc"></div>
+    <a class="btn btn--primary dock__open" href="#sim">Open the calculator</a>
+    <p class="dock__note">Unofficial simulator</p>
+  </aside>
+</div>
+<noscript><p class="noscript">Turn on JavaScript to open the lessons and use the calculator.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

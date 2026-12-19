@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../../">
+<title>Numeric Solver | TI-84 for IB Math AA SL</title>
+<meta name="claude:search" content="A study guide and practice set for using the TI-84 Plus CE graphing calculator on IB Mathematics Analysis and Approaches SL paper 2. Lessons give the key sequences for graphs, statistics, calculus and the Python app, with worked examples and common traps. A calculator simulator on the same page demonstrates each sequence, and exam-style tasks are checked to 3 significant figures.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="For one unknown and no graph needed, the solver is the fastest way to a 3 s.f. answer. Keys, screens and practice on a free TI-84 Plus CE simulator.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://alex-markin.com/ti84/lessons/numeric-solver/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="author" content="alex markin">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="alex markin">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://alex-markin.com/ti84/lessons/numeric-solver/">
+<meta property="og:title" content="Numeric Solver | TI-84 for IB Math AA SL">
+<meta property="og:description" content="For one unknown and no graph needed, the solver is the fastest way to a 3 s.f. answer. Keys, screens and practice on a free TI-84 Plus CE simulator.">
+<meta property="og:image" content="https://alex-markin.com/ti84/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GDC Lab: the TI-84 Plus CE simulator next to the lesson list for IB Math paper 2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Numeric Solver | TI-84 for IB Math AA SL">
+<meta name="twitter:description" content="For one unknown and no graph needed, the solver is the fastest way to a 3 s.f. answer. Keys, screens and practice on a free TI-84 Plus CE simulator.">
+<meta name="twitter:image" content="https://alex-markin.com/ti84/img/og.png">
+<meta name="twitter:image:alt" content="GDC Lab: the TI-84 Plus CE simulator next to the lesson list for IB Math paper 2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://alex-markin.com/ti84/lessons/numeric-solver/#lesson",
+      "url": "https://alex-markin.com/ti84/lessons/numeric-solver/",
+      "name": "Numeric Solver",
+      "headline": "Numeric Solver | TI-84 for IB Math AA SL",
+      "description": "For one unknown and no graph needed, the solver is the fastest way to a 3 s.f. answer. Keys, screens and practice on a free TI-84 Plus CE simulator.",
+      "inLanguage": "en",
+      "learningResourceType": "lesson",
+      "educationalLevel": "IB Diploma Programme",
+      "isAccessibleForFree": true,
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "TI-84 Plus CE graphing calculator (GDC)"
+        },
+        {
+          "@type": "Thing",
+          "name": "Functions"
+        }
+      ],
+      "educationalAlignment": {
+        "@type": "AlignmentObject",
+        "alignmentType": "teaches",
+        "educationalFramework": "IB Mathematics: Analysis and Approaches SL",
+        "targetName": "SL 2.10"
+      },
+      "image": "https://alex-markin.com/ti84/img/og.png",
+      "isPartOf": {
+        "@id": "https://alex-markin.com/ti84/#app"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://alex-markin.com/#alex-markin",
+        "name": "alex markin",
+        "url": "https://alex-markin.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "TI-84 guide for IB Math AA SL",
+          "item": "https://alex-markin.com/ti84/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Numeric Solver",
+          "item": "https://alex-markin.com/ti84/lessons/numeric-solver/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="js/early.js"></script>
+<meta name="color-scheme" content="light dark">
+<link rel="modulepreload" href="./js/main.js">
+<link rel="modulepreload" href="./js/ui/calculator.js">
+<link rel="modulepreload" href="./js/ui/core.js">
+<link rel="modulepreload" href="./js/engine/index.js">
+<link rel="preload" href="fonts/stixtwotext-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/martianmono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/calc.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-view="guide" data-page="lesson" data-lesson="numeric-solver">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <header class="top">
+    <a class="brand" href="#guide">GDC Lab</a>
+    <p class="top__what">Free online TI-84 Plus CE simulator and guide for IB Math AA SL</p>
+    <a class="home" href="../">alex-markin.com</a>
+  </header>
+  <nav class="tabs" aria-label="Views">
+    <div class="tabs__in">
+      <a href="#guide" data-tab="guide">Guide</a>
+      <a href="#practice" data-tab="practice">Practice</a>
+      <a href="#sim" data-tab="sim"><span class="tabs__narrow">Calculator</span><span class="tabs__wide">Key finder</span></a>
+    </div>
+  </nav>
+  <main id="main" tabindex="-1">
+    <div id="view">
+    <article class="lesson page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#guide">Guide</a> <span aria-hidden="true">/</span> <span>Functions</span></nav>
+      <header class="lesson__head">
+        <p class="lesson__ref"><span class="ref">SL 2.10</span></p>
+        <h1>Numeric Solver</h1>
+        <p class="lesson__why">For one unknown and no graph needed, the solver is the fastest way to a 3 s.f. answer.</p>
+        <div class="lesson__go">
+          <button type="button" class="btn btn--primary btn--big" data-act="show">Show me</button>
+          <a class="btn" href="#lesson-numeric-solver" data-act="practice">Practise (4)</a>
+        </div>
+        
+      </header>
+
+      <section>
+        <h2>Steps</h2>
+        <ol class="steps"><li class="step">
+    <p>Open it: math, alpha C.</p>
+    <span class="keys" role="img" aria-label="Keys: math, alpha, prgm (C)"><span class="key key--fn" data-at="0" data-count="1" title="math"><span class="key__face">math</span></span><span class="key key--alpha" data-at="1" data-count="1" title="alpha"><span class="key__face">alpha</span></span><span class="key key--fn key--as-alpha" data-at="2" data-count="1" title="C (alpha prgm)"><span class="key__fn">C</span><span class="key__base">prgm</span></span></span>
+    
+    
+  </li><li class="step">
+    <p>Type the left side in E1 and the right side in E2. Here 2<sup>x</sup> = 7 − 3x.</p>
+    <span class="keys" role="img" aria-label="Keys: clear, 2, ^, X,T,θ,n, ▼, clear, 7, −, 3, X,T,θ,n"><span class="key key--fn" data-at="0" data-count="1" title="clear"><span class="key__face">clear</span></span><span class="key key--num" data-at="1" data-count="1" title="2"><span class="key__face">2</span></span><span class="key key--fn" data-at="2" data-count="1" title="^"><span class="key__face">^</span></span><span class="key key--fn" data-at="3" data-count="1" title="X,T,θ,n"><span class="key__face">X,T,θ,n</span></span><span class="key key--arrow" data-at="4" data-count="1" title="▼"><span class="key__face">▼</span></span><span class="key key--fn" data-at="5" data-count="1" title="clear"><span class="key__face">clear</span></span><span class="key key--num" data-at="6" data-count="1" title="7"><span class="key__face">7</span></span><span class="key key--op" data-at="7" data-count="1" title="−"><span class="key__face">−</span></span><span class="key key--num" data-at="8" data-count="1" title="3"><span class="key__face">3</span></span><span class="key key--fn" data-at="9" data-count="1" title="X,T,θ,n"><span class="key__face">X,T,θ,n</span></span></span>
+    
+    <figure class="lcd"><figcaption>Screen</figcaption><pre>E1:2^X
+E2:7-3X</pre></figure>
+  </li><li class="step">
+    <p>Press graph for OK.</p>
+    <span class="keys" role="img" aria-label="Keys: graph"><span class="key key--top" data-at="0" data-count="1" title="graph"><span class="key__face">graph</span></span></span>
+    
+    <figure class="lcd"><figcaption>Screen</figcaption><pre>2^X=7-3X
+ X=0
+ bound={⁻1ᴇ99,1ᴇ99}</pre></figure>
+  </li><li class="step">
+    <p>On X, type a guess near the solution you want, then press graph for SOLVE.</p>
+    <span class="keys" role="img" aria-label="Keys: graph"><span class="key key--top" data-at="0" data-count="1" title="graph"><span class="key__face">graph</span></span></span>
+    
+    <figure class="lcd"><figcaption>Screen</figcaption><pre>▪X=1.433189674
+ E1-E2=0</pre></figure>
+  </li><li class="step">
+    <p>The solver shows one solution. x³ − 4x + 1 = 0 has three. Starting from 1.43, left in X, it finds 1.86.</p>
+    <span class="keys" role="img" aria-label="Keys: math, alpha, prgm (C), clear, X,T,θ,n, math, 3, −, 4, X,T,θ,n, +, 1, ▼, clear, 0, graph, graph"><span class="key key--fn" data-at="0" data-count="1" title="math"><span class="key__face">math</span></span><span class="key key--alpha" data-at="1" data-count="1" title="alpha"><span class="key__face">alpha</span></span><span class="key key--fn key--as-alpha" data-at="2" data-count="1" title="C (alpha prgm)"><span class="key__fn">C</span><span class="key__base">prgm</span></span><span class="key key--fn" data-at="3" data-count="1" title="clear"><span class="key__face">clear</span></span><span class="key key--fn" data-at="4" data-count="1" title="X,T,θ,n"><span class="key__face">X,T,θ,n</span></span><span class="key key--fn" data-at="5" data-count="1" title="math"><span class="key__face">math</span></span><span class="key key--num" data-at="6" data-count="1" title="3"><span class="key__face">3</span></span><span class="key key--op" data-at="7" data-count="1" title="−"><span class="key__face">−</span></span><span class="key key--num" data-at="8" data-count="1" title="4"><span class="key__face">4</span></span><span class="key key--fn" data-at="9" data-count="1" title="X,T,θ,n"><span class="key__face">X,T,θ,n</span></span><span class="key key--op" data-at="10" data-count="1" title="+"><span class="key__face">+</span></span><span class="key key--num" data-at="11" data-count="1" title="1"><span class="key__face">1</span></span><span class="key key--arrow" data-at="12" data-count="1" title="▼"><span class="key__face">▼</span></span><span class="key key--fn" data-at="13" data-count="1" title="clear"><span class="key__face">clear</span></span><span class="key key--num" data-at="14" data-count="1" title="0"><span class="key__face">0</span></span><span class="key key--top" data-at="15" data-count="1" title="graph"><span class="key__face">graph</span></span><span class="key key--top" data-at="16" data-count="1" title="graph"><span class="key__face">graph</span></span></span>
+    
+    <figure class="lcd"><figcaption>Screen</figcaption><pre>▪X=1.860805853
+ bound={⁻1ᴇ99,1ᴇ99}
+ E1-E2=0</pre></figure>
+  </li><li class="step">
+    <p>For the solution between 0 and 1, set the bound line to {0,1}. Braces are 2nd ( and 2nd ). Guess inside the bound and solve. An error means no solution there.</p>
+    <span class="keys" role="img" aria-label="Keys: ▼, clear, 2nd, ( ({), 0, ,, 1, 2nd, ) (}), ▲, clear, 0, ., 5, graph"><span class="key key--arrow" data-at="0" data-count="1" title="▼"><span class="key__face">▼</span></span><span class="key key--fn" data-at="1" data-count="1" title="clear"><span class="key__face">clear</span></span><span class="key key--second" data-at="2" data-count="1" title="2nd"><span class="key__face">2nd</span></span><span class="key key--fn key--as-2nd" data-at="3" data-count="1" title="{ (2nd ()"><span class="key__fn">{</span><span class="key__base">(</span></span><span class="key key--num" data-at="4" data-count="1" title="0"><span class="key__face">0</span></span><span class="key key--fn" data-at="5" data-count="1" title=","><span class="key__face">,</span></span><span class="key key--num" data-at="6" data-count="1" title="1"><span class="key__face">1</span></span><span class="key key--second" data-at="7" data-count="1" title="2nd"><span class="key__face">2nd</span></span><span class="key key--fn key--as-2nd" data-at="8" data-count="1" title="} (2nd ))"><span class="key__fn">}</span><span class="key__base">)</span></span><span class="key key--arrow" data-at="9" data-count="1" title="▲"><span class="key__face">▲</span></span><span class="key key--fn" data-at="10" data-count="1" title="clear"><span class="key__face">clear</span></span><span class="key key--num" data-at="11" data-count="1" title="0"><span class="key__face">0</span></span><span class="key key--num" data-at="12" data-count="1" title="."><span class="key__face">.</span></span><span class="key key--num" data-at="13" data-count="1" title="5"><span class="key__face">5</span></span><span class="key key--top" data-at="14" data-count="1" title="graph"><span class="key__face">graph</span></span></span>
+    
+    <figure class="lcd"><figcaption>Screen</figcaption><pre>▪X=.2541016884
+ bound={0,1}
+ E1-E2=0</pre></figure>
+  </li><li class="step">
+    <p>solve( does the same on the home screen. Find it in the catalog. ln (the S key) jumps to S.</p>
+    <span class="keys" role="img" aria-label="Keys: 2nd, mode (quit), 2nd, 0 (catalog), ln"><span class="key key--second" data-at="0" data-count="1" title="2nd"><span class="key__face">2nd</span></span><span class="key key--fn key--as-2nd" data-at="1" data-count="1" title="quit (2nd mode)"><span class="key__fn">quit</span><span class="key__base">mode</span></span><span class="key key--second" data-at="2" data-count="1" title="2nd"><span class="key__face">2nd</span></span><span class="key key--num key--as-2nd" data-at="3" data-count="1" title="catalog (2nd 0)"><span class="key__fn">catalog</span><span class="key__base">0</span></span><span class="key key--fn" data-at="4" data-count="1" title="ln"><span class="key__face">ln</span></span></span>
+    
+    <figure class="lcd"><figcaption>Screen</figcaption><pre>CATALOG
+►Sci
+ Select(
+ seq(</pre></figure>
+  </li><li class="step">
+    <p>▼ to solve( and press enter. The order is expression equal to zero, variable, guess, {lower, upper}.</p>
+    
+    
+    <figure class="lcd"><figcaption>Screen</figcaption><pre>solve(X³-4X+1,X,0.5,{0,1})
+               .2541016884</pre></figure>
+  </li></ol>
+        
+      </section>
+
+      
+
+      <section class="example">
+        <h2>Example</h2>
+        <p class="example__q">Solve 2<sup>x</sup> = 7 − 3x.</p>
+        <ol class="example__work"><li>Numeric Solver with E1 = 2^X, E2 = 7 − 3X.</li></ol>
+        <p class="example__a"><span class="label">Answer</span> x = 1.43</p>
+      </section>
+
+      <section class="traps">
+        <h2>Traps</h2>
+        <ul><li>The solver returns one solution, not always the nearest. Graph first to count them, then set the bound around the one you want.</li><li>ERR: NO SIGN CHANGE or BAD GUESS means a poor guess, or no solution. Try another guess.</li><li>The solver changes X. You can use that X on the home screen.</li><li>On paper, write the equation and x = 1.43, not "solver".</li></ul>
+      </section>
+
+      <section>
+        <h2>Practice</h2>
+        <ul class="plist"><li><span class="ref">SL 2.10</span> Solve x + ln x = 5. </li><li><span class="ref">SL 2.10</span> x³ − 5x + 1 = 0 has three solutions. Find the one between −3 and −2. </li><li><span class="ref">SL 1.7</span> Solve 32x − 1 = 50. </li><li><span class="ref">SL 2.9</span> A drink&#39;s temperature in °C, t minutes after pouring, is T(t) = 22 + 68e−0.045t. Find when it is 40 °C. </li></ul>
+        <p><a class="btn btn--primary" href="#lesson-numeric-solver" data-act="practice">Practise these 4</a></p>
+      </section>
+
+      <nav class="pager" aria-label="Lessons">
+        <a href="lessons/composite-inverse/" data-lesson="composite-inverse" rel="prev"><span>Previous</span>Composite and inverse functions with Y-vars</a>
+        <a href="lessons/lines-quadratics/" data-lesson="lines-quadratics" rel="next"><span>Next</span>Lines, the discriminant and quadratic inequalities</a>
+      </nav>
+    </article></div>
+  </main>
+  <aside id="dock" class="dock" aria-label="Calculator">
+    <div id="demo" class="demo" hidden></div>
+    <div id="calc"></div>
+    <a class="btn btn--primary dock__open" href="#sim">Open the calculator</a>
+    <p class="dock__note">Unofficial simulator</p>
+  </aside>
+</div>
+<noscript><p class="noscript">Turn on JavaScript to open the lessons and use the calculator.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

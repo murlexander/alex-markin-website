@@ -2,7 +2,8 @@
 // and the single calculator that "Show me" drives. The theme follows the system setting, or
 // data-theme on <html> when it is set (css/app.css); there is no switch.
 //
-// Routes (plain hashes): #guide, #lesson-<id>, #practice, #sim.
+// Routes (plain hashes): #guide, #lesson-<id>, #practice, #sim. A prerendered lesson page
+// (lessons/<id>/, body data-lesson) opens on its lesson when it has no hash.
 
 import { createPlayer, installScripts } from './guide/player.js';
 import { simulatorHas, featureLabel } from './guide/probe.js';
@@ -91,12 +92,14 @@ function parse(hash) {
   if (h === 'practice') return { name: 'practice', hash: '#practice' };
   if (h === 'sim') return { name: 'sim', hash: '#sim' };
   if (h.startsWith('lesson-')) return { name: 'lesson', id: h.slice(7), hash: `#${h}` };
+  const own = document.body.dataset.lesson;
+  if (!h && own) return { name: 'lesson', id: own, hash: `#lesson-${own}` };
   return { name: 'guide', hash: '#guide' };
 }
 
-// The guide keeps the title written in index.html, which is the one search engines index.
+// Titles as search engines see them; the guide's matches index.html (prerender.test.js checks).
 const TITLES = {
-  guide: document.title,
+  guide: 'Free Online TI-84 Plus CE Simulator | IB Math AA SL Paper 2',
   practice: 'IB Math AA SL paper 2 practice questions | TI-84',
   sim: 'Free online TI-84 Plus CE simulator and key finder',
 };
@@ -159,7 +162,7 @@ function paint(page, next, tasks) {
     practice.renderPractice(view, { getCalc: () => calc, onPlay: showMe });
   } else page.renderReference(view, { hasCalc: !!calc });
   focused = null;
-  document.title = next.name === 'lesson' ? `${page.LESSON[next.id].title} | TI-84 for IB Math AA SL` : TITLES[next.name];
+  document.title = next.name === 'lesson' ? page.lessonTitle(page.LESSON[next.id]) : TITLES[next.name];
 }
 
 // On a narrow screen the guide's contents page shows the top of the calculator as a picture that
@@ -169,6 +172,20 @@ function syncDock() {
 }
 
 window.addEventListener('hashchange', route);
+document.addEventListener('click', (ev) => {
+  if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+  const a = ev.target.closest?.('a[href]');
+  if (!a) return;
+  const href = a.getAttribute('href');
+  const own = document.body.dataset.lesson;
+  // The skip link moves focus; it is not a route.
+  if (href === '#main') { ev.preventDefault(); document.getElementById('main').focus(); return; }
+  // Lesson links point at the lesson pages (lessons/<id>/) so search engines find them; on the
+  // main page a plain click opens the lesson in place instead.
+  if (a.dataset.lesson && !own) { ev.preventDefault(); location.hash = `#lesson-${a.dataset.lesson}`; return; }
+  // On a lesson page <base> points hash links at the main page; all but the Guide stay here.
+  if (own && href.startsWith('#') && href !== '#guide') { ev.preventDefault(); location.hash = href; }
+});
 try { matchMedia('(min-width: 1000px)').addEventListener('change', syncDock); } catch { /* old browser */ }
 document.addEventListener('click', (ev) => {
   // A tap on the tab that is already open scrolls back to the top.

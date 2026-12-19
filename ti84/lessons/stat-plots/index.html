@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../../">
+<title>Histograms, box plots and scatter diagrams | TI-84 for IB Math AA SL</title>
+<meta name="claude:search" content="A study guide and practice set for using the TI-84 Plus CE graphing calculator on IB Mathematics Analysis and Approaches SL paper 2. Lessons give the key sequences for graphs, statistics, calculus and the Python app, with worked examples and common traps. A calculator simulator on the same page demonstrates each sequence, and exam-style tasks are checked to 3 significant figures.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Plots answer &quot;compare the distributions&quot; and &quot;comment on the correlation&quot;, and expose a mistyped value. All three share one set-up screen.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://alex-markin.com/ti84/lessons/stat-plots/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="author" content="alex markin">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="alex markin">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://alex-markin.com/ti84/lessons/stat-plots/">
+<meta property="og:title" content="Histograms, box plots and scatter diagrams | TI-84 for IB Math AA SL">
+<meta property="og:description" content="Plots answer &quot;compare the distributions&quot; and &quot;comment on the correlation&quot;, and expose a mistyped value. All three share one set-up screen.">
+<meta property="og:image" content="https://alex-markin.com/ti84/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GDC Lab: the TI-84 Plus CE simulator next to the lesson list for IB Math paper 2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Histograms, box plots and scatter diagrams | TI-84 for IB Math AA SL">
+<meta name="twitter:description" content="Plots answer &quot;compare the distributions&quot; and &quot;comment on the correlation&quot;, and expose a mistyped value. All three share one set-up screen.">
+<meta name="twitter:image" content="https://alex-markin.com/ti84/img/og.png">
+<meta name="twitter:image:alt" content="GDC Lab: the TI-84 Plus CE simulator next to the lesson list for IB Math paper 2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://alex-markin.com/ti84/lessons/stat-plots/#lesson",
+      "url": "https://alex-markin.com/ti84/lessons/stat-plots/",
+      "name": "Histograms, box plots and scatter diagrams",
+      "headline": "Histograms, box plots and scatter diagrams | TI-84 for IB Math AA SL",
+      "description": "Plots answer \"compare the distributions\" and \"comment on the correlation\", and expose a mistyped value. All three share one set-up screen.",
+      "inLanguage": "en",
+      "learningResourceType": "lesson",
+      "educationalLevel": "IB Diploma Programme",
+      "isAccessibleForFree": true,
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "TI-84 Plus CE graphing calculator (GDC)"
+        },
+        {
+          "@type": "Thing",
+          "name": "Statistics & probability"
+        }
+      ],
+      "educationalAlignment": {
+        "@type": "AlignmentObject",
+        "alignmentType": "teaches",
+        "educationalFramework": "IB Mathematics: Analysis and Approaches SL",
+        "targetName": "SL 4.1, 4.2, 4.4"
+      },
+      "image": "https://alex-markin.com/ti84/img/og.png",
+      "isPartOf": {
+        "@id": "https://alex-markin.com/ti84/#app"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://alex-markin.com/#alex-markin",
+        "name": "alex markin",
+        "url": "https://alex-markin.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "TI-84 guide for IB Math AA SL",
+          "item": "https://alex-markin.com/ti84/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Histograms, box plots and scatter diagrams",
+          "item": "https://alex-markin.com/ti84/lessons/stat-plots/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="js/early.js"></script>
+<meta name="color-scheme" content="light dark">
+<link rel="modulepreload" href="./js/main.js">
+<link rel="modulepreload" href="./js/ui/calculator.js">
+<link rel="modulepreload" href="./js/ui/core.js">
+<link rel="modulepreload" href="./js/engine/index.js">
+<link rel="preload" href="fonts/stixtwotext-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/martianmono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/calc.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-view="guide" data-page="lesson" data-lesson="stat-plots">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <header class="top">
+    <a class="brand" href="#guide">GDC Lab</a>
+    <p class="top__what">Free online TI-84 Plus CE simulator and guide for IB Math AA SL</p>
+    <a class="home" href="../">alex-markin.com</a>
+  </header>
+  <nav class="tabs" aria-label="Views">
+    <div class="tabs__in">
+      <a href="#guide" data-tab="guide">Guide</a>
+      <a href="#practice" data-tab="practice">Practice</a>
+      <a href="#sim" data-tab="sim"><span class="tabs__narrow">Calculator</span><span class="tabs__wide">Key finder</span></a>
+    </div>
+  </nav>
+  <main id="main" tabindex="-1">
+    <div id="view">
+    <article class="lesson page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#guide">Guide</a> <span aria-hidden="true">/</span> <span>Statistics &amp; probability</span></nav>
+      <header class="lesson__head">
+        <p class="lesson__ref"><span class="ref">SL 4.1, 4.2, 4.4</span></p>
+        <h1>Histograms, box plots and scatter diagrams</h1>
+        <p class="lesson__why">Plots answer "compare the distributions" and "comment on the correlation", and expose a mistyped value. All three share one set-up screen.</p>
+        <div class="lesson__go">
+          <button type="button" class="btn btn--primary btn--big" data-act="show">Show me</button>
+          <a class="btn" href="#lesson-stat-plots" data-act="practice">Practise (4)</a>
+        </div>
+        <p class="fine">The demo draws both box plots, traces each one, then switches them off.</p>
+      </header>
+
+      <section>
+        <h2>Steps</h2>
+        <ol class="steps"><li class="step">
+    <p>Put the test scores of classes A and B in L1 and L2.</p>
+    <span class="keys" role="img" aria-label="Keys: stat, 1, ▲, clear, enter, ▶, clear, enter, ◀, ▼, 4, 1, enter, 4, 5, enter, 4, 8, enter, 5, 5, enter, 6, 0, enter, 6, 3, enter, 6, 8, enter, ▶, 3, 5, enter, 4, 7, enter, 5, 0, enter, 5, 3, enter, 5, 6, enter, 5, 7, enter, 7, 9, enter"><span class="key key--fn" data-at="0" data-count="1" title="stat"><span class="key__face">stat</span></span><span class="key key--num" data-at="1" data-count="1" title="1"><span class="key__face">1</span></span><span class="key key--arrow" data-at="2" data-count="1" title="▲"><span class="key__face">▲</span></span><span class="key key--fn" data-at="3" data-count="1" title="clear"><span class="key__face">clear</span></span><span class="key key--enter" data-at="4" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--arrow" data-at="5" data-count="1" title="▶"><span class="key__face">▶</span></span><span class="key key--fn" data-at="6" data-count="1" title="clear"><span class="key__face">clear</span></span><span class="key key--enter" data-at="7" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--arrow" data-at="8" data-count="1" title="◀"><span class="key__face">◀</span></span><span class="key key--arrow" data-at="9" data-count="1" title="▼"><span class="key__face">▼</span></span><span class="key key--num" data-at="10" data-count="1" title="4"><span class="key__face">4</span></span><span class="key key--num" data-at="11" data-count="1" title="1"><span class="key__face">1</span></span><span class="key key--enter" data-at="12" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--num" data-at="13" data-count="1" title="4"><span class="key__face">4</span></span><span class="key key--num" data-at="14" data-count="1" title="5"><span class="key__face">5</span></span><span class="key key--enter" data-at="15" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--num" data-at="16" data-count="1" title="4"><span class="key__face">4</span></span><span class="key key--num" data-at="17" data-count="1" title="8"><span class="key__face">8</span></span><span class="key key--enter" data-at="18" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--num" data-at="19" data-count="1" title="5"><span class="key__face">5</span></span><span class="key key--num" data-at="20" data-count="1" title="5"><span class="key__face">5</span></span><span class="key key--enter" data-at="21" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--num" data-at="22" data-count="1" title="6"><span class="key__face">6</span></span><span class="key key--num" data-at="23" data-count="1" title="0"><span class="key__face">0</span></span><span class="key key--enter" data-at="24" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--num" data-at="25" data-count="1" title="6"><span class="key__face">6</span></span><span class="key key--num" data-at="26" data-count="1" title="3"><span class="key__face">3</span></span><span class="key key--enter" data-at="27" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--num" data-at="28" data-count="1" title="6"><span class="key__face">6</span></span><span class="key key--num" data-at="29" data-count="1" title="8"><span class="key__face">8</span></span><span class="key key--enter" data-at="30" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--arrow" data-at="31" data-count="1" title="▶"><span class="key__face">▶</span></span><span class="key key--num" data-at="32" data-count="1" title="3"><span class="key__face">3</span></span><span class="key key--num" data-at="33" data-count="1" title="5"><span class="key__face">5</span></span><span class="key key--enter" data-at="34" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--num" data-at="35" data-count="1" title="4"><span class="key__face">4</span></span><span class="key key--num" data-at="36" data-count="1" title="7"><span class="key__face">7</span></span><span class="key key--enter" data-at="37" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--num" data-at="38" data-count="1" title="5"><span class="key__face">5</span></span><span class="key key--num" data-at="39" data-count="1" title="0"><span class="key__face">0</span></span><span class="key key--enter" data-at="40" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--num" data-at="41" data-count="1" title="5"><span class="key__face">5</span></span><span class="key key--num" data-at="42" data-count="1" title="3"><span class="key__face">3</span></span><span class="key key--enter" data-at="43" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--num" data-at="44" data-count="1" title="5"><span class="key__face">5</span></span><span class="key key--num" data-at="45" data-count="1" title="6"><span class="key__face">6</span></span><span class="key key--enter" data-at="46" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--num" data-at="47" data-count="1" title="5"><span class="key__face">5</span></span><span class="key key--num" data-at="48" data-count="1" title="7"><span class="key__face">7</span></span><span class="key key--enter" data-at="49" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--num" data-at="50" data-count="1" title="7"><span class="key__face">7</span></span><span class="key key--num" data-at="51" data-count="1" title="9"><span class="key__face">9</span></span><span class="key key--enter" data-at="52" data-count="1" title="enter"><span class="key__face">enter</span></span></span>
+    
+    <figure class="lcd"><figcaption>Screen</figcaption><pre>L1    L2
+41    35
+45    47
+48    50
+…</pre></figure>
+  </li><li class="step">
+    <p>Turn Plot1 on with the fourth icon, the box plot that shows outliers as points. The Type cursor starts on the last type used (the first icon after a reset).</p>
+    <span class="keys" role="img" aria-label="Keys: 2nd, y= (stat plot), 1, enter, ▼, ▶ ×3, enter"><span class="key key--second" data-at="0" data-count="1" title="2nd"><span class="key__face">2nd</span></span><span class="key key--top key--as-2nd" data-at="1" data-count="1" title="stat plot (2nd y=)"><span class="key__fn">stat plot</span><span class="key__base">y=</span></span><span class="key key--num" data-at="2" data-count="1" title="1"><span class="key__face">1</span></span><span class="key key--enter" data-at="3" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--arrow" data-at="4" data-count="1" title="▼"><span class="key__face">▼</span></span><span class="key key--arrow" data-at="5" data-count="3" title="▶"><span class="key__face">▶</span></span><span class="key__times">×3</span><span class="key key--enter" data-at="8" data-count="1" title="enter"><span class="key__face">enter</span></span></span>
+    
+    
+  </li><li class="step">
+    <p>Set Plot2 the same way, with Xlist L2.</p>
+    <span class="keys" role="img" aria-label="Keys: 2nd, y= (stat plot), 2, enter, ▼, ▶ ×3, enter, ▼, clear, 2nd, 2 (L2), enter"><span class="key key--second" data-at="0" data-count="1" title="2nd"><span class="key__face">2nd</span></span><span class="key key--top key--as-2nd" data-at="1" data-count="1" title="stat plot (2nd y=)"><span class="key__fn">stat plot</span><span class="key__base">y=</span></span><span class="key key--num" data-at="2" data-count="1" title="2"><span class="key__face">2</span></span><span class="key key--enter" data-at="3" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--arrow" data-at="4" data-count="1" title="▼"><span class="key__face">▼</span></span><span class="key key--arrow" data-at="5" data-count="3" title="▶"><span class="key__face">▶</span></span><span class="key__times">×3</span><span class="key key--enter" data-at="8" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--arrow" data-at="9" data-count="1" title="▼"><span class="key__face">▼</span></span><span class="key key--fn" data-at="10" data-count="1" title="clear"><span class="key__face">clear</span></span><span class="key key--second" data-at="11" data-count="1" title="2nd"><span class="key__face">2nd</span></span><span class="key key--num key--as-2nd" data-at="12" data-count="1" title="L2 (2nd 2)"><span class="key__fn">L2</span><span class="key__base">2</span></span><span class="key key--enter" data-at="13" data-count="1" title="enter"><span class="key__face">enter</span></span></span>
+    
+    
+  </li><li class="step">
+    <p>ZoomStat draws both boxes. In trace, ◀ and ▶ step through minX, Q₁, Med, Q₃ and maxX.</p>
+    <span class="keys" role="img" aria-label="Keys: zoom, 9, trace, ◀, ▶ ×2"><span class="key key--top" data-at="0" data-count="1" title="zoom"><span class="key__face">zoom</span></span><span class="key key--num" data-at="1" data-count="1" title="9"><span class="key__face">9</span></span><span class="key key--top" data-at="2" data-count="1" title="trace"><span class="key__face">trace</span></span><span class="key key--arrow" data-at="3" data-count="1" title="◀"><span class="key__face">◀</span></span><span class="key key--arrow" data-at="4" data-count="2" title="▶"><span class="key__face">▶</span></span><span class="key__times">×2</span></span>
+    
+    <figure class="lcd"><figcaption>Screen</figcaption><pre>P1:L1
+Q3=63</pre></figure>
+  </li><li class="step">
+    <p>▼ moves to the second plot. Its whisker ends at 57. The next point, X = 79, is an outlier.</p>
+    <span class="keys" role="img" aria-label="Keys: ▼, ◀, ▶ ×4"><span class="key key--arrow" data-at="0" data-count="1" title="▼"><span class="key__face">▼</span></span><span class="key key--arrow" data-at="1" data-count="1" title="◀"><span class="key__face">◀</span></span><span class="key key--arrow" data-at="2" data-count="4" title="▶"><span class="key__face">▶</span></span><span class="key__times">×4</span></span>
+    
+    <figure class="lcd"><figcaption>Screen</figcaption><pre>P2:L2
+X=79</pre></figure>
+  </li><li class="step">
+    <p>1-Var Stats lists the same five numbers. For L2, put L2 in the List field.</p>
+    <span class="keys" role="img" aria-label="Keys: stat, ▶, 1, ▼ ×2, enter, ▼ ×5"><span class="key key--fn" data-at="0" data-count="1" title="stat"><span class="key__face">stat</span></span><span class="key key--arrow" data-at="1" data-count="1" title="▶"><span class="key__face">▶</span></span><span class="key key--num" data-at="2" data-count="1" title="1"><span class="key__face">1</span></span><span class="key key--arrow" data-at="3" data-count="2" title="▼"><span class="key__face">▼</span></span><span class="key__times">×2</span><span class="key key--enter" data-at="5" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--arrow" data-at="6" data-count="5" title="▼"><span class="key__face">▼</span></span><span class="key__times">×5</span></span>
+    
+    <figure class="lcd"><figcaption>Screen</figcaption><pre> minX=41
+ Q₁=45
+ Med=55
+ Q₃=63
+ maxX=68</pre></figure>
+  </li><li class="step">
+    <p>For a histogram, choose the third icon. After ZoomStat, set Xmin to the first class boundary and Xscl to the class width. For a frequency table, put the frequencies in Freq.</p>
+    
+    
+    
+  </li><li class="step">
+    <p>For a scatter diagram, choose the first icon with Xlist L1 and Ylist L2. Before any regression, check its shape, its slope and any point far from the rest.</p>
+    
+    
+    
+  </li><li class="step">
+    <p>Switch the plots off when you finish.</p>
+    <span class="keys" role="img" aria-label="Keys: 2nd, y= (stat plot), 4, enter"><span class="key key--second" data-at="0" data-count="1" title="2nd"><span class="key__face">2nd</span></span><span class="key key--top key--as-2nd" data-at="1" data-count="1" title="stat plot (2nd y=)"><span class="key__fn">stat plot</span><span class="key__base">y=</span></span><span class="key key--num" data-at="2" data-count="1" title="4"><span class="key__face">4</span></span><span class="key key--enter" data-at="3" data-count="1" title="enter"><span class="key__face">enter</span></span></span>
+    
+    
+  </li></ol>
+        
+      </section>
+
+      
+
+      <section class="example">
+        <h2>Example</h2>
+        <p class="example__q">Class A scored 41, 45, 48, 55, 60, 63, 68 and class B scored 35, 47, 50, 53, 56, 57, 79. Compare the two distributions.</p>
+        <ol class="example__work"><li>A: median 55, Q₁ = 45, Q₃ = 63, so IQR = 18.</li><li>B: median 53, Q₁ = 47, Q₃ = 57, so IQR = 10. 79 is above 57 + 1.5 × 10 = 72, so it is an outlier.</li></ol>
+        <p class="example__a"><span class="label">Answer</span> Class A scored slightly higher on average (median 55 against 53). Class B is less spread out in the middle (IQR 10 against 18), but has an outlier at 79.</p>
+      </section>
+
+      <section class="traps">
+        <h2>Traps</h2>
+        <ul><li>Compare an average (median) and a spread (IQR or range), both in context.</li><li>A plot left on appears on every later graph and gives ERR: DIM MISMATCH when its lists change.</li><li>In a sketch, mark an outlier with a cross and end the whisker at the last value that is not an outlier.</li><li>Correlation is not causation. A strong r says nothing beyond the data.</li></ul>
+      </section>
+
+      <section>
+        <h2>Practice</h2>
+        <ul class="plist"><li><span class="ref">SL 4.1, 4.2</span> Journey times, in minutes, on two routes: Route A: 22, 25, 26, 28, 30, 31, 33, 35, 41 Route B: 18, 24, 27,… </li><li><span class="ref">SL 4.2</span> Enter the marks 12, 17, 23, 25, 28, 31, 34, 36, 38, 41, 45, 49 in L1. Make Plot1 a histogram of L1 with cla… </li><li><span class="ref">SL 4.1, 4.2</span> Times, in minutes, of 11 runners: 12, 15, 17, 18, 21, 22, 24, 25, 28, 31, 52. Find the interquartile range,… </li><li><span class="ref">SL 4.4</span> Daily screen time x (hours) and sleep y (hours) for eight students: Find Pearson&#39;s product-moment correlati… </li></ul>
+        <p><a class="btn btn--primary" href="#lesson-stat-plots" data-act="practice">Practise these 4</a></p>
+      </section>
+
+      <nav class="pager" aria-label="Lessons">
+        <a href="lessons/grouped-cumulative/" data-lesson="grouped-cumulative" rel="prev"><span>Previous</span>Grouped data, cumulative frequency and percentiles</a>
+        <a href="lessons/linreg/" data-lesson="linreg" rel="next"><span>Next</span>Linear regression with r and predictions</a>
+      </nav>
+    </article></div>
+  </main>
+  <aside id="dock" class="dock" aria-label="Calculator">
+    <div id="demo" class="demo" hidden></div>
+    <div id="calc"></div>
+    <a class="btn btn--primary dock__open" href="#sim">Open the calculator</a>
+    <p class="dock__note">Unofficial simulator</p>
+  </aside>
+</div>
+<noscript><p class="noscript">Turn on JavaScript to open the lessons and use the calculator.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

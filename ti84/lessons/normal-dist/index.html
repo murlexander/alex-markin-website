@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../../">
+<title>The normal distribution: normalcdf and invNorm | TI-84 for IB Math AA SL</title>
+<meta name="claude:search" content="A study guide and practice set for using the TI-84 Plus CE graphing calculator on IB Mathematics Analysis and Approaches SL paper 2. Lessons give the key sequences for graphs, statistics, calculus and the Python app, with worked examples and common traps. A calculator simulator on the same page demonstrates each sequence, and exam-style tasks are checked to 3 significant figures.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A regular section B question. normalcdf gives a probability and invNorm gives a value. Keys, screens and practice on a free TI-84 Plus CE simulator.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://alex-markin.com/ti84/lessons/normal-dist/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="author" content="alex markin">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="alex markin">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://alex-markin.com/ti84/lessons/normal-dist/">
+<meta property="og:title" content="The normal distribution: normalcdf and invNorm | TI-84 for IB Math AA SL">
+<meta property="og:description" content="A regular section B question. normalcdf gives a probability and invNorm gives a value. Keys, screens and practice on a free TI-84 Plus CE simulator.">
+<meta property="og:image" content="https://alex-markin.com/ti84/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GDC Lab: the TI-84 Plus CE simulator next to the lesson list for IB Math paper 2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The normal distribution: normalcdf and invNorm | TI-84 for IB Math AA SL">
+<meta name="twitter:description" content="A regular section B question. normalcdf gives a probability and invNorm gives a value. Keys, screens and practice on a free TI-84 Plus CE simulator.">
+<meta name="twitter:image" content="https://alex-markin.com/ti84/img/og.png">
+<meta name="twitter:image:alt" content="GDC Lab: the TI-84 Plus CE simulator next to the lesson list for IB Math paper 2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://alex-markin.com/ti84/lessons/normal-dist/#lesson",
+      "url": "https://alex-markin.com/ti84/lessons/normal-dist/",
+      "name": "The normal distribution: normalcdf and invNorm",
+      "headline": "The normal distribution: normalcdf and invNorm | TI-84 for IB Math AA SL",
+      "description": "A regular section B question. normalcdf gives a probability and invNorm gives a value. Keys, screens and practice on a free TI-84 Plus CE simulator.",
+      "inLanguage": "en",
+      "learningResourceType": "lesson",
+      "educationalLevel": "IB Diploma Programme",
+      "isAccessibleForFree": true,
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "TI-84 Plus CE graphing calculator (GDC)"
+        },
+        {
+          "@type": "Thing",
+          "name": "Statistics & probability"
+        }
+      ],
+      "educationalAlignment": {
+        "@type": "AlignmentObject",
+        "alignmentType": "teaches",
+        "educationalFramework": "IB Mathematics: Analysis and Approaches SL",
+        "targetName": "SL 4.9"
+      },
+      "image": "https://alex-markin.com/ti84/img/og.png",
+      "isPartOf": {
+        "@id": "https://alex-markin.com/ti84/#app"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://alex-markin.com/#alex-markin",
+        "name": "alex markin",
+        "url": "https://alex-markin.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "TI-84 guide for IB Math AA SL",
+          "item": "https://alex-markin.com/ti84/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "The normal distribution: normalcdf and invNorm",
+          "item": "https://alex-markin.com/ti84/lessons/normal-dist/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="js/early.js"></script>
+<meta name="color-scheme" content="light dark">
+<link rel="modulepreload" href="./js/main.js">
+<link rel="modulepreload" href="./js/ui/calculator.js">
+<link rel="modulepreload" href="./js/ui/core.js">
+<link rel="modulepreload" href="./js/engine/index.js">
+<link rel="preload" href="fonts/stixtwotext-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/martianmono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/calc.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-view="guide" data-page="lesson" data-lesson="normal-dist">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <header class="top">
+    <a class="brand" href="#guide">GDC Lab</a>
+    <p class="top__what">Free online TI-84 Plus CE simulator and guide for IB Math AA SL</p>
+    <a class="home" href="../">alex-markin.com</a>
+  </header>
+  <nav class="tabs" aria-label="Views">
+    <div class="tabs__in">
+      <a href="#guide" data-tab="guide">Guide</a>
+      <a href="#practice" data-tab="practice">Practice</a>
+      <a href="#sim" data-tab="sim"><span class="tabs__narrow">Calculator</span><span class="tabs__wide">Key finder</span></a>
+    </div>
+  </nav>
+  <main id="main" tabindex="-1">
+    <div id="view">
+    <article class="lesson page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#guide">Guide</a> <span aria-hidden="true">/</span> <span>Statistics &amp; probability</span></nav>
+      <header class="lesson__head">
+        <p class="lesson__ref"><span class="ref">SL 4.9</span> <span class="tag">Distributions</span></p>
+        <h1>The normal distribution: normalcdf and invNorm</h1>
+        <p class="lesson__why">A regular section B question. normalcdf gives a probability and invNorm gives a value.</p>
+        <div class="lesson__go">
+          <button type="button" class="btn btn--primary btn--big" data-act="show">Show me</button>
+          <a class="btn" href="#lesson-normal-dist" data-act="practice">Practise (4)</a>
+        </div>
+        
+      </header>
+
+      <section>
+        <h2>Steps</h2>
+        <ol class="steps"><li class="step">
+    <p>normalcdf( (2nd distr, 2) gives the probability between two values. For X ~ N(50, 4²), P(45 &lt; X &lt; 58):</p>
+    <span class="keys" role="img" aria-label="Keys: 2nd, vars (distr), 2, 4, 5, enter, 5, 8, enter, 5, 0, enter, 4, enter ×3"><span class="key key--second" data-at="0" data-count="1" title="2nd"><span class="key__face">2nd</span></span><span class="key key--fn key--as-2nd" data-at="1" data-count="1" title="distr (2nd vars)"><span class="key__fn">distr</span><span class="key__base">vars</span></span><span class="key key--num" data-at="2" data-count="1" title="2"><span class="key__face">2</span></span><span class="key key--num" data-at="3" data-count="1" title="4"><span class="key__face">4</span></span><span class="key key--num" data-at="4" data-count="1" title="5"><span class="key__face">5</span></span><span class="key key--enter" data-at="5" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--num" data-at="6" data-count="1" title="5"><span class="key__face">5</span></span><span class="key key--num" data-at="7" data-count="1" title="8"><span class="key__face">8</span></span><span class="key key--enter" data-at="8" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--num" data-at="9" data-count="1" title="5"><span class="key__face">5</span></span><span class="key key--num" data-at="10" data-count="1" title="0"><span class="key__face">0</span></span><span class="key key--enter" data-at="11" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--num" data-at="12" data-count="1" title="4"><span class="key__face">4</span></span><span class="key key--enter" data-at="13" data-count="3" title="enter"><span class="key__face">enter</span></span><span class="key__times">×3</span></span>
+    
+    <figure class="lcd"><figcaption>Screen</figcaption><pre>normalcdf(45,58,50,4)
+               .8716000944</pre></figure>
+  </li><li class="step">
+    <p>For "less than", the lower bound is ⁻1ᴇ99, typed (−) 1 2nd EE 99. For "greater than", the upper bound is 1ᴇ99.</p>
+    
+    
+    
+  </li><li class="step">
+    <p>invNorm( (2nd distr, 3) turns a probability into a value. Area is the probability to the <b>left</b>. For P(X &lt; k) = 0.9:</p>
+    <span class="keys" role="img" aria-label="Keys: 2nd, vars (distr), 3, 0, ., 9, enter, 5, 0, enter, 4, enter, ▼, enter ×2"><span class="key key--second" data-at="0" data-count="1" title="2nd"><span class="key__face">2nd</span></span><span class="key key--fn key--as-2nd" data-at="1" data-count="1" title="distr (2nd vars)"><span class="key__fn">distr</span><span class="key__base">vars</span></span><span class="key key--num" data-at="2" data-count="1" title="3"><span class="key__face">3</span></span><span class="key key--num" data-at="3" data-count="1" title="0"><span class="key__face">0</span></span><span class="key key--num" data-at="4" data-count="1" title="."><span class="key__face">.</span></span><span class="key key--num" data-at="5" data-count="1" title="9"><span class="key__face">9</span></span><span class="key key--enter" data-at="6" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--num" data-at="7" data-count="1" title="5"><span class="key__face">5</span></span><span class="key key--num" data-at="8" data-count="1" title="0"><span class="key__face">0</span></span><span class="key key--enter" data-at="9" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--num" data-at="10" data-count="1" title="4"><span class="key__face">4</span></span><span class="key key--enter" data-at="11" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--arrow" data-at="12" data-count="1" title="▼"><span class="key__face">▼</span></span><span class="key key--enter" data-at="13" data-count="2" title="enter"><span class="key__face">enter</span></span><span class="key__times">×2</span></span>
+    
+    <figure class="lcd"><figcaption>Screen</figcaption><pre>invNorm(0.9,50,4,LEFT)
+               55.12620626</pre></figure>
+  </li><li class="step">
+    <p>For a right tail, P(X &gt; k) = 0.15, enter area 0.85, or set Tail to RIGHT and enter 0.15.</p>
+    
+    
+    
+  </li><li class="step">
+    <p>With μ = 0 and σ = 1, invNorm( gives a z-value. The next lesson uses it to find an unknown μ or σ.</p>
+    
+    
+    
+  </li></ol>
+        
+      </section>
+
+      
+
+      <section class="example">
+        <h2>Example</h2>
+        <p class="example__q">X ~ N(50, 4²). Find P(45 &lt; X &lt; 58) and the value k for which P(X &lt; k) = 0.9.</p>
+        <ol class="example__work"><li>normalcdf(45, 58, 50, 4) = 0.87160…</li><li>invNorm(0.9, 50, 4) = 55.126…</li></ol>
+        <p class="example__a"><span class="label">Answer</span> 0.872; k = 55.1</p>
+      </section>
+
+      <section class="traps">
+        <h2>Traps</h2>
+        <ul><li>The calculator wants σ, not σ². N(50, 16) means σ = 4.</li><li>Write X ~ N(50, 4²), P(45 &lt; X &lt; 58) = 0.872 and a sketch. Calculator syntax does not count as working.</li><li>Check μ and σ before you paste. Pressing enter without typing keeps the old value.</li></ul>
+      </section>
+
+      <section>
+        <h2>Practice</h2>
+        <ul class="plist"><li><span class="ref">SL 4.9</span> Student heights are normally distributed with mean 172 cm and standard deviation 8.5 cm. Find the probabili… </li><li><span class="ref">SL 4.9</span> With N(172, 8.5²), find the probability that a student is taller than 190 cm. </li><li><span class="ref">SL 4.9</span> Apple masses are normally distributed with mean 52 g and standard deviation 6 g. 90% of apples have a mass… </li><li><span class="ref">SL 4.9</span> For the same apples, N(52, 6²), the heaviest 15% are &quot;large&quot;. Find the least mass of a large apple. </li></ul>
+        <p><a class="btn btn--primary" href="#lesson-normal-dist" data-act="practice">Practise these 4</a></p>
+      </section>
+
+      <nav class="pager" aria-label="Lessons">
+        <a href="lessons/binomial-dist/" data-lesson="binomial-dist" rel="prev"><span>Previous</span>Discrete random variables and the binomial distribution</a>
+        <a href="lessons/normal-unknowns/" data-lesson="normal-unknowns" rel="next"><span>Next</span>Normal distribution: unknown μ or σ</a>
+      </nav>
+    </article></div>
+  </main>
+  <aside id="dock" class="dock" aria-label="Calculator">
+    <div id="demo" class="demo" hidden></div>
+    <div id="calc"></div>
+    <a class="btn btn--primary dock__open" href="#sim">Open the calculator</a>
+    <p class="dock__note">Unofficial simulator</p>
+  </aside>
+</div>
+<noscript><p class="noscript">Turn on JavaScript to open the lessons and use the calculator.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

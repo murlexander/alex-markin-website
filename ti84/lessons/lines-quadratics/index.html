@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../../">
+<title>Lines, the discriminant and quadratic inequalities | TI-84 for IB Math AA SL</title>
+<meta name="claude:search" content="A study guide and practice set for using the TI-84 Plus CE graphing calculator on IB Mathematics Analysis and Approaches SL paper 2. Lessons give the key sequences for graphs, statistics, calculus and the Python app, with worked examples and common traps. A calculator simulator on the same page demonstrates each sequence, and exam-style tasks are checked to 3 significant figures.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Here the method is algebra and the calculator checks it. Marks go on sign slips and the wrong side of an inequality.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://alex-markin.com/ti84/lessons/lines-quadratics/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="author" content="alex markin">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="alex markin">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://alex-markin.com/ti84/lessons/lines-quadratics/">
+<meta property="og:title" content="Lines, the discriminant and quadratic inequalities | TI-84 for IB Math AA SL">
+<meta property="og:description" content="Here the method is algebra and the calculator checks it. Marks go on sign slips and the wrong side of an inequality.">
+<meta property="og:image" content="https://alex-markin.com/ti84/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GDC Lab: the TI-84 Plus CE simulator next to the lesson list for IB Math paper 2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lines, the discriminant and quadratic inequalities | TI-84 for IB Math AA SL">
+<meta name="twitter:description" content="Here the method is algebra and the calculator checks it. Marks go on sign slips and the wrong side of an inequality.">
+<meta name="twitter:image" content="https://alex-markin.com/ti84/img/og.png">
+<meta name="twitter:image:alt" content="GDC Lab: the TI-84 Plus CE simulator next to the lesson list for IB Math paper 2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://alex-markin.com/ti84/lessons/lines-quadratics/#lesson",
+      "url": "https://alex-markin.com/ti84/lessons/lines-quadratics/",
+      "name": "Lines, the discriminant and quadratic inequalities",
+      "headline": "Lines, the discriminant and quadratic inequalities | TI-84 for IB Math AA SL",
+      "description": "Here the method is algebra and the calculator checks it. Marks go on sign slips and the wrong side of an inequality.",
+      "inLanguage": "en",
+      "learningResourceType": "lesson",
+      "educationalLevel": "IB Diploma Programme",
+      "isAccessibleForFree": true,
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "TI-84 Plus CE graphing calculator (GDC)"
+        },
+        {
+          "@type": "Thing",
+          "name": "Functions"
+        }
+      ],
+      "educationalAlignment": {
+        "@type": "AlignmentObject",
+        "alignmentType": "teaches",
+        "educationalFramework": "IB Mathematics: Analysis and Approaches SL",
+        "targetName": "SL 2.1, 2.6, 2.7"
+      },
+      "image": "https://alex-markin.com/ti84/img/og.png",
+      "isPartOf": {
+        "@id": "https://alex-markin.com/ti84/#app"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://alex-markin.com/#alex-markin",
+        "name": "alex markin",
+        "url": "https://alex-markin.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "TI-84 guide for IB Math AA SL",
+          "item": "https://alex-markin.com/ti84/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Lines, the discriminant and quadratic inequalities",
+          "item": "https://alex-markin.com/ti84/lessons/lines-quadratics/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="js/early.js"></script>
+<meta name="color-scheme" content="light dark">
+<link rel="modulepreload" href="./js/main.js">
+<link rel="modulepreload" href="./js/ui/calculator.js">
+<link rel="modulepreload" href="./js/ui/core.js">
+<link rel="modulepreload" href="./js/engine/index.js">
+<link rel="preload" href="fonts/stixtwotext-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/martianmono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/calc.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-view="guide" data-page="lesson" data-lesson="lines-quadratics">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <header class="top">
+    <a class="brand" href="#guide">GDC Lab</a>
+    <p class="top__what">Free online TI-84 Plus CE simulator and guide for IB Math AA SL</p>
+    <a class="home" href="../">alex-markin.com</a>
+  </header>
+  <nav class="tabs" aria-label="Views">
+    <div class="tabs__in">
+      <a href="#guide" data-tab="guide">Guide</a>
+      <a href="#practice" data-tab="practice">Practice</a>
+      <a href="#sim" data-tab="sim"><span class="tabs__narrow">Calculator</span><span class="tabs__wide">Key finder</span></a>
+    </div>
+  </nav>
+  <main id="main" tabindex="-1">
+    <div id="view">
+    <article class="lesson page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#guide">Guide</a> <span aria-hidden="true">/</span> <span>Functions</span></nav>
+      <header class="lesson__head">
+        <p class="lesson__ref"><span class="ref">SL 2.1, 2.6, 2.7</span></p>
+        <h1>Lines, the discriminant and quadratic inequalities</h1>
+        <p class="lesson__why">Here the method is algebra and the calculator checks it. Marks go on sign slips and the wrong side of an inequality.</p>
+        <div class="lesson__go">
+          <button type="button" class="btn btn--primary btn--big" data-act="show">Show me</button>
+          <a class="btn" href="#lesson-lines-quadratics" data-act="practice">Practise (3)</a>
+        </div>
+        
+      </header>
+
+      <section>
+        <h2>Steps</h2>
+        <ol class="steps"><li class="step">
+    <p>Store the gradient through (−2, 7) and (6, 1): m = (1 − 7)/(6 − (−2)).</p>
+    <span class="keys" role="img" aria-label="Keys: (, 1, −, 7, ), ÷, (, 6, −, (−), 2, ), sto→, alpha, ÷ (M), enter"><span class="key key--fn" data-at="0" data-count="1" title="("><span class="key__face">(</span></span><span class="key key--num" data-at="1" data-count="1" title="1"><span class="key__face">1</span></span><span class="key key--op" data-at="2" data-count="1" title="−"><span class="key__face">−</span></span><span class="key key--num" data-at="3" data-count="1" title="7"><span class="key__face">7</span></span><span class="key key--fn" data-at="4" data-count="1" title=")"><span class="key__face">)</span></span><span class="key key--op" data-at="5" data-count="1" title="÷"><span class="key__face">÷</span></span><span class="key key--fn" data-at="6" data-count="1" title="("><span class="key__face">(</span></span><span class="key key--num" data-at="7" data-count="1" title="6"><span class="key__face">6</span></span><span class="key key--op" data-at="8" data-count="1" title="−"><span class="key__face">−</span></span><span class="key key--num" data-at="9" data-count="1" title="(−)"><span class="key__face">(−)</span></span><span class="key key--num" data-at="10" data-count="1" title="2"><span class="key__face">2</span></span><span class="key key--fn" data-at="11" data-count="1" title=")"><span class="key__face">)</span></span><span class="key key--fn" data-at="12" data-count="1" title="sto→"><span class="key__face">sto→</span></span><span class="key key--alpha" data-at="13" data-count="1" title="alpha"><span class="key__face">alpha</span></span><span class="key key--op key--as-alpha" data-at="14" data-count="1" title="M (alpha ÷)"><span class="key__fn">M</span><span class="key__base">÷</span></span><span class="key key--enter" data-at="15" data-count="1" title="enter"><span class="key__face">enter</span></span></span>
+    
+    <figure class="lcd"><figcaption>Screen</figcaption><pre>(1-7)/(6-⁻2)→M
+                      ⁻.75</pre></figure>
+  </li><li class="step">
+    <p>The intercept is c = y₁ − m x₁. A perpendicular gradient is −1/m.</p>
+    <span class="keys" role="img" aria-label="Keys: 7, −, alpha, ÷ (M), ×, (−), 2, enter, (−), 1, ÷, alpha, ÷ (M), enter"><span class="key key--num" data-at="0" data-count="1" title="7"><span class="key__face">7</span></span><span class="key key--op" data-at="1" data-count="1" title="−"><span class="key__face">−</span></span><span class="key key--alpha" data-at="2" data-count="1" title="alpha"><span class="key__face">alpha</span></span><span class="key key--op key--as-alpha" data-at="3" data-count="1" title="M (alpha ÷)"><span class="key__fn">M</span><span class="key__base">÷</span></span><span class="key key--op" data-at="4" data-count="1" title="×"><span class="key__face">×</span></span><span class="key key--num" data-at="5" data-count="1" title="(−)"><span class="key__face">(−)</span></span><span class="key key--num" data-at="6" data-count="1" title="2"><span class="key__face">2</span></span><span class="key key--enter" data-at="7" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--num" data-at="8" data-count="1" title="(−)"><span class="key__face">(−)</span></span><span class="key key--num" data-at="9" data-count="1" title="1"><span class="key__face">1</span></span><span class="key key--op" data-at="10" data-count="1" title="÷"><span class="key__face">÷</span></span><span class="key key--alpha" data-at="11" data-count="1" title="alpha"><span class="key__face">alpha</span></span><span class="key key--op key--as-alpha" data-at="12" data-count="1" title="M (alpha ÷)"><span class="key__fn">M</span><span class="key__base">÷</span></span><span class="key key--enter" data-at="13" data-count="1" title="enter"><span class="key__face">enter</span></span></span>
+    
+    <figure class="lcd"><figcaption>Screen</figcaption><pre>7-M*⁻2
+                       5.5
+⁻1/M
+               1.333333333</pre></figure>
+  </li><li class="step">
+    <p>For x² + kx + (k + 3) = 0, Δ = k² − 4(k + 3). Graph Δ in Y1 with X for k.</p>
+    <span class="keys" role="img" aria-label="Keys: y=, clear, X,T,θ,n, x², −, 4, (, X,T,θ,n, +, 3, ), enter, clear, zoom, 6"><span class="key key--top" data-at="0" data-count="1" title="y="><span class="key__face">y=</span></span><span class="key key--fn" data-at="1" data-count="1" title="clear"><span class="key__face">clear</span></span><span class="key key--fn" data-at="2" data-count="1" title="X,T,θ,n"><span class="key__face">X,T,θ,n</span></span><span class="key key--fn" data-at="3" data-count="1" title="x²"><span class="key__face">x²</span></span><span class="key key--op" data-at="4" data-count="1" title="−"><span class="key__face">−</span></span><span class="key key--num" data-at="5" data-count="1" title="4"><span class="key__face">4</span></span><span class="key key--fn" data-at="6" data-count="1" title="("><span class="key__face">(</span></span><span class="key key--fn" data-at="7" data-count="1" title="X,T,θ,n"><span class="key__face">X,T,θ,n</span></span><span class="key key--op" data-at="8" data-count="1" title="+"><span class="key__face">+</span></span><span class="key key--num" data-at="9" data-count="1" title="3"><span class="key__face">3</span></span><span class="key key--fn" data-at="10" data-count="1" title=")"><span class="key__face">)</span></span><span class="key key--enter" data-at="11" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--fn" data-at="12" data-count="1" title="clear"><span class="key__face">clear</span></span><span class="key key--top" data-at="13" data-count="1" title="zoom"><span class="key__face">zoom</span></span><span class="key key--num" data-at="14" data-count="1" title="6"><span class="key__face">6</span></span></span>
+    
+    <figure class="lcd"><figcaption>Screen</figcaption><pre>Y1=X²-4(X+3)</pre></figure>
+  </li><li class="step">
+    <p>The zeros of Δ give equal roots. Find the first with 2nd calc 2.</p>
+    <span class="keys" role="img" aria-label="Keys: 2nd, trace (calc), 2, (−), 5, enter, 0, enter ×2"><span class="key key--second" data-at="0" data-count="1" title="2nd"><span class="key__face">2nd</span></span><span class="key key--top key--as-2nd" data-at="1" data-count="1" title="calc (2nd trace)"><span class="key__fn">calc</span><span class="key__base">trace</span></span><span class="key key--num" data-at="2" data-count="1" title="2"><span class="key__face">2</span></span><span class="key key--num" data-at="3" data-count="1" title="(−)"><span class="key__face">(−)</span></span><span class="key key--num" data-at="4" data-count="1" title="5"><span class="key__face">5</span></span><span class="key key--enter" data-at="5" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--num" data-at="6" data-count="1" title="0"><span class="key__face">0</span></span><span class="key key--enter" data-at="7" data-count="2" title="enter"><span class="key__face">enter</span></span><span class="key__times">×2</span></span>
+    
+    <figure class="lcd"><figcaption>Screen</figcaption><pre>Zero
+X=⁻2  Y=0</pre></figure>
+  </li><li class="step">
+    <p>Find the second zero.</p>
+    <span class="keys" role="img" aria-label="Keys: 2nd, trace (calc), 2, 3, enter, 8, enter ×2"><span class="key key--second" data-at="0" data-count="1" title="2nd"><span class="key__face">2nd</span></span><span class="key key--top key--as-2nd" data-at="1" data-count="1" title="calc (2nd trace)"><span class="key__fn">calc</span><span class="key__base">trace</span></span><span class="key key--num" data-at="2" data-count="1" title="2"><span class="key__face">2</span></span><span class="key key--num" data-at="3" data-count="1" title="3"><span class="key__face">3</span></span><span class="key key--enter" data-at="4" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--num" data-at="5" data-count="1" title="8"><span class="key__face">8</span></span><span class="key key--enter" data-at="6" data-count="2" title="enter"><span class="key__face">enter</span></span><span class="key__times">×2</span></span>
+    
+    <figure class="lcd"><figcaption>Screen</figcaption><pre>Zero
+X=6  Y=0</pre></figure>
+  </li><li class="step">
+    <p>Read the inequality from the graph. Δ &lt; 0 between the zeros, so no real roots for −2 &lt; k &lt; 6. Two distinct roots for k &lt; −2 or k &gt; 6. Any quadratic inequality works this way.</p>
+    
+    
+    
+  </li></ol>
+        
+      </section>
+
+      
+
+      <section class="example">
+        <h2>Example</h2>
+        <p class="example__q">Find the values of k for which x² + kx + k + 3 = 0 has no real roots.</p>
+        <ol class="example__work"><li>No real roots: Δ = k² − 4(k + 3) &lt; 0.</li><li>Δ = 0 at k = −2 and k = 6. The parabola is below the axis between them.</li></ol>
+        <p class="example__a"><span class="label">Answer</span> −2 &lt; k &lt; 6</p>
+      </section>
+
+      <section class="traps">
+        <h2>Traps</h2>
+        <ul><li>Two distinct roots: Δ &gt; 0. Equal roots: Δ = 0. No real roots: Δ &lt; 0. Write the condition first.</li><li>Between or outside the zeros? Look at the graph. Don't guess.</li><li>Outside the zeros is two inequalities: k &lt; −2 or k &gt; 6. Never write −2 &gt; k &gt; 6.</li><li>&lt; and ≤ differ. Include end points only if the question's inequality does.</li><li>In 6 − (−2), the second minus is (−). Bracket the top and bottom of a gradient.</li></ul>
+      </section>
+
+      <section>
+        <h2>Practice</h2>
+        <ul class="plist"><li><span class="ref">SL 2.1</span> Line L passes through (1.5, 2.2) and (6.3, −4.1). Its equation is y = mx + c. Find m and c. </li><li><span class="ref">SL 2.7</span> The equation x² + (k + 1)x + 2k = 0 has two equal real roots. Find the two possible values of k. </li><li><span class="ref">SL 2.7</span> The solution of x² − 3x − 5 &lt; 0 is a &lt; x &lt; b. Find a and b. </li></ul>
+        <p><a class="btn btn--primary" href="#lesson-lines-quadratics" data-act="practice">Practise these 3</a></p>
+      </section>
+
+      <nav class="pager" aria-label="Lessons">
+        <a href="lessons/numeric-solver/" data-lesson="numeric-solver" rel="prev"><span>Previous</span>Numeric Solver</a>
+        <a href="lessons/radians-degrees/" data-lesson="radians-degrees" rel="next"><span>Next</span>Degrees inside radian mode</a>
+      </nav>
+    </article></div>
+  </main>
+  <aside id="dock" class="dock" aria-label="Calculator">
+    <div id="demo" class="demo" hidden></div>
+    <div id="calc"></div>
+    <a class="btn btn--primary dock__open" href="#sim">Open the calculator</a>
+    <p class="dock__note">Unofficial simulator</p>
+  </aside>
+</div>
+<noscript><p class="noscript">Turn on JavaScript to open the lessons and use the calculator.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

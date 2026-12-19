@@ -2,6 +2,17 @@
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+const ENTITY = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: '\u00a0' };
+
+/** Plain text of an HTML fragment, without a DOM (so prerendering in Node gives the same text). */
+export const textOf = (html) => String(html ?? '')
+  .replace(/<[^>]*>/g, '')
+  .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => {
+    if (e[0] !== '#') return Object.hasOwn(ENTITY, e.toLowerCase()) ? ENTITY[e.toLowerCase()] : m;
+    const n = e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : Number(e.slice(1));
+    return n <= 0x10ffff ? String.fromCodePoint(n) : m;
+  });
+
 /** Build an element from an HTML string (one root element). */
 export function el(html) {
   const t = document.createElement('template');

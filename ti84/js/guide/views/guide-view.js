@@ -5,7 +5,7 @@ export { LESSON };
 import { TOPICS, TOPIC, DIST } from '../topics.js';
 import { chipsHtml } from '../keys.js';
 import { taskProgress, pref, setPref } from '../store.js';
-import { esc, el, $ } from '../html.js';
+import { esc, textOf, $ } from '../html.js';
 
 const solved = (ids) => ids.filter((id) => taskProgress(id)?.status === 'correct').length;
 
@@ -21,7 +21,7 @@ function lessonRow(l) {
   const state = all ? 'All questions solved' : done ? `${done} of ${l.practice.length} questions solved` : `${l.practice.length} questions`;
   const find = `${l.title} ${l.ref} ${TOPIC[l.topic].label} ${plain(l.why)}`.toLowerCase();
   return `<li${l.dist ? ' data-dist' : ''} data-find="${esc(find)}">
-    <a class="row" href="#lesson-${l.id}" title="${esc(state)}">
+    <a class="row" href="lessons/${l.id}/" data-lesson="${l.id}" title="${esc(state)}">
       <span class="row__mark" data-state="${all ? 'all' : done ? 'some' : 'none'}"></span>
       <span class="row__title">${esc(l.title)}<span class="sr">. ${esc(state)}.</span></span>
       <span class="row__dots" aria-hidden="true"></span>
@@ -60,7 +60,7 @@ export function guideHtml({ hide = false, find = '' } = {}) {
         <h1>TI-84 keys for IB Math paper 2</h1>
         <p class="lede">${LESSONS.length} short lessons. Each shows the keys to press and the screen you should get. Show me presses them for you.</p>
         <p class="intro__go">
-          <a class="btn btn--primary" href="#lesson-exam-checklist">Start with the exam checklist</a>
+          <a class="btn btn--primary" href="lessons/exam-checklist/" data-lesson="exam-checklist">Start with the exam checklist</a>
           <a class="btn" href="#practice">Practise questions</a>
         </p>
       </header>
@@ -126,6 +126,9 @@ function scriptHtml(sc) {
   </article>`;
 }
 
+/** Browser tab and search title of a lesson (main.js and the prerendered lesson pages). */
+export const lessonTitle = (l) => `${l.title} | TI-84 for IB Math AA SL`;
+
 /**
  * renderLesson(root, id, { onShowMe, onPractice, onInstall, hasCalc })
  * Returns false when the lesson id is unknown.
@@ -133,12 +136,19 @@ function scriptHtml(sc) {
 export function renderLesson(root, id, actions) {
   const l = LESSON[id];
   if (!l) return false;
+  root.classList.remove('hide-dist');
+  root.innerHTML = lessonHtml(l, actions.TASK);
+  wireLesson(root, l, actions);
+  return true;
+}
+
+/** One lesson as HTML. Needs no DOM: tools/prerender.mjs writes it into the lesson pages. */
+export function lessonHtml(l, TASK) {
   const at = LESSONS.indexOf(l);
   const prev = LESSONS[at - 1];
   const next = LESSONS[at + 1];
   const topic = TOPIC[l.topic];
-  root.classList.remove('hide-dist');
-  root.innerHTML = `
+  return `
     <article class="lesson page">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#guide">Guide</a> <span aria-hidden="true">/</span> <span>${esc(topic.label)}</span></nav>
       <header class="lesson__head">
@@ -179,7 +189,7 @@ export function renderLesson(root, id, actions) {
       <section>
         <h2>Practice</h2>
         <ul class="plist">${l.practice.map((pid) => {
-          const t = actions.TASK[pid];
+          const t = TASK[pid];
           const ok = taskProgress(pid)?.status === 'correct';
           return `<li><span class="ref">${esc(t.ref)}</span> ${esc(plainPrompt(t.prompt))} ${ok ? '<span class="done">Solved</span>' : ''}</li>`;
         }).join('')}</ul>
@@ -187,11 +197,13 @@ export function renderLesson(root, id, actions) {
       </section>
 
       <nav class="pager" aria-label="Lessons">
-        ${prev ? `<a href="#lesson-${prev.id}" rel="prev"><span>Previous</span>${esc(prev.title)}</a>` : '<span></span>'}
-        ${next ? `<a href="#lesson-${next.id}" rel="next"><span>Next</span>${esc(next.title)}</a>` : '<span></span>'}
+        ${prev ? `<a href="lessons/${prev.id}/" data-lesson="${prev.id}" rel="prev"><span>Previous</span>${esc(prev.title)}</a>` : '<span></span>'}
+        ${next ? `<a href="lessons/${next.id}/" data-lesson="${next.id}" rel="next"><span>Next</span>${esc(next.title)}</a>` : '<span></span>'}
       </nav>
     </article>`;
+}
 
+function wireLesson(root, l, actions) {
   root.onclick = async (ev) => {
     const act = ev.target.closest('[data-act]')?.dataset.act;
     if (!act) return;
@@ -207,11 +219,10 @@ export function renderLesson(root, id, actions) {
       else out.textContent = 'Already there. Open the Python app: apps, 6.';
     }
   };
-  return true;
 }
 
 /** First sentence of a prompt as plain text, for the short practice list. */
 function plainPrompt(html) {
-  const text = el(`<div>${html.replace(/<(table|pre)[\s\S]*?<\/\1>/g, ' ')}</div>`).textContent.replace(/\s+/g, ' ').trim();
+  const text = textOf(html.replace(/<(table|pre)[\s\S]*?<\/\1>/g, ' ')).replace(/\s+/g, ' ').trim();
   return text.length > 110 ? `${text.slice(0, 107).trimEnd()}…` : text;
 }

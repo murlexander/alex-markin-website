@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../../">
+<title>Bisection, Newton and plots | TI-84 for IB Math AA SL</title>
+<meta name="claude:search" content="A study guide and practice set for using the TI-84 Plus CE graphing calculator on IB Mathematics Analysis and Approaches SL paper 2. Lessons give the key sequences for graphs, statistics, calculus and the Python app, with worked examples and common traps. A calculator simulator on the same page demonstrates each sequence, and exam-style tasks are checked to 3 significant figures.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Bisection and Newton&#39;s method show how the solver finds a root, and why it can report BAD GUESS or no sign change.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://alex-markin.com/ti84/lessons/python-roots-plot/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="author" content="alex markin">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="alex markin">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://alex-markin.com/ti84/lessons/python-roots-plot/">
+<meta property="og:title" content="Bisection, Newton and plots | TI-84 for IB Math AA SL">
+<meta property="og:description" content="Bisection and Newton&#39;s method show how the solver finds a root, and why it can report BAD GUESS or no sign change.">
+<meta property="og:image" content="https://alex-markin.com/ti84/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GDC Lab: the TI-84 Plus CE simulator next to the lesson list for IB Math paper 2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bisection, Newton and plots | TI-84 for IB Math AA SL">
+<meta name="twitter:description" content="Bisection and Newton&#39;s method show how the solver finds a root, and why it can report BAD GUESS or no sign change.">
+<meta name="twitter:image" content="https://alex-markin.com/ti84/img/og.png">
+<meta name="twitter:image:alt" content="GDC Lab: the TI-84 Plus CE simulator next to the lesson list for IB Math paper 2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://alex-markin.com/ti84/lessons/python-roots-plot/#lesson",
+      "url": "https://alex-markin.com/ti84/lessons/python-roots-plot/",
+      "name": "Bisection, Newton and plots",
+      "headline": "Bisection, Newton and plots | TI-84 for IB Math AA SL",
+      "description": "Bisection and Newton's method show how the solver finds a root, and why it can report BAD GUESS or no sign change.",
+      "inLanguage": "en",
+      "learningResourceType": "lesson",
+      "educationalLevel": "IB Diploma Programme",
+      "isAccessibleForFree": true,
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "TI-84 Plus CE graphing calculator (GDC)"
+        },
+        {
+          "@type": "Thing",
+          "name": "Python app"
+        }
+      ],
+      "image": "https://alex-markin.com/ti84/img/og.png",
+      "isPartOf": {
+        "@id": "https://alex-markin.com/ti84/#app"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://alex-markin.com/#alex-markin",
+        "name": "alex markin",
+        "url": "https://alex-markin.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "TI-84 guide for IB Math AA SL",
+          "item": "https://alex-markin.com/ti84/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bisection, Newton and plots",
+          "item": "https://alex-markin.com/ti84/lessons/python-roots-plot/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="js/early.js"></script>
+<meta name="color-scheme" content="light dark">
+<link rel="modulepreload" href="./js/main.js">
+<link rel="modulepreload" href="./js/ui/calculator.js">
+<link rel="modulepreload" href="./js/ui/core.js">
+<link rel="modulepreload" href="./js/engine/index.js">
+<link rel="preload" href="fonts/stixtwotext-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/martianmono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/calc.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-view="guide" data-page="lesson" data-lesson="python-roots-plot">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <header class="top">
+    <a class="brand" href="#guide">GDC Lab</a>
+    <p class="top__what">Free online TI-84 Plus CE simulator and guide for IB Math AA SL</p>
+    <a class="home" href="../">alex-markin.com</a>
+  </header>
+  <nav class="tabs" aria-label="Views">
+    <div class="tabs__in">
+      <a href="#guide" data-tab="guide">Guide</a>
+      <a href="#practice" data-tab="practice">Practice</a>
+      <a href="#sim" data-tab="sim"><span class="tabs__narrow">Calculator</span><span class="tabs__wide">Key finder</span></a>
+    </div>
+  </nav>
+  <main id="main" tabindex="-1">
+    <div id="view">
+    <article class="lesson page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#guide">Guide</a> <span aria-hidden="true">/</span> <span>Python app</span></nav>
+      <header class="lesson__head">
+        <p class="lesson__ref"><span class="ref">Not examined</span> <span class="tag">Not in the exam</span></p>
+        <h1>Bisection, Newton and plots</h1>
+        <p class="lesson__why">Bisection and Newton's method show how the solver finds a root, and why it can report BAD GUESS or no sign change.</p>
+        <div class="lesson__go">
+          <button type="button" class="btn btn--primary btn--big" data-act="show">Show me</button>
+          <a class="btn" href="#lesson-python-roots-plot" data-act="practice">Practise (3)</a>
+        </div>
+        <p class="fine">The demo loads the scripts below, jumps to HALVE with alpha H and presses [Run]. The Shell shows root 1.7392.</p>
+      </header>
+
+      <section>
+        <h2>Steps</h2>
+        <ol class="steps"><li class="step">
+    <p>Bisection: start with two x-values where f has opposite signs. Halve the interval and keep the half with the sign change.</p>
+    
+    
+    
+  </li><li class="step">
+    <p>Newton's method: from a guess x, move to x − f(x)/f ′(x) and repeat. It is fast near a root but can fail from a poor start, like the solver's BAD GUESS.</p>
+    
+    
+    
+  </li><li class="step">
+    <p>To plot, import ti_plotlib as plt, set up in order (cls, window, axes, grid, title), draw, and end with plt.show_plot(). clear returns to the Shell.</p>
+    
+    
+    
+  </li><li class="step">
+    <p>plt.lin_reg(xs, ys, "center") draws a regression line. Its gradient is then plt.a and its intercept plt.b (not plt.m), as in y = ax + b.</p>
+    
+    
+    
+  </li><li class="step">
+    <p>Compare with the calculator: 2nd calc 2 or the Numeric Solver gives 1.7392 for the zero of x³ + x − 7.</p>
+    <span class="keys" role="img" aria-label="Keys: math, alpha, prgm (C), clear, X,T,θ,n, math, 3, +, X,T,θ,n, −, 7, ▼, clear, 0, graph, graph"><span class="key key--fn" data-at="0" data-count="1" title="math"><span class="key__face">math</span></span><span class="key key--alpha" data-at="1" data-count="1" title="alpha"><span class="key__face">alpha</span></span><span class="key key--fn key--as-alpha" data-at="2" data-count="1" title="C (alpha prgm)"><span class="key__fn">C</span><span class="key__base">prgm</span></span><span class="key key--fn" data-at="3" data-count="1" title="clear"><span class="key__face">clear</span></span><span class="key key--fn" data-at="4" data-count="1" title="X,T,θ,n"><span class="key__face">X,T,θ,n</span></span><span class="key key--fn" data-at="5" data-count="1" title="math"><span class="key__face">math</span></span><span class="key key--num" data-at="6" data-count="1" title="3"><span class="key__face">3</span></span><span class="key key--op" data-at="7" data-count="1" title="+"><span class="key__face">+</span></span><span class="key key--fn" data-at="8" data-count="1" title="X,T,θ,n"><span class="key__face">X,T,θ,n</span></span><span class="key key--op" data-at="9" data-count="1" title="−"><span class="key__face">−</span></span><span class="key key--num" data-at="10" data-count="1" title="7"><span class="key__face">7</span></span><span class="key key--arrow" data-at="11" data-count="1" title="▼"><span class="key__face">▼</span></span><span class="key key--fn" data-at="12" data-count="1" title="clear"><span class="key__face">clear</span></span><span class="key key--num" data-at="13" data-count="1" title="0"><span class="key__face">0</span></span><span class="key key--top" data-at="14" data-count="1" title="graph"><span class="key__face">graph</span></span><span class="key key--top" data-at="15" data-count="1" title="graph"><span class="key__face">graph</span></span></span>
+    
+    <figure class="lcd"><figcaption>Screen</figcaption><pre>▪X=1.739203861
+ E1-E2=0</pre></figure>
+  </li></ol>
+        
+      </section>
+
+      <section>
+        <h2>Scripts</h2>
+        <p><button type="button" class="btn" data-act="install">Add the scripts to the calculator</button> <span class="fine" role="status" data-install></span></p>
+        <article class="script">
+    <h4><code>HALVE</code> Bisection</h4>
+    <p>Finds the root of x³ + x − 7 between 1 and 2. It prints 1.7392.</p>
+    <pre class="code"><code>def f(x):
+    return x**3 + x - 7
+
+a = 1
+b = 2
+while b - a &gt; 1e-6:
+    m = (a + b)/2
+    if f(a)*f(m) &lt;= 0:
+        b = m
+    else:
+        a = m
+print(&quot;root&quot;, round((a + b)/2, 4))
+</code></pre>
+  </article><article class="script">
+    <h4><code>NEWTON</code> Newton&#39;s method</h4>
+    <p>Solves x² − 5 = 0 from x = 2. The values 2.25, 2.2361…, 2.2360679… close in on √5.</p>
+    <pre class="code"><code>def f(x):
+    return x**2 - 5
+
+def df(x):
+    return 2*x
+
+x = 2
+for i in range(5):
+    x = x - f(x)/df(x)
+    print(i + 1, x)
+</code></pre>
+  </article><article class="script">
+    <h4><code>FPLOT</code> Plot a function</h4>
+    <p>Draws y = x³ − 4x + 1 for −3 ≤ x ≤ 3. clear returns to the Shell.</p>
+    <pre class="code"><code>import ti_plotlib as plt
+
+def f(x):
+    return x**3 - 4*x + 1
+
+xs = [-3 + 0.1*i for i in range(61)]
+ys = [f(x) for x in xs]
+plt.cls()
+plt.window(-3, 3, -6, 8)
+plt.axes(&quot;on&quot;)
+plt.grid(1, 2, &quot;dot&quot;)
+plt.title(&quot;y = x^3 - 4x + 1&quot;)
+plt.color(0, 0, 255)
+plt.plot(xs, ys, &quot;.&quot;)
+plt.show_plot()
+</code></pre>
+  </article>
+      </section>
+
+      <section class="example">
+        <h2>Example</h2>
+        <p class="example__q">Find the root of x³ + x − 7 = 0 between 1 and 2.</p>
+        <ol class="example__work"><li>f(1) = −5 and f(2) = 3, so there is a sign change.</li><li>HALVE halves the interval about 20 times.</li></ol>
+        <p class="example__a"><span class="label">Answer</span> x = 1.74 (1.7392 to 5 s.f.)</p>
+      </section>
+
+      <section class="traps">
+        <h2>Traps</h2>
+        <ul><li>Bisection needs a sign change. Two values with the same sign give nonsense.</li><li>Newton's method divides by f ′(x), so a start where the gradient is zero crashes.</li><li>plt.show_plot() must be the last plotting line, or nothing appears.</li><li>Lists passed between Python and the calculator's L1 to L6 are limited to 100 elements.</li></ul>
+      </section>
+
+      <section>
+        <h2>Practice</h2>
+        <ul class="plist"><li><span class="ref">Not examined</span> The HALVE script in the Python lesson looks for the root of x³ + x − 7 = 0 between 1 and 2. Find that root,… </li><li><span class="ref">Not examined</span> Newton&#39;s method for f(x) = x² − 5 uses xn+1 = xn − f(xn)/f ′(xn). Starting from x0 = 2, find x2. </li><li><span class="ref">SL 2.10</span> Solve x + ln x = 5. </li></ul>
+        <p><a class="btn btn--primary" href="#lesson-python-roots-plot" data-act="practice">Practise these 3</a></p>
+      </section>
+
+      <nav class="pager" aria-label="Lessons">
+        <a href="lessons/python-scripts/" data-lesson="python-scripts" rel="prev"><span>Previous</span>Scripts for sums and simulations</a>
+        <span></span>
+      </nav>
+    </article></div>
+  </main>
+  <aside id="dock" class="dock" aria-label="Calculator">
+    <div id="demo" class="demo" hidden></div>
+    <div id="calc"></div>
+    <a class="btn btn--primary dock__open" href="#sim">Open the calculator</a>
+    <p class="dock__note">Unofficial simulator</p>
+  </aside>
+</div>
+<noscript><p class="noscript">Turn on JavaScript to open the lessons and use the calculator.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

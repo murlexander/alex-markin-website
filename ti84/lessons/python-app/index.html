@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../../">
+<title>The Python app, for practice only | TI-84 for IB Math AA SL</title>
+<meta name="claude:search" content="A study guide and practice set for using the TI-84 Plus CE graphing calculator on IB Mathematics Analysis and Approaches SL paper 2. Lessons give the key sequences for graphs, statistics, calculus and the Python app, with worked examples and common traps. A calculator simulator on the same page demonstrates each sequence, and exam-style tasks are checked to 3 significant figures.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The Python edition runs short programs, useful for checking answers while you revise. You cannot use it in an IB exam.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://alex-markin.com/ti84/lessons/python-app/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="author" content="alex markin">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="alex markin">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://alex-markin.com/ti84/lessons/python-app/">
+<meta property="og:title" content="The Python app, for practice only | TI-84 for IB Math AA SL">
+<meta property="og:description" content="The Python edition runs short programs, useful for checking answers while you revise. You cannot use it in an IB exam.">
+<meta property="og:image" content="https://alex-markin.com/ti84/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GDC Lab: the TI-84 Plus CE simulator next to the lesson list for IB Math paper 2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Python app, for practice only | TI-84 for IB Math AA SL">
+<meta name="twitter:description" content="The Python edition runs short programs, useful for checking answers while you revise. You cannot use it in an IB exam.">
+<meta name="twitter:image" content="https://alex-markin.com/ti84/img/og.png">
+<meta name="twitter:image:alt" content="GDC Lab: the TI-84 Plus CE simulator next to the lesson list for IB Math paper 2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://alex-markin.com/ti84/lessons/python-app/#lesson",
+      "url": "https://alex-markin.com/ti84/lessons/python-app/",
+      "name": "The Python app, for practice only",
+      "headline": "The Python app, for practice only | TI-84 for IB Math AA SL",
+      "description": "The Python edition runs short programs, useful for checking answers while you revise. You cannot use it in an IB exam.",
+      "inLanguage": "en",
+      "learningResourceType": "lesson",
+      "educationalLevel": "IB Diploma Programme",
+      "isAccessibleForFree": true,
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "TI-84 Plus CE graphing calculator (GDC)"
+        },
+        {
+          "@type": "Thing",
+          "name": "Python app"
+        }
+      ],
+      "image": "https://alex-markin.com/ti84/img/og.png",
+      "isPartOf": {
+        "@id": "https://alex-markin.com/ti84/#app"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://alex-markin.com/#alex-markin",
+        "name": "alex markin",
+        "url": "https://alex-markin.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "TI-84 guide for IB Math AA SL",
+          "item": "https://alex-markin.com/ti84/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "The Python app, for practice only",
+          "item": "https://alex-markin.com/ti84/lessons/python-app/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="js/early.js"></script>
+<meta name="color-scheme" content="light dark">
+<link rel="modulepreload" href="./js/main.js">
+<link rel="modulepreload" href="./js/ui/calculator.js">
+<link rel="modulepreload" href="./js/ui/core.js">
+<link rel="modulepreload" href="./js/engine/index.js">
+<link rel="preload" href="fonts/stixtwotext-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/martianmono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/calc.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-view="guide" data-page="lesson" data-lesson="python-app">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <header class="top">
+    <a class="brand" href="#guide">GDC Lab</a>
+    <p class="top__what">Free online TI-84 Plus CE simulator and guide for IB Math AA SL</p>
+    <a class="home" href="../">alex-markin.com</a>
+  </header>
+  <nav class="tabs" aria-label="Views">
+    <div class="tabs__in">
+      <a href="#guide" data-tab="guide">Guide</a>
+      <a href="#practice" data-tab="practice">Practice</a>
+      <a href="#sim" data-tab="sim"><span class="tabs__narrow">Calculator</span><span class="tabs__wide">Key finder</span></a>
+    </div>
+  </nav>
+  <main id="main" tabindex="-1">
+    <div id="view">
+    <article class="lesson page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#guide">Guide</a> <span aria-hidden="true">/</span> <span>Python app</span></nav>
+      <header class="lesson__head">
+        <p class="lesson__ref"><span class="ref">Not examined</span> <span class="tag">Not in the exam</span></p>
+        <h1>The Python app, for practice only</h1>
+        <p class="lesson__why">The Python edition runs short programs, useful for checking answers while you revise. You cannot use it in an IB exam.</p>
+        <div class="lesson__go">
+          <button type="button" class="btn btn--primary btn--big" data-act="show">Show me</button>
+          <a class="btn" href="#lesson-python-app" data-act="practice">Practise (2)</a>
+        </div>
+        <p class="fine">The demo opens the Shell and runs 2**10. The app takes a moment to load the first time.</p>
+      </header>
+
+      <section>
+        <h2>Steps</h2>
+        <ol class="steps"><li class="step">
+    <p>Open Python App from the apps list. On this site it is item 6.</p>
+    <span class="keys" role="img" aria-label="Keys: apps, 6"><span class="key key--fn" data-at="0" data-count="1" title="apps"><span class="key__face">apps</span></span><span class="key key--num" data-at="1" data-count="1" title="6"><span class="key__face">6</span></span></span>
+    
+    
+  </li><li class="step">
+    <p>The app has three workspaces. The <b>File Manager</b> lists your programs, with tabs [Run] [Edit] [New] [Shell] [Manage] on the five keys under the screen.</p>
+    
+    
+    
+  </li><li class="step">
+    <p>The <b>Shell</b> ([Shell], the trace key) is a Python prompt, <code>&gt;&gt;&gt;</code>. Type a line and press enter to run it.</p>
+    <span class="keys" role="img" aria-label="Keys: trace"><span class="key key--top" data-at="0" data-count="1" title="trace"><span class="key__face">trace</span></span></span>
+    
+    <figure class="lcd"><figcaption>Screen</figcaption><pre>&gt;&gt;&gt; 2**10
+1024</pre></figure>
+  </li><li class="step">
+    <p>The <b>Editor</b> holds a whole program. [Fns…] pastes Python words, and [Run] runs the program in the Shell.</p>
+    
+    
+    
+  </li><li class="step">
+    <p>Some keys change in the app. sin, cos and tan open a Trig list where you pick sin(), cos() or tan(). ^ types **. Letters are lowercase unless you press alpha twice.</p>
+    
+    
+    
+  </li><li class="step">
+    <p>Import a module before you use it: <code>from math import *</code> before <code>sqrt(2)</code>. Other modules include random, ti_system (swaps lists with the calculator) and ti_plotlib (plots).</p>
+    
+    
+    
+  </li><li class="step">
+    <p>Stop a running program with on. Leave the app with 2nd quit.</p>
+    <span class="keys" role="img" aria-label="Keys: 2nd, mode (quit)"><span class="key key--second" data-at="0" data-count="1" title="2nd"><span class="key__face">2nd</span></span><span class="key key--fn key--as-2nd" data-at="1" data-count="1" title="quit (2nd mode)"><span class="key__fn">quit</span><span class="key__base">mode</span></span></span>
+    
+    
+  </li></ol>
+        <p class="note"><b>Python and the exam.</b> Python is not on the IB's list of permitted apps, so it is removed before an exam, and the RAM reset deletes your scripts. Press-to-Test disables all apps. Back up your scripts with TI Connect CE.</p>
+      </section>
+
+      
+
+      <section class="example">
+        <h2>Example</h2>
+        <p class="example__q">In the Shell, work out 2<sup>10</sup>.</p>
+        <ol class="example__work"><li>Type 2**10 at <code>&gt;&gt;&gt;</code> and press enter. In Python, ** means "to the power".</li></ol>
+        <p class="example__a"><span class="label">Answer</span> 1024</p>
+      </section>
+
+      <section class="traps">
+        <h2>Traps</h2>
+        <ul><li>^ is not a power in Python: use **.</li><li>Python has no implied multiplication: write 3*x, not 3x.</li><li>Decimals are binary floats: 0.1 + 0.2 shows 0.30000000000000004. Round what you print.</li><li>Angles in the math module are always radians.</li><li>A reset deletes your scripts. Keep copies on a computer.</li></ul>
+      </section>
+
+      <section>
+        <h2>Practice</h2>
+        <ul class="plist"><li><span class="ref">Not examined</span> In the Python shell, what is sum(range(5, 50, 5))? </li><li><span class="ref">Not examined</span> What number does this script print? </li></ul>
+        <p><a class="btn btn--primary" href="#lesson-python-app" data-act="practice">Practise these 2</a></p>
+      </section>
+
+      <nav class="pager" aria-label="Lessons">
+        <a href="lessons/kinematics/" data-lesson="kinematics" rel="prev"><span>Previous</span>Kinematics: displacement, distance and speed</a>
+        <a href="lessons/python-scripts/" data-lesson="python-scripts" rel="next"><span>Next</span>Scripts for sums and simulations</a>
+      </nav>
+    </article></div>
+  </main>
+  <aside id="dock" class="dock" aria-label="Calculator">
+    <div id="demo" class="demo" hidden></div>
+    <div id="calc"></div>
+    <a class="btn btn--primary dock__open" href="#sim">Open the calculator</a>
+    <p class="dock__note">Unofficial simulator</p>
+  </aside>
+</div>
+<noscript><p class="noscript">Turn on JavaScript to open the lessons and use the calculator.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

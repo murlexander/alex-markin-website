@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../../">
+<title>Gradients with nDeriv and dy/dx | TI-84 for IB Math AA SL</title>
+<meta name="claude:search" content="A study guide and practice set for using the TI-84 Plus CE graphing calculator on IB Mathematics Analysis and Approaches SL paper 2. Lessons give the key sequences for graphs, statistics, calculus and the Python app, with worked examples and common traps. A calculator simulator on the same page demonstrates each sequence, and exam-style tasks are checked to 3 significant figures.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The calculator gives a derivative&#39;s value at a point, such as a gradient or a rate of change. It also checks one you found by hand.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://alex-markin.com/ti84/lessons/nderiv/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="author" content="alex markin">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="alex markin">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://alex-markin.com/ti84/lessons/nderiv/">
+<meta property="og:title" content="Gradients with nDeriv and dy/dx | TI-84 for IB Math AA SL">
+<meta property="og:description" content="The calculator gives a derivative&#39;s value at a point, such as a gradient or a rate of change. It also checks one you found by hand.">
+<meta property="og:image" content="https://alex-markin.com/ti84/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GDC Lab: the TI-84 Plus CE simulator next to the lesson list for IB Math paper 2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gradients with nDeriv and dy/dx | TI-84 for IB Math AA SL">
+<meta name="twitter:description" content="The calculator gives a derivative&#39;s value at a point, such as a gradient or a rate of change. It also checks one you found by hand.">
+<meta name="twitter:image" content="https://alex-markin.com/ti84/img/og.png">
+<meta name="twitter:image:alt" content="GDC Lab: the TI-84 Plus CE simulator next to the lesson list for IB Math paper 2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://alex-markin.com/ti84/lessons/nderiv/#lesson",
+      "url": "https://alex-markin.com/ti84/lessons/nderiv/",
+      "name": "Gradients with nDeriv and dy/dx",
+      "headline": "Gradients with nDeriv and dy/dx | TI-84 for IB Math AA SL",
+      "description": "The calculator gives a derivative's value at a point, such as a gradient or a rate of change. It also checks one you found by hand.",
+      "inLanguage": "en",
+      "learningResourceType": "lesson",
+      "educationalLevel": "IB Diploma Programme",
+      "isAccessibleForFree": true,
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "TI-84 Plus CE graphing calculator (GDC)"
+        },
+        {
+          "@type": "Thing",
+          "name": "Calculus"
+        }
+      ],
+      "educationalAlignment": {
+        "@type": "AlignmentObject",
+        "alignmentType": "teaches",
+        "educationalFramework": "IB Mathematics: Analysis and Approaches SL",
+        "targetName": "SL 5.1, 5.6"
+      },
+      "image": "https://alex-markin.com/ti84/img/og.png",
+      "isPartOf": {
+        "@id": "https://alex-markin.com/ti84/#app"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://alex-markin.com/#alex-markin",
+        "name": "alex markin",
+        "url": "https://alex-markin.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "TI-84 guide for IB Math AA SL",
+          "item": "https://alex-markin.com/ti84/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Gradients with nDeriv and dy/dx",
+          "item": "https://alex-markin.com/ti84/lessons/nderiv/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="js/early.js"></script>
+<meta name="color-scheme" content="light dark">
+<link rel="modulepreload" href="./js/main.js">
+<link rel="modulepreload" href="./js/ui/calculator.js">
+<link rel="modulepreload" href="./js/ui/core.js">
+<link rel="modulepreload" href="./js/engine/index.js">
+<link rel="preload" href="fonts/stixtwotext-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/martianmono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/calc.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-view="guide" data-page="lesson" data-lesson="nderiv">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <header class="top">
+    <a class="brand" href="#guide">GDC Lab</a>
+    <p class="top__what">Free online TI-84 Plus CE simulator and guide for IB Math AA SL</p>
+    <a class="home" href="../">alex-markin.com</a>
+  </header>
+  <nav class="tabs" aria-label="Views">
+    <div class="tabs__in">
+      <a href="#guide" data-tab="guide">Guide</a>
+      <a href="#practice" data-tab="practice">Practice</a>
+      <a href="#sim" data-tab="sim"><span class="tabs__narrow">Calculator</span><span class="tabs__wide">Key finder</span></a>
+    </div>
+  </nav>
+  <main id="main" tabindex="-1">
+    <div id="view">
+    <article class="lesson page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#guide">Guide</a> <span aria-hidden="true">/</span> <span>Calculus</span></nav>
+      <header class="lesson__head">
+        <p class="lesson__ref"><span class="ref">SL 5.1, 5.6</span></p>
+        <h1>Gradients with nDeriv and dy/dx</h1>
+        <p class="lesson__why">The calculator gives a derivative's value at a point, such as a gradient or a rate of change. It also checks one you found by hand.</p>
+        <div class="lesson__go">
+          <button type="button" class="btn btn--primary btn--big" data-act="show">Show me</button>
+          <a class="btn" href="#lesson-nderiv" data-act="practice">Practise (3)</a>
+        </div>
+        
+      </header>
+
+      <section>
+        <h2>Steps</h2>
+        <ol class="steps"><li class="step">
+    <p>nDeriv( is math 8. Classic order: expression, variable, x-value.</p>
+    <span class="keys" role="img" aria-label="Keys: math, 8, 2nd, x² (√), X,T,θ,n, ), ln, X,T,θ,n, ), ,, X,T,θ,n, ,, 4, ), enter"><span class="key key--fn" data-at="0" data-count="1" title="math"><span class="key__face">math</span></span><span class="key key--num" data-at="1" data-count="1" title="8"><span class="key__face">8</span></span><span class="key key--second" data-at="2" data-count="1" title="2nd"><span class="key__face">2nd</span></span><span class="key key--fn key--as-2nd" data-at="3" data-count="1" title="√ (2nd x²)"><span class="key__fn">√</span><span class="key__base">x²</span></span><span class="key key--fn" data-at="4" data-count="1" title="X,T,θ,n"><span class="key__face">X,T,θ,n</span></span><span class="key key--fn" data-at="5" data-count="1" title=")"><span class="key__face">)</span></span><span class="key key--fn" data-at="6" data-count="1" title="ln"><span class="key__face">ln</span></span><span class="key key--fn" data-at="7" data-count="1" title="X,T,θ,n"><span class="key__face">X,T,θ,n</span></span><span class="key key--fn" data-at="8" data-count="1" title=")"><span class="key__face">)</span></span><span class="key key--fn" data-at="9" data-count="1" title=","><span class="key__face">,</span></span><span class="key key--fn" data-at="10" data-count="1" title="X,T,θ,n"><span class="key__face">X,T,θ,n</span></span><span class="key key--fn" data-at="11" data-count="1" title=","><span class="key__face">,</span></span><span class="key key--num" data-at="12" data-count="1" title="4"><span class="key__face">4</span></span><span class="key key--fn" data-at="13" data-count="1" title=")"><span class="key__face">)</span></span><span class="key key--enter" data-at="14" data-count="1" title="enter"><span class="key__face">enter</span></span></span>
+    <details class="mp"><summary>Keys in MathPrint mode</summary><span class="keys" role="img" aria-label="MathPrint keys: math, 8, X,T,θ,n, ▶, 2nd, x² (√), X,T,θ,n, ), ln, X,T,θ,n, ), ▶, 4, enter"><span class="key key--fn" data-at="0" data-count="1" title="math"><span class="key__face">math</span></span><span class="key key--num" data-at="1" data-count="1" title="8"><span class="key__face">8</span></span><span class="key key--fn" data-at="2" data-count="1" title="X,T,θ,n"><span class="key__face">X,T,θ,n</span></span><span class="key key--arrow" data-at="3" data-count="1" title="▶"><span class="key__face">▶</span></span><span class="key key--second" data-at="4" data-count="1" title="2nd"><span class="key__face">2nd</span></span><span class="key key--fn key--as-2nd" data-at="5" data-count="1" title="√ (2nd x²)"><span class="key__fn">√</span><span class="key__base">x²</span></span><span class="key key--fn" data-at="6" data-count="1" title="X,T,θ,n"><span class="key__face">X,T,θ,n</span></span><span class="key key--fn" data-at="7" data-count="1" title=")"><span class="key__face">)</span></span><span class="key key--fn" data-at="8" data-count="1" title="ln"><span class="key__face">ln</span></span><span class="key key--fn" data-at="9" data-count="1" title="X,T,θ,n"><span class="key__face">X,T,θ,n</span></span><span class="key key--fn" data-at="10" data-count="1" title=")"><span class="key__face">)</span></span><span class="key key--arrow" data-at="11" data-count="1" title="▶"><span class="key__face">▶</span></span><span class="key key--num" data-at="12" data-count="1" title="4"><span class="key__face">4</span></span><span class="key key--enter" data-at="13" data-count="1" title="enter"><span class="key__face">enter</span></span></span><p class="fine">Fill each box, then press ▶ to move on.</p></details>
+    <figure class="lcd"><figcaption>Screen</figcaption><pre>nDeriv(√(X)ln(X),X,4)
+               .8465735…</pre></figure>
+  </li><li class="step">
+    <p>On a graph, 2nd calc 6 (dy/dx) gives the gradient at the x you type.</p>
+    <span class="keys" role="img" aria-label="Keys: y=, clear, 2nd, x² (√), X,T,θ,n, ), ln, X,T,θ,n, ), zoom, 6, 2nd, trace (calc), 6, 4, enter"><span class="key key--top" data-at="0" data-count="1" title="y="><span class="key__face">y=</span></span><span class="key key--fn" data-at="1" data-count="1" title="clear"><span class="key__face">clear</span></span><span class="key key--second" data-at="2" data-count="1" title="2nd"><span class="key__face">2nd</span></span><span class="key key--fn key--as-2nd" data-at="3" data-count="1" title="√ (2nd x²)"><span class="key__fn">√</span><span class="key__base">x²</span></span><span class="key key--fn" data-at="4" data-count="1" title="X,T,θ,n"><span class="key__face">X,T,θ,n</span></span><span class="key key--fn" data-at="5" data-count="1" title=")"><span class="key__face">)</span></span><span class="key key--fn" data-at="6" data-count="1" title="ln"><span class="key__face">ln</span></span><span class="key key--fn" data-at="7" data-count="1" title="X,T,θ,n"><span class="key__face">X,T,θ,n</span></span><span class="key key--fn" data-at="8" data-count="1" title=")"><span class="key__face">)</span></span><span class="key key--top" data-at="9" data-count="1" title="zoom"><span class="key__face">zoom</span></span><span class="key key--num" data-at="10" data-count="1" title="6"><span class="key__face">6</span></span><span class="key key--second" data-at="11" data-count="1" title="2nd"><span class="key__face">2nd</span></span><span class="key key--top key--as-2nd" data-at="12" data-count="1" title="calc (2nd trace)"><span class="key__fn">calc</span><span class="key__base">trace</span></span><span class="key key--num" data-at="13" data-count="1" title="6"><span class="key__face">6</span></span><span class="key key--num" data-at="14" data-count="1" title="4"><span class="key__face">4</span></span><span class="key key--enter" data-at="15" data-count="1" title="enter"><span class="key__face">enter</span></span></span>
+    
+    <figure class="lcd"><figcaption>Screen</figcaption><pre>dy/dx=.84657359…</pre></figure>
+  </li><li class="step">
+    <p>To find where the gradient has a given value, graph Y2 = nDeriv(Y1,X,X) and use zero or intersect on Y2.</p>
+    <span class="keys" role="img" aria-label="Keys: y=, ▼, clear, math, 8, vars, ▶, 1, 1, ,, X,T,θ,n, ,, X,T,θ,n, )"><span class="key key--top" data-at="0" data-count="1" title="y="><span class="key__face">y=</span></span><span class="key key--arrow" data-at="1" data-count="1" title="▼"><span class="key__face">▼</span></span><span class="key key--fn" data-at="2" data-count="1" title="clear"><span class="key__face">clear</span></span><span class="key key--fn" data-at="3" data-count="1" title="math"><span class="key__face">math</span></span><span class="key key--num" data-at="4" data-count="1" title="8"><span class="key__face">8</span></span><span class="key key--fn" data-at="5" data-count="1" title="vars"><span class="key__face">vars</span></span><span class="key key--arrow" data-at="6" data-count="1" title="▶"><span class="key__face">▶</span></span><span class="key key--num" data-at="7" data-count="1" title="1"><span class="key__face">1</span></span><span class="key key--num" data-at="8" data-count="1" title="1"><span class="key__face">1</span></span><span class="key key--fn" data-at="9" data-count="1" title=","><span class="key__face">,</span></span><span class="key key--fn" data-at="10" data-count="1" title="X,T,θ,n"><span class="key__face">X,T,θ,n</span></span><span class="key key--fn" data-at="11" data-count="1" title=","><span class="key__face">,</span></span><span class="key key--fn" data-at="12" data-count="1" title="X,T,θ,n"><span class="key__face">X,T,θ,n</span></span><span class="key key--fn" data-at="13" data-count="1" title=")"><span class="key__face">)</span></span></span>
+    
+    <figure class="lcd"><figcaption>Screen</figcaption><pre>Y2=nDeriv(Y1,X,X)</pre></figure>
+  </li></ol>
+        
+      </section>
+
+      
+
+      <section class="example">
+        <h2>Example</h2>
+        <p class="example__q">f(x) = √x ln x. Find f ′(4).</p>
+        <ol class="example__work"><li>nDeriv(√(X) ln(X), X, 4) = 0.84657…</li><li>By hand: f ′(x) = ln x /(2√x) + 1/√x, so f ′(4) = (ln 4)/4 + 1/2.</li></ol>
+        <p class="example__a"><span class="label">Answer</span> 0.847</p>
+      </section>
+
+      <section class="traps">
+        <h2>Traps</h2>
+        <ul><li>nDeriv is numerical. It shows 12.000001 for the gradient of x³ at 2: the answer is 12.</li><li>"Find f ′(x)" wants the expression, done by hand. The calculator gives only values.</li><li>The middle variable must match the one in the expression.</li><li>Trig derivatives are right only in radians.</li></ul>
+      </section>
+
+      <section>
+        <h2>Practice</h2>
+        <ul class="plist"><li><span class="ref">SL 5.1, 5.6</span> f(x) = x² ln x. Find f ′(2.5). </li><li><span class="ref">SL 5.6</span> Find the gradient of y = esin x at x = 1.2, in radians. </li><li><span class="ref">SL 5.3, 5.4</span> f(x) = x³ − 6x² + 4x. Find the x-coordinates of the points where the gradient of the graph is 10. </li></ul>
+        <p><a class="btn btn--primary" href="#lesson-nderiv" data-act="practice">Practise these 3</a></p>
+      </section>
+
+      <nav class="pager" aria-label="Lessons">
+        <a href="lessons/normal-unknowns/" data-lesson="normal-unknowns" rel="prev"><span>Previous</span>Normal distribution: unknown μ or σ</a>
+        <a href="lessons/limits-signs/" data-lesson="limits-signs" rel="next"><span>Next</span>Limits, and the signs of f′ and f″</a>
+      </nav>
+    </article></div>
+  </main>
+  <aside id="dock" class="dock" aria-label="Calculator">
+    <div id="demo" class="demo" hidden></div>
+    <div id="calc"></div>
+    <a class="btn btn--primary dock__open" href="#sim">Open the calculator</a>
+    <p class="dock__note">Unofficial simulator</p>
+  </aside>
+</div>
+<noscript><p class="noscript">Turn on JavaScript to open the lessons and use the calculator.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

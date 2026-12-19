@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../../">
+<title>Optimisation on the graph | TI-84 for IB Math AA SL</title>
+<meta name="claude:search" content="A study guide and practice set for using the TI-84 Plus CE graphing calculator on IB Mathematics Analysis and Approaches SL paper 2. Lessons give the key sequences for graphs, statistics, calculus and the Python app, with worked examples and common traps. A calculator simulator on the same page demonstrates each sequence, and exam-style tasks are checked to 3 significant figures.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Once the quantity is a function of one variable, the calculator reads off the maximum or minimum. The marks are in the set-up and the justification.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://alex-markin.com/ti84/lessons/optimisation/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="author" content="alex markin">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="alex markin">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://alex-markin.com/ti84/lessons/optimisation/">
+<meta property="og:title" content="Optimisation on the graph | TI-84 for IB Math AA SL">
+<meta property="og:description" content="Once the quantity is a function of one variable, the calculator reads off the maximum or minimum. The marks are in the set-up and the justification.">
+<meta property="og:image" content="https://alex-markin.com/ti84/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GDC Lab: the TI-84 Plus CE simulator next to the lesson list for IB Math paper 2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Optimisation on the graph | TI-84 for IB Math AA SL">
+<meta name="twitter:description" content="Once the quantity is a function of one variable, the calculator reads off the maximum or minimum. The marks are in the set-up and the justification.">
+<meta name="twitter:image" content="https://alex-markin.com/ti84/img/og.png">
+<meta name="twitter:image:alt" content="GDC Lab: the TI-84 Plus CE simulator next to the lesson list for IB Math paper 2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://alex-markin.com/ti84/lessons/optimisation/#lesson",
+      "url": "https://alex-markin.com/ti84/lessons/optimisation/",
+      "name": "Optimisation on the graph",
+      "headline": "Optimisation on the graph | TI-84 for IB Math AA SL",
+      "description": "Once the quantity is a function of one variable, the calculator reads off the maximum or minimum. The marks are in the set-up and the justification.",
+      "inLanguage": "en",
+      "learningResourceType": "lesson",
+      "educationalLevel": "IB Diploma Programme",
+      "isAccessibleForFree": true,
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "TI-84 Plus CE graphing calculator (GDC)"
+        },
+        {
+          "@type": "Thing",
+          "name": "Calculus"
+        }
+      ],
+      "educationalAlignment": {
+        "@type": "AlignmentObject",
+        "alignmentType": "teaches",
+        "educationalFramework": "IB Mathematics: Analysis and Approaches SL",
+        "targetName": "SL 5.8"
+      },
+      "image": "https://alex-markin.com/ti84/img/og.png",
+      "isPartOf": {
+        "@id": "https://alex-markin.com/ti84/#app"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://alex-markin.com/#alex-markin",
+        "name": "alex markin",
+        "url": "https://alex-markin.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "TI-84 guide for IB Math AA SL",
+          "item": "https://alex-markin.com/ti84/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Optimisation on the graph",
+          "item": "https://alex-markin.com/ti84/lessons/optimisation/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="js/early.js"></script>
+<meta name="color-scheme" content="light dark">
+<link rel="modulepreload" href="./js/main.js">
+<link rel="modulepreload" href="./js/ui/calculator.js">
+<link rel="modulepreload" href="./js/ui/core.js">
+<link rel="modulepreload" href="./js/engine/index.js">
+<link rel="preload" href="fonts/stixtwotext-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/martianmono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/calc.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-view="guide" data-page="lesson" data-lesson="optimisation">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <header class="top">
+    <a class="brand" href="#guide">GDC Lab</a>
+    <p class="top__what">Free online TI-84 Plus CE simulator and guide for IB Math AA SL</p>
+    <a class="home" href="../">alex-markin.com</a>
+  </header>
+  <nav class="tabs" aria-label="Views">
+    <div class="tabs__in">
+      <a href="#guide" data-tab="guide">Guide</a>
+      <a href="#practice" data-tab="practice">Practice</a>
+      <a href="#sim" data-tab="sim"><span class="tabs__narrow">Calculator</span><span class="tabs__wide">Key finder</span></a>
+    </div>
+  </nav>
+  <main id="main" tabindex="-1">
+    <div id="view">
+    <article class="lesson page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#guide">Guide</a> <span aria-hidden="true">/</span> <span>Calculus</span></nav>
+      <header class="lesson__head">
+        <p class="lesson__ref"><span class="ref">SL 5.8</span></p>
+        <h1>Optimisation on the graph</h1>
+        <p class="lesson__why">Once the quantity is a function of one variable, the calculator reads off the maximum or minimum. The marks are in the set-up and the justification.</p>
+        <div class="lesson__go">
+          <button type="button" class="btn btn--primary btn--big" data-act="show">Show me</button>
+          <a class="btn" href="#lesson-optimisation" data-act="practice">Practise (3)</a>
+        </div>
+        
+      </header>
+
+      <section>
+        <h2>Steps</h2>
+        <ol class="steps"><li class="step">
+    <p>Write the quantity in one variable and enter it in Y1. An open box from a 24 cm square, with corners of side x cut out, has volume V = x(24 − 2x)².</p>
+    <span class="keys" role="img" aria-label="Keys: y=, clear, X,T,θ,n, (, 2, 4, −, 2, X,T,θ,n, ), x²"><span class="key key--top" data-at="0" data-count="1" title="y="><span class="key__face">y=</span></span><span class="key key--fn" data-at="1" data-count="1" title="clear"><span class="key__face">clear</span></span><span class="key key--fn" data-at="2" data-count="1" title="X,T,θ,n"><span class="key__face">X,T,θ,n</span></span><span class="key key--fn" data-at="3" data-count="1" title="("><span class="key__face">(</span></span><span class="key key--num" data-at="4" data-count="1" title="2"><span class="key__face">2</span></span><span class="key key--num" data-at="5" data-count="1" title="4"><span class="key__face">4</span></span><span class="key key--op" data-at="6" data-count="1" title="−"><span class="key__face">−</span></span><span class="key key--num" data-at="7" data-count="1" title="2"><span class="key__face">2</span></span><span class="key key--fn" data-at="8" data-count="1" title="X,T,θ,n"><span class="key__face">X,T,θ,n</span></span><span class="key key--fn" data-at="9" data-count="1" title=")"><span class="key__face">)</span></span><span class="key key--fn" data-at="10" data-count="1" title="x²"><span class="key__face">x²</span></span></span>
+    
+    <figure class="lcd"><figcaption>Screen</figcaption><pre>Y1=X(24-2X)²</pre></figure>
+  </li><li class="step">
+    <p>Set a window that makes sense: 0 &lt; x &lt; 12, and y large enough for the volume.</p>
+    <span class="keys" role="img" aria-label="Keys: window, 0, enter, 1, 2, enter, 1, enter, 0, enter, 1, 2, 0, 0, enter, 1, 0, 0, enter, graph"><span class="key key--top" data-at="0" data-count="1" title="window"><span class="key__face">window</span></span><span class="key key--num" data-at="1" data-count="1" title="0"><span class="key__face">0</span></span><span class="key key--enter" data-at="2" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--num" data-at="3" data-count="1" title="1"><span class="key__face">1</span></span><span class="key key--num" data-at="4" data-count="1" title="2"><span class="key__face">2</span></span><span class="key key--enter" data-at="5" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--num" data-at="6" data-count="1" title="1"><span class="key__face">1</span></span><span class="key key--enter" data-at="7" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--num" data-at="8" data-count="1" title="0"><span class="key__face">0</span></span><span class="key key--enter" data-at="9" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--num" data-at="10" data-count="1" title="1"><span class="key__face">1</span></span><span class="key key--num" data-at="11" data-count="1" title="2"><span class="key__face">2</span></span><span class="key key--num" data-at="12" data-count="1" title="0"><span class="key__face">0</span></span><span class="key key--num" data-at="13" data-count="1" title="0"><span class="key__face">0</span></span><span class="key key--enter" data-at="14" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--num" data-at="15" data-count="1" title="1"><span class="key__face">1</span></span><span class="key key--num" data-at="16" data-count="1" title="0"><span class="key__face">0</span></span><span class="key key--num" data-at="17" data-count="1" title="0"><span class="key__face">0</span></span><span class="key key--enter" data-at="18" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--top" data-at="19" data-count="1" title="graph"><span class="key__face">graph</span></span></span>
+    
+    
+  </li><li class="step">
+    <p>Find the maximum (2nd calc 4) with bounds either side of the peak. X may show 3.9999… or 4.0000…, which is 4.</p>
+    <span class="keys" role="img" aria-label="Keys: 2nd, trace (calc), 4, 1, enter, 8, enter ×2"><span class="key key--second" data-at="0" data-count="1" title="2nd"><span class="key__face">2nd</span></span><span class="key key--top key--as-2nd" data-at="1" data-count="1" title="calc (2nd trace)"><span class="key__fn">calc</span><span class="key__base">trace</span></span><span class="key key--num" data-at="2" data-count="1" title="4"><span class="key__face">4</span></span><span class="key key--num" data-at="3" data-count="1" title="1"><span class="key__face">1</span></span><span class="key key--enter" data-at="4" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--num" data-at="5" data-count="1" title="8"><span class="key__face">8</span></span><span class="key key--enter" data-at="6" data-count="2" title="enter"><span class="key__face">enter</span></span><span class="key__times">×2</span></span>
+    
+    <figure class="lcd"><figcaption>Screen</figcaption><pre>Maximum
+X=3.9999…  Y=1024</pre></figure>
+  </li><li class="step">
+    <p>Justify the maximum: sketch the graph, show dV/dx changes from positive to negative, or show the second derivative is negative.</p>
+    
+    
+    
+  </li></ol>
+        
+      </section>
+
+      
+
+      <section class="example">
+        <h2>Example</h2>
+        <p class="example__q">Squares of side x cm are cut from the corners of a 24 cm square sheet, and the sides are folded up. Find the maximum volume of the box.</p>
+        <ol class="example__work"><li>V = x(24 − 2x)², 0 &lt; x &lt; 12.</li><li>Maximum from the graph at x = 4.</li></ol>
+        <p class="example__a"><span class="label">Answer</span> x = 4 cm, V = 1024 cm³</p>
+      </section>
+
+      <section class="traps">
+        <h2>Traps</h2>
+        <ul><li>Answer what was asked: x, the maximum volume, or both, with units.</li><li>Check the ends of the domain. With no turning point inside, the maximum is at an end.</li><li>The formula in one variable is the hard part and earns most marks. Write it down before using the calculator.</li></ul>
+      </section>
+
+      <section>
+        <h2>Practice</h2>
+        <ul class="plist"><li><span class="ref">SL 5.8</span> Squares of side x cm are cut from the corners of a 30 cm by 20 cm card. The sides fold up into an open box.… </li><li><span class="ref">SL 5.8</span> A closed cylindrical can holds 500 cm³. Its surface area is A = 2πr² + 1000/r, where r cm is the radius. Fi… </li><li><span class="ref">SL 2.4, 5.8</span> Find the minimum value of f(x) = x² − 3 ln x, for x &gt; 0. </li></ul>
+        <p><a class="btn btn--primary" href="#lesson-optimisation" data-act="practice">Practise these 3</a></p>
+      </section>
+
+      <nav class="pager" aria-label="Lessons">
+        <a href="lessons/tangent-normal/" data-lesson="tangent-normal" rel="prev"><span>Previous</span>Tangent and normal lines</a>
+        <a href="lessons/fnint-area/" data-lesson="fnint-area" rel="next"><span>Next</span>Definite integrals and areas between curves</a>
+      </nav>
+    </article></div>
+  </main>
+  <aside id="dock" class="dock" aria-label="Calculator">
+    <div id="demo" class="demo" hidden></div>
+    <div id="calc"></div>
+    <a class="btn btn--primary dock__open" href="#sim">Open the calculator</a>
+    <p class="dock__note">Unofficial simulator</p>
+  </aside>
+</div>
+<noscript><p class="noscript">Turn on JavaScript to open the lessons and use the calculator.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

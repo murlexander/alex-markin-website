@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../../">
+<title>TVM Solver (Finance app) | TI-84 for IB Math AA SL</title>
+<meta name="claude:search" content="A study guide and practice set for using the TI-84 Plus CE graphing calculator on IB Mathematics Analysis and Approaches SL paper 2. Lessons give the key sequences for graphs, statistics, calculus and the Python app, with worked examples and common traps. A calculator simulator on the same page demonstrates each sequence, and exam-style tasks are checked to 3 significant figures.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The IB allows the Finance app, so it survives the exam reset. Its TVM Solver does compound interest. Fill in what you know and solve for the one unknown.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://alex-markin.com/ti84/lessons/tvm-solver/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="author" content="alex markin">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="alex markin">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://alex-markin.com/ti84/lessons/tvm-solver/">
+<meta property="og:title" content="TVM Solver (Finance app) | TI-84 for IB Math AA SL">
+<meta property="og:description" content="The IB allows the Finance app, so it survives the exam reset. Its TVM Solver does compound interest. Fill in what you know and solve for the one unknown.">
+<meta property="og:image" content="https://alex-markin.com/ti84/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GDC Lab: the TI-84 Plus CE simulator next to the lesson list for IB Math paper 2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TVM Solver (Finance app) | TI-84 for IB Math AA SL">
+<meta name="twitter:description" content="The IB allows the Finance app, so it survives the exam reset. Its TVM Solver does compound interest. Fill in what you know and solve for the one unknown.">
+<meta name="twitter:image" content="https://alex-markin.com/ti84/img/og.png">
+<meta name="twitter:image:alt" content="GDC Lab: the TI-84 Plus CE simulator next to the lesson list for IB Math paper 2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://alex-markin.com/ti84/lessons/tvm-solver/#lesson",
+      "url": "https://alex-markin.com/ti84/lessons/tvm-solver/",
+      "name": "TVM Solver (Finance app)",
+      "headline": "TVM Solver (Finance app) | TI-84 for IB Math AA SL",
+      "description": "The IB allows the Finance app, so it survives the exam reset. Its TVM Solver does compound interest. Fill in what you know and solve for the one unknown.",
+      "inLanguage": "en",
+      "learningResourceType": "lesson",
+      "educationalLevel": "IB Diploma Programme",
+      "isAccessibleForFree": true,
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "TI-84 Plus CE graphing calculator (GDC)"
+        },
+        {
+          "@type": "Thing",
+          "name": "Number & algebra"
+        }
+      ],
+      "educationalAlignment": {
+        "@type": "AlignmentObject",
+        "alignmentType": "teaches",
+        "educationalFramework": "IB Mathematics: Analysis and Approaches SL",
+        "targetName": "SL 1.4"
+      },
+      "image": "https://alex-markin.com/ti84/img/og.png",
+      "isPartOf": {
+        "@id": "https://alex-markin.com/ti84/#app"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://alex-markin.com/#alex-markin",
+        "name": "alex markin",
+        "url": "https://alex-markin.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "TI-84 guide for IB Math AA SL",
+          "item": "https://alex-markin.com/ti84/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "TVM Solver (Finance app)",
+          "item": "https://alex-markin.com/ti84/lessons/tvm-solver/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="js/early.js"></script>
+<meta name="color-scheme" content="light dark">
+<link rel="modulepreload" href="./js/main.js">
+<link rel="modulepreload" href="./js/ui/calculator.js">
+<link rel="modulepreload" href="./js/ui/core.js">
+<link rel="modulepreload" href="./js/engine/index.js">
+<link rel="preload" href="fonts/stixtwotext-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/martianmono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/calc.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-view="guide" data-page="lesson" data-lesson="tvm-solver">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <header class="top">
+    <a class="brand" href="#guide">GDC Lab</a>
+    <p class="top__what">Free online TI-84 Plus CE simulator and guide for IB Math AA SL</p>
+    <a class="home" href="../">alex-markin.com</a>
+  </header>
+  <nav class="tabs" aria-label="Views">
+    <div class="tabs__in">
+      <a href="#guide" data-tab="guide">Guide</a>
+      <a href="#practice" data-tab="practice">Practice</a>
+      <a href="#sim" data-tab="sim"><span class="tabs__narrow">Calculator</span><span class="tabs__wide">Key finder</span></a>
+    </div>
+  </nav>
+  <main id="main" tabindex="-1">
+    <div id="view">
+    <article class="lesson page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#guide">Guide</a> <span aria-hidden="true">/</span> <span>Number &amp; algebra</span></nav>
+      <header class="lesson__head">
+        <p class="lesson__ref"><span class="ref">SL 1.4</span> <span class="tag">Finance app</span></p>
+        <h1>TVM Solver (Finance app)</h1>
+        <p class="lesson__why">The IB allows the Finance app, so it survives the exam reset. Its TVM Solver does compound interest. Fill in what you know and solve for the one unknown.</p>
+        <div class="lesson__go">
+          <button type="button" class="btn btn--primary btn--big" data-act="show">Show me</button>
+          <a class="btn" href="#lesson-tvm-solver" data-act="practice">Practise (3)</a>
+        </div>
+        <p class="fine">Fills in 2000 at 5% compounded quarterly and solves for FV.</p>
+      </header>
+
+      <section>
+        <h2>Steps</h2>
+        <ol class="steps"><li class="step">
+    <p>Open apps, 1:Finance, 1:TVM Solver.</p>
+    <span class="keys" role="img" aria-label="Keys: apps, 1, 1"><span class="key key--fn" data-at="0" data-count="1" title="apps"><span class="key__face">apps</span></span><span class="key key--num" data-at="1" data-count="1" title="1"><span class="key__face">1</span></span><span class="key key--num" data-at="2" data-count="1" title="1"><span class="key__face">1</span></span></span>
+    
+    <figure class="lcd"><figcaption>Screen</figcaption><pre>N=0
+I%=0
+PV=0
+PMT=0
+FV=0
+P/Y=1
+C/Y=1
+PMT:END BEGIN</pre></figure>
+  </li><li class="step">
+    <p>Enter what you know. For 2000 at 5% a year, compounded quarterly, for 6 years: N = 24 periods, I% = 5, PV = −2000, PMT = 0. Skip FV, then P/Y = 4 and C/Y = 4.</p>
+    <span class="keys" role="img" aria-label="Keys: 2, 4, enter, 5, enter, (−), 2, 0, 0, 0, enter, 0, enter, ▼, 4, enter, 4, enter"><span class="key key--num" data-at="0" data-count="1" title="2"><span class="key__face">2</span></span><span class="key key--num" data-at="1" data-count="1" title="4"><span class="key__face">4</span></span><span class="key key--enter" data-at="2" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--num" data-at="3" data-count="1" title="5"><span class="key__face">5</span></span><span class="key key--enter" data-at="4" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--num" data-at="5" data-count="1" title="(−)"><span class="key__face">(−)</span></span><span class="key key--num" data-at="6" data-count="1" title="2"><span class="key__face">2</span></span><span class="key key--num" data-at="7" data-count="1" title="0"><span class="key__face">0</span></span><span class="key key--num" data-at="8" data-count="1" title="0"><span class="key__face">0</span></span><span class="key key--num" data-at="9" data-count="1" title="0"><span class="key__face">0</span></span><span class="key key--enter" data-at="10" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--num" data-at="11" data-count="1" title="0"><span class="key__face">0</span></span><span class="key key--enter" data-at="12" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--arrow" data-at="13" data-count="1" title="▼"><span class="key__face">▼</span></span><span class="key key--num" data-at="14" data-count="1" title="4"><span class="key__face">4</span></span><span class="key key--enter" data-at="15" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--num" data-at="16" data-count="1" title="4"><span class="key__face">4</span></span><span class="key key--enter" data-at="17" data-count="1" title="enter"><span class="key__face">enter</span></span></span>
+    
+    <figure class="lcd"><figcaption>Screen</figcaption><pre>N=24
+I%=5
+PV=⁻2000
+PMT=0
+FV=0
+P/Y=4
+C/Y=4
+PMT:END BEGIN</pre></figure>
+  </li><li class="step">
+    <p>Go up to FV and press alpha enter (SOLVE). A small square marks the solved line.</p>
+    <span class="keys" role="img" aria-label="Keys: ▲ ×3, alpha, enter (solve)"><span class="key key--arrow" data-at="0" data-count="3" title="▲"><span class="key__face">▲</span></span><span class="key__times">×3</span><span class="key key--alpha" data-at="3" data-count="1" title="alpha"><span class="key__face">alpha</span></span><span class="key key--enter key--as-alpha" data-at="4" data-count="1" title="solve (alpha enter)"><span class="key__fn">solve</span><span class="key__base">enter</span></span></span>
+    
+    <figure class="lcd"><figcaption>Screen</figcaption><pre>▪FV=2694.702101</pre></figure>
+  </li><li class="step">
+    <p>For an unknown time, put 3000 in FV and solve for N. N counts quarters here: 32.6 ÷ 4 = 8.16 years.</p>
+    <span class="keys" role="img" aria-label="Keys: clear, 3, 0, 0, 0, enter, ▲ ×5, alpha, enter (solve)"><span class="key key--fn" data-at="0" data-count="1" title="clear"><span class="key__face">clear</span></span><span class="key key--num" data-at="1" data-count="1" title="3"><span class="key__face">3</span></span><span class="key key--num" data-at="2" data-count="1" title="0"><span class="key__face">0</span></span><span class="key key--num" data-at="3" data-count="1" title="0"><span class="key__face">0</span></span><span class="key key--num" data-at="4" data-count="1" title="0"><span class="key__face">0</span></span><span class="key key--enter" data-at="5" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--arrow" data-at="6" data-count="5" title="▲"><span class="key__face">▲</span></span><span class="key__times">×5</span><span class="key key--alpha" data-at="11" data-count="1" title="alpha"><span class="key__face">alpha</span></span><span class="key key--enter key--as-alpha" data-at="12" data-count="1" title="solve (alpha enter)"><span class="key__fn">solve</span><span class="key__base">enter</span></span></span>
+    
+    <figure class="lcd"><figcaption>Screen</figcaption><pre>▪N=32.63952146</pre></figure>
+  </li><li class="step">
+    <p>Money you pay in is negative. Money you get back is positive. So PV and FV have opposite signs.</p>
+    
+    
+    
+  </li></ol>
+        <p class="note"><b>Which number goes where.</b> P/Y is periods per year, so N = 24 with P/Y = 4 is six years. C/Y is how often interest is added each year. With PMT = 0 you may count in years instead (N = 6, P/Y = 1, C/Y = 4) and get the same FV. If the calculator on this site has no Finance app, "Show me" lists the keys without pressing them.</p>
+      </section>
+
+      
+
+      <section class="example">
+        <h2>Example</h2>
+        <p class="example__q">2000 is invested at 5% per year, compounded quarterly. Find the value after 6 years, and the time needed for the value to reach 3000.</p>
+        <ol class="example__work"><li>TVM Solver: N = 24, I% = 5, PV = −2000, PMT = 0, P/Y = C/Y = 4. Solve for FV: 2694.70.</li><li>FV = 3000, solve for N: 32.6 quarters = 8.16 years.</li></ol>
+        <p class="example__a"><span class="label">Answer</span> 2694.70; 8.16 years (9 complete years).</p>
+      </section>
+
+      <section class="traps">
+        <h2>Traps</h2>
+        <ul><li>PV and FV with the same sign give ERR: DOMAIN. Make the deposit negative.</li><li>Type I% as 5, not 0.05. It is always the yearly rate.</li><li>N counts periods, not always years. With P/Y = 12, N = 60 is 5 years.</li><li>Changing P/Y also changes C/Y. Check both before you solve.</li><li>"TVM Solver" is not working. Write the values you entered or the compound interest formula.</li></ul>
+      </section>
+
+      <section>
+        <h2>Practice</h2>
+        <ul class="plist"><li><span class="ref">SL 1.4</span> 3500 dollars is invested at a nominal annual interest rate of 4.8%, compounded monthly. Use the TVM Solver… </li><li><span class="ref">SL 1.4</span> Same investment: 3500 dollars at 4.8% per year, compounded monthly. Find the least number of complete month… </li><li><span class="ref">SL 1.4</span> 5200 dollars is invested at a nominal annual interest rate of 3.6%, compounded monthly. Find the value of t… </li></ul>
+        <p><a class="btn btn--primary" href="#lesson-tvm-solver" data-act="practice">Practise these 3</a></p>
+      </section>
+
+      <nav class="pager" aria-label="Lessons">
+        <a href="lessons/finance/" data-lesson="finance" rel="prev"><span>Previous</span>Compound interest and depreciation</a>
+        <a href="lessons/logs/" data-lesson="logs" rel="next"><span>Next</span>Logarithms and exponential equations</a>
+      </nav>
+    </article></div>
+  </main>
+  <aside id="dock" class="dock" aria-label="Calculator">
+    <div id="demo" class="demo" hidden></div>
+    <div id="calc"></div>
+    <a class="btn btn--primary dock__open" href="#sim">Open the calculator</a>
+    <p class="dock__note">Unofficial simulator</p>
+  </aside>
+</div>
+<noscript><p class="noscript">Turn on JavaScript to open the lessons and use the calculator.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

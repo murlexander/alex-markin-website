@@ -20,3 +20,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://alex-markin.com/sitemap.xml
+Sitemap: https://alex-markin.com/ti84/sitemap.xml

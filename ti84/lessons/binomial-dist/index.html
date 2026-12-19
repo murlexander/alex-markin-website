@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../../">
+<title>Discrete random variables and the binomial distribution | TI-84 for IB Math AA SL</title>
+<meta name="claude:search" content="A study guide and practice set for using the TI-84 Plus CE graphing calculator on IB Mathematics Analysis and Approaches SL paper 2. Lessons give the key sequences for graphs, statistics, calculus and the Python app, with worked examples and common traps. A calculator simulator on the same page demonstrates each sequence, and exam-style tasks are checked to 3 significant figures.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Binomial probabilities take two menu items. Marks go on &quot;at least&quot; and &quot;more than&quot;. Keys, screens and practice on a free TI-84 Plus CE simulator.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://alex-markin.com/ti84/lessons/binomial-dist/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="author" content="alex markin">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="alex markin">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://alex-markin.com/ti84/lessons/binomial-dist/">
+<meta property="og:title" content="Discrete random variables and the binomial distribution | TI-84 for IB Math AA SL">
+<meta property="og:description" content="Binomial probabilities take two menu items. Marks go on &quot;at least&quot; and &quot;more than&quot;. Keys, screens and practice on a free TI-84 Plus CE simulator.">
+<meta property="og:image" content="https://alex-markin.com/ti84/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GDC Lab: the TI-84 Plus CE simulator next to the lesson list for IB Math paper 2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Discrete random variables and the binomial distribution | TI-84 for IB Math AA SL">
+<meta name="twitter:description" content="Binomial probabilities take two menu items. Marks go on &quot;at least&quot; and &quot;more than&quot;. Keys, screens and practice on a free TI-84 Plus CE simulator.">
+<meta name="twitter:image" content="https://alex-markin.com/ti84/img/og.png">
+<meta name="twitter:image:alt" content="GDC Lab: the TI-84 Plus CE simulator next to the lesson list for IB Math paper 2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://alex-markin.com/ti84/lessons/binomial-dist/#lesson",
+      "url": "https://alex-markin.com/ti84/lessons/binomial-dist/",
+      "name": "Discrete random variables and the binomial distribution",
+      "headline": "Discrete random variables and the binomial distribution | TI-84 for IB Math AA SL",
+      "description": "Binomial probabilities take two menu items. Marks go on \"at least\" and \"more than\". Keys, screens and practice on a free TI-84 Plus CE simulator.",
+      "inLanguage": "en",
+      "learningResourceType": "lesson",
+      "educationalLevel": "IB Diploma Programme",
+      "isAccessibleForFree": true,
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "TI-84 Plus CE graphing calculator (GDC)"
+        },
+        {
+          "@type": "Thing",
+          "name": "Statistics & probability"
+        }
+      ],
+      "educationalAlignment": {
+        "@type": "AlignmentObject",
+        "alignmentType": "teaches",
+        "educationalFramework": "IB Mathematics: Analysis and Approaches SL",
+        "targetName": "SL 4.7, 4.8"
+      },
+      "image": "https://alex-markin.com/ti84/img/og.png",
+      "isPartOf": {
+        "@id": "https://alex-markin.com/ti84/#app"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://alex-markin.com/#alex-markin",
+        "name": "alex markin",
+        "url": "https://alex-markin.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "TI-84 guide for IB Math AA SL",
+          "item": "https://alex-markin.com/ti84/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Discrete random variables and the binomial distribution",
+          "item": "https://alex-markin.com/ti84/lessons/binomial-dist/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="js/early.js"></script>
+<meta name="color-scheme" content="light dark">
+<link rel="modulepreload" href="./js/main.js">
+<link rel="modulepreload" href="./js/ui/calculator.js">
+<link rel="modulepreload" href="./js/ui/core.js">
+<link rel="modulepreload" href="./js/engine/index.js">
+<link rel="preload" href="fonts/stixtwotext-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/martianmono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/calc.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-view="guide" data-page="lesson" data-lesson="binomial-dist">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <header class="top">
+    <a class="brand" href="#guide">GDC Lab</a>
+    <p class="top__what">Free online TI-84 Plus CE simulator and guide for IB Math AA SL</p>
+    <a class="home" href="../">alex-markin.com</a>
+  </header>
+  <nav class="tabs" aria-label="Views">
+    <div class="tabs__in">
+      <a href="#guide" data-tab="guide">Guide</a>
+      <a href="#practice" data-tab="practice">Practice</a>
+      <a href="#sim" data-tab="sim"><span class="tabs__narrow">Calculator</span><span class="tabs__wide">Key finder</span></a>
+    </div>
+  </nav>
+  <main id="main" tabindex="-1">
+    <div id="view">
+    <article class="lesson page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#guide">Guide</a> <span aria-hidden="true">/</span> <span>Statistics &amp; probability</span></nav>
+      <header class="lesson__head">
+        <p class="lesson__ref"><span class="ref">SL 4.7, 4.8</span> <span class="tag">Distributions</span></p>
+        <h1>Discrete random variables and the binomial distribution</h1>
+        <p class="lesson__why">Binomial probabilities take two menu items. Marks go on "at least" and "more than".</p>
+        <div class="lesson__go">
+          <button type="button" class="btn btn--primary btn--big" data-act="show">Show me</button>
+          <a class="btn" href="#lesson-binomial-dist" data-act="practice">Practise (4)</a>
+        </div>
+        
+      </header>
+
+      <section>
+        <h2>Steps</h2>
+        <ol class="steps"><li class="step">
+    <p>P(X = x) is binompdf( (2nd distr, A). Enter trials, p and x, then Paste. For X ~ B(10, 0.3), P(X = 4):</p>
+    <span class="keys" role="img" aria-label="Keys: 2nd, vars (distr), alpha, math (A), 1, 0, enter, 0, ., 3, enter, 4, enter ×3"><span class="key key--second" data-at="0" data-count="1" title="2nd"><span class="key__face">2nd</span></span><span class="key key--fn key--as-2nd" data-at="1" data-count="1" title="distr (2nd vars)"><span class="key__fn">distr</span><span class="key__base">vars</span></span><span class="key key--alpha" data-at="2" data-count="1" title="alpha"><span class="key__face">alpha</span></span><span class="key key--fn key--as-alpha" data-at="3" data-count="1" title="A (alpha math)"><span class="key__fn">A</span><span class="key__base">math</span></span><span class="key key--num" data-at="4" data-count="1" title="1"><span class="key__face">1</span></span><span class="key key--num" data-at="5" data-count="1" title="0"><span class="key__face">0</span></span><span class="key key--enter" data-at="6" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--num" data-at="7" data-count="1" title="0"><span class="key__face">0</span></span><span class="key key--num" data-at="8" data-count="1" title="."><span class="key__face">.</span></span><span class="key key--num" data-at="9" data-count="1" title="3"><span class="key__face">3</span></span><span class="key key--enter" data-at="10" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--num" data-at="11" data-count="1" title="4"><span class="key__face">4</span></span><span class="key key--enter" data-at="12" data-count="3" title="enter"><span class="key__face">enter</span></span><span class="key__times">×3</span></span>
+    
+    <figure class="lcd"><figcaption>Screen</figcaption><pre>binompdf(10,0.3,4)
+                .200120949</pre></figure>
+  </li><li class="step">
+    <p>P(X ≤ x) is binomcdf( (2nd distr, B), filled in the same way.</p>
+    <span class="keys" role="img" aria-label="Keys: 2nd, vars (distr), alpha, apps (B), 1, 0, enter, 0, ., 3, enter, 4, enter ×3"><span class="key key--second" data-at="0" data-count="1" title="2nd"><span class="key__face">2nd</span></span><span class="key key--fn key--as-2nd" data-at="1" data-count="1" title="distr (2nd vars)"><span class="key__fn">distr</span><span class="key__base">vars</span></span><span class="key key--alpha" data-at="2" data-count="1" title="alpha"><span class="key__face">alpha</span></span><span class="key key--fn key--as-alpha" data-at="3" data-count="1" title="B (alpha apps)"><span class="key__fn">B</span><span class="key__base">apps</span></span><span class="key key--num" data-at="4" data-count="1" title="1"><span class="key__face">1</span></span><span class="key key--num" data-at="5" data-count="1" title="0"><span class="key__face">0</span></span><span class="key key--enter" data-at="6" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--num" data-at="7" data-count="1" title="0"><span class="key__face">0</span></span><span class="key key--num" data-at="8" data-count="1" title="."><span class="key__face">.</span></span><span class="key key--num" data-at="9" data-count="1" title="3"><span class="key__face">3</span></span><span class="key key--enter" data-at="10" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--num" data-at="11" data-count="1" title="4"><span class="key__face">4</span></span><span class="key key--enter" data-at="12" data-count="3" title="enter"><span class="key__face">enter</span></span><span class="key__times">×3</span></span>
+    
+    <figure class="lcd"><figcaption>Screen</figcaption><pre>binomcdf(10,0.3,4)
+               .8497316674</pre></figure>
+  </li><li class="step">
+    <p>"At least 5" is the complement of "at most 4".</p>
+    <span class="keys" role="img" aria-label="Keys: 1, −, 2nd, (−) (ans), enter"><span class="key key--num" data-at="0" data-count="1" title="1"><span class="key__face">1</span></span><span class="key key--op" data-at="1" data-count="1" title="−"><span class="key__face">−</span></span><span class="key key--second" data-at="2" data-count="1" title="2nd"><span class="key__face">2nd</span></span><span class="key key--num key--as-2nd" data-at="3" data-count="1" title="ans (2nd (−))"><span class="key__fn">ans</span><span class="key__base">(−)</span></span><span class="key key--enter" data-at="4" data-count="1" title="enter"><span class="key__face">enter</span></span></span>
+    
+    <figure class="lcd"><figcaption>Screen</figcaption><pre>1-Ans
+               .1502683326</pre></figure>
+  </li><li class="step">
+    <p>For a range, subtract the cdf at one below the lower value: P(3 ≤ X ≤ 6) = binomcdf(10,0.3,6) − binomcdf(10,0.3,2).</p>
+    
+    
+    
+  </li><li class="step">
+    <p>For E(X), put x in L1 and P(X = x) in L2, then use sum(L1*L2) (2nd list, MATH).</p>
+    <span class="keys" role="img" aria-label="Keys: 2nd, stat (list), ▶ ×2, 5, 2nd, 1 (L1), ×, 2nd, 2 (L2), )"><span class="key key--second" data-at="0" data-count="1" title="2nd"><span class="key__face">2nd</span></span><span class="key key--fn key--as-2nd" data-at="1" data-count="1" title="list (2nd stat)"><span class="key__fn">list</span><span class="key__base">stat</span></span><span class="key key--arrow" data-at="2" data-count="2" title="▶"><span class="key__face">▶</span></span><span class="key__times">×2</span><span class="key key--num" data-at="4" data-count="1" title="5"><span class="key__face">5</span></span><span class="key key--second" data-at="5" data-count="1" title="2nd"><span class="key__face">2nd</span></span><span class="key key--num key--as-2nd" data-at="6" data-count="1" title="L1 (2nd 1)"><span class="key__fn">L1</span><span class="key__base">1</span></span><span class="key key--op" data-at="7" data-count="1" title="×"><span class="key__face">×</span></span><span class="key key--second" data-at="8" data-count="1" title="2nd"><span class="key__face">2nd</span></span><span class="key key--num key--as-2nd" data-at="9" data-count="1" title="L2 (2nd 2)"><span class="key__fn">L2</span><span class="key__base">2</span></span><span class="key key--fn" data-at="10" data-count="1" title=")"><span class="key__face">)</span></span></span>
+    
+    
+  </li><li class="step">
+    <p>Two unknown probabilities need two equations: the probabilities sum to 1, and Σ x P(X = x) = E(X). Write each as b in terms of a in Y1 and Y2, with X for a, and intersect.</p>
+    
+    
+    
+  </li></ol>
+        
+      </section>
+
+      
+
+      <section class="example">
+        <h2>Example</h2>
+        <p class="example__q">X ~ B(10, 0.3). Find P(X = 4) and P(X ≤ 4).</p>
+        <ol class="example__work"><li>binompdf(10, 0.3, 4) = 0.20012…</li><li>binomcdf(10, 0.3, 4) = 0.84973…</li></ol>
+        <p class="example__a"><span class="label">Answer</span> P(X = 4) = 0.200, P(X ≤ 4) = 0.850</p>
+      </section>
+
+      <section class="traps">
+        <h2>Traps</h2>
+        <ul><li>P(X ≥ 5) = 1 − P(X ≤ 4), not 1 − P(X ≤ 5).</li><li>"Fewer than 4" is X ≤ 3; "more than 4" is X ≥ 5; "at most 4" is X ≤ 4.</li><li>Write X ~ B(10, 0.3) and the probability statement. binomcdf(10,0.3,4) does not count as working.</li><li>The probabilities in a table add up to 1. Use that to find a missing k first.</li></ul>
+      </section>
+
+      <section>
+        <h2>Practice</h2>
+        <ul class="plist"><li><span class="ref">SL 4.8</span> X ~ B(12, 0.35). Find P(X = 4). </li><li><span class="ref">SL 4.8</span> 18% of the components a machine makes are faulty. Find the probability that at least 3 in a random sample o… </li><li><span class="ref">SL 4.8</span> X ~ B(15, 0.4). Find P(4 ≤ X ≤ 8). </li><li><span class="ref">SL 4.7</span> The discrete random variable X has this distribution: Find E(X). </li></ul>
+        <p><a class="btn btn--primary" href="#lesson-binomial-dist" data-act="practice">Practise these 4</a></p>
+      </section>
+
+      <nav class="pager" aria-label="Lessons">
+        <a href="lessons/probability/" data-lesson="probability" rel="prev"><span>Previous</span>Tables, trees and conditional probability</a>
+        <a href="lessons/normal-dist/" data-lesson="normal-dist" rel="next"><span>Next</span>The normal distribution: normalcdf and invNorm</a>
+      </nav>
+    </article></div>
+  </main>
+  <aside id="dock" class="dock" aria-label="Calculator">
+    <div id="demo" class="demo" hidden></div>
+    <div id="calc"></div>
+    <a class="btn btn--primary dock__open" href="#sim">Open the calculator</a>
+    <p class="dock__note">Unofficial simulator</p>
+  </aside>
+</div>
+<noscript><p class="noscript">Turn on JavaScript to open the lessons and use the calculator.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

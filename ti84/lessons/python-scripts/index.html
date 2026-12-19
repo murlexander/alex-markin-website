@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../../">
+<title>Scripts for sums and simulations | TI-84 for IB Math AA SL</title>
+<meta name="claude:search" content="A study guide and practice set for using the TI-84 Plus CE graphing calculator on IB Mathematics Analysis and Approaches SL paper 2. Lessons give the key sequences for graphs, statistics, calculus and the Python app, with worked examples and common traps. A calculator simulator on the same page demonstrates each sequence, and exam-style tasks are checked to 3 significant figures.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A loop shows what Σ means, and a simulation shows a probability settling near its exact value. Both check work done by hand.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://alex-markin.com/ti84/lessons/python-scripts/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="author" content="alex markin">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="alex markin">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://alex-markin.com/ti84/lessons/python-scripts/">
+<meta property="og:title" content="Scripts for sums and simulations | TI-84 for IB Math AA SL">
+<meta property="og:description" content="A loop shows what Σ means, and a simulation shows a probability settling near its exact value. Both check work done by hand.">
+<meta property="og:image" content="https://alex-markin.com/ti84/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GDC Lab: the TI-84 Plus CE simulator next to the lesson list for IB Math paper 2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Scripts for sums and simulations | TI-84 for IB Math AA SL">
+<meta name="twitter:description" content="A loop shows what Σ means, and a simulation shows a probability settling near its exact value. Both check work done by hand.">
+<meta name="twitter:image" content="https://alex-markin.com/ti84/img/og.png">
+<meta name="twitter:image:alt" content="GDC Lab: the TI-84 Plus CE simulator next to the lesson list for IB Math paper 2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://alex-markin.com/ti84/lessons/python-scripts/#lesson",
+      "url": "https://alex-markin.com/ti84/lessons/python-scripts/",
+      "name": "Scripts for sums and simulations",
+      "headline": "Scripts for sums and simulations | TI-84 for IB Math AA SL",
+      "description": "A loop shows what Σ means, and a simulation shows a probability settling near its exact value. Both check work done by hand.",
+      "inLanguage": "en",
+      "learningResourceType": "lesson",
+      "educationalLevel": "IB Diploma Programme",
+      "isAccessibleForFree": true,
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "TI-84 Plus CE graphing calculator (GDC)"
+        },
+        {
+          "@type": "Thing",
+          "name": "Python app"
+        }
+      ],
+      "image": "https://alex-markin.com/ti84/img/og.png",
+      "isPartOf": {
+        "@id": "https://alex-markin.com/ti84/#app"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://alex-markin.com/#alex-markin",
+        "name": "alex markin",
+        "url": "https://alex-markin.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "TI-84 guide for IB Math AA SL",
+          "item": "https://alex-markin.com/ti84/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Scripts for sums and simulations",
+          "item": "https://alex-markin.com/ti84/lessons/python-scripts/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="js/early.js"></script>
+<meta name="color-scheme" content="light dark">
+<link rel="modulepreload" href="./js/main.js">
+<link rel="modulepreload" href="./js/ui/calculator.js">
+<link rel="modulepreload" href="./js/ui/core.js">
+<link rel="modulepreload" href="./js/engine/index.js">
+<link rel="preload" href="fonts/stixtwotext-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/martianmono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/calc.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-view="guide" data-page="lesson" data-lesson="python-scripts">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <header class="top">
+    <a class="brand" href="#guide">GDC Lab</a>
+    <p class="top__what">Free online TI-84 Plus CE simulator and guide for IB Math AA SL</p>
+    <a class="home" href="../">alex-markin.com</a>
+  </header>
+  <nav class="tabs" aria-label="Views">
+    <div class="tabs__in">
+      <a href="#guide" data-tab="guide">Guide</a>
+      <a href="#practice" data-tab="practice">Practice</a>
+      <a href="#sim" data-tab="sim"><span class="tabs__narrow">Calculator</span><span class="tabs__wide">Key finder</span></a>
+    </div>
+  </nav>
+  <main id="main" tabindex="-1">
+    <div id="view">
+    <article class="lesson page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#guide">Guide</a> <span aria-hidden="true">/</span> <span>Python app</span></nav>
+      <header class="lesson__head">
+        <p class="lesson__ref"><span class="ref">Not examined</span> <span class="tag">Not in the exam</span></p>
+        <h1>Scripts for sums and simulations</h1>
+        <p class="lesson__why">A loop shows what Σ means, and a simulation shows a probability settling near its exact value. Both check work done by hand.</p>
+        <div class="lesson__go">
+          <button type="button" class="btn btn--primary btn--big" data-act="show">Show me</button>
+          <a class="btn" href="#lesson-python-scripts" data-act="practice">Practise (3)</a>
+        </div>
+        <p class="fine">The demo loads the scripts below, jumps to ADDUP with alpha A and presses [Run]. The Shell shows sum = 670.</p>
+      </header>
+
+      <section>
+        <h2>Steps</h2>
+        <ol class="steps"><li class="step">
+    <p>In the File Manager, press [New] (zoom), type a name of up to 8 capital letters or digits, and press [Ok] (graph). Alpha-lock is on, so keys type letters.</p>
+    <span class="keys" role="img" aria-label="Keys: apps, 6, zoom"><span class="key key--fn" data-at="0" data-count="1" title="apps"><span class="key__face">apps</span></span><span class="key key--num" data-at="1" data-count="1" title="6"><span class="key__face">6</span></span><span class="key key--top" data-at="2" data-count="1" title="zoom"><span class="key__face">zoom</span></span></span>
+    
+    
+  </li><li class="step">
+    <p>Type the program in the Editor. It indents the line after a colon for you. [Fns…] pastes <code>for</code>, <code>while</code>, <code>if</code>, <code>print()</code> and <code>range()</code>.</p>
+    
+    
+    
+  </li><li class="step">
+    <p>[Run] (trace) shows the output in the Shell. [Tools], 1 reruns it. In the File Manager, alpha and a letter jumps to a program, and [Run] is y=.</p>
+    
+    
+    <figure class="lcd"><figcaption>Screen</figcaption><pre>&gt;&gt;&gt; # Running ADDUP
+&gt;&gt;&gt; from ADDUP import *
+sum = 670
+&gt;&gt;&gt;</pre></figure>
+  </li><li class="step">
+    <p>Variables survive the run. Type <code>total</code> at the prompt to see its value.</p>
+    
+    
+    
+  </li></ol>
+        
+      </section>
+
+      <section>
+        <h2>Scripts</h2>
+        <p><button type="button" class="btn" data-act="install">Add the scripts to the calculator</button> <span class="fine" role="status" data-install></span></p>
+        <article class="script">
+    <h4><code>ADDUP</code> Check a sum</h4>
+    <p>Adds 3k + 2 for k = 1 to 20 and prints 670, like Σ(3K+2,K,1,20). range(1, 21) stops before 21.</p>
+    <pre class="code"><code># sum of 3k+2 for k = 1..20
+total = 0
+for k in range(1, 21):
+    total += 3*k + 2
+print(&quot;sum =&quot;, total)
+</code></pre>
+  </article><article class="script">
+    <h4><code>LEASTN</code> Least n for a geometric sum</h4>
+    <p>Adds terms of u1 = 5, r = 1.2 until the sum passes 500. It prints n = 17.</p>
+    <pre class="code"><code># least n with S_n &gt; 500
+u = 5
+s = 0
+n = 0
+while s &lt;= 500:
+    n += 1
+    s += u
+    u *= 1.2
+print(&quot;n =&quot;, n)
+print(&quot;S =&quot;, round(s, 2))
+</code></pre>
+  </article><article class="script">
+    <h4><code>TWODICE</code> Simulate two dice</h4>
+    <p>Throws two dice 2000 times and counts totals of 8. The estimate changes each run and stays near 5/36 = 0.139.</p>
+    <pre class="code"><code>from random import *
+trials = 2000
+hits = 0
+for i in range(trials):
+    a = randint(1, 6)
+    b = randint(1, 6)
+    if a + b == 8:
+        hits += 1
+print(&quot;estimate&quot;, hits/trials)
+print(&quot;exact&quot;, 5/36)
+</code></pre>
+  </article>
+      </section>
+
+      <section class="example">
+        <h2>Example</h2>
+        <p class="example__q">What does ADDUP print?</p>
+        <ol class="example__work"><li>The loop runs for k = 1, 2, …, 20 and adds 3k + 2 each time.</li><li>3(1 + 2 + … + 20) + 2 × 20 = 630 + 40.</li></ol>
+        <p class="example__a"><span class="label">Answer</span> sum = 670</p>
+      </section>
+
+      <section class="traps">
+        <h2>Traps</h2>
+        <ul><li>range(1, 20) stops at 19. For k = 1 to 20 write range(1, 21).</li><li>Indentation is structure. An unindented line is outside the loop.</li><li>= stores a value, == compares.</li><li>A simulation gives an estimate. An exam answer needs the exact probability.</li></ul>
+      </section>
+
+      <section>
+        <h2>Practice</h2>
+        <ul class="plist"><li><span class="ref">Not examined</span> What number does this script print? </li><li><span class="ref">Not examined</span> The TWODICE script in the Python lesson estimates the probability that two fair dice total 8. Find the exac… </li><li><span class="ref">Not examined</span> In the Python shell, what is sum(range(5, 50, 5))? </li></ul>
+        <p><a class="btn btn--primary" href="#lesson-python-scripts" data-act="practice">Practise these 3</a></p>
+      </section>
+
+      <nav class="pager" aria-label="Lessons">
+        <a href="lessons/python-app/" data-lesson="python-app" rel="prev"><span>Previous</span>The Python app, for practice only</a>
+        <a href="lessons/python-roots-plot/" data-lesson="python-roots-plot" rel="next"><span>Next</span>Bisection, Newton and plots</a>
+      </nav>
+    </article></div>
+  </main>
+  <aside id="dock" class="dock" aria-label="Calculator">
+    <div id="demo" class="demo" hidden></div>
+    <div id="calc"></div>
+    <a class="btn btn--primary dock__open" href="#sim">Open the calculator</a>
+    <p class="dock__note">Unofficial simulator</p>
+  </aside>
+</div>
+<noscript><p class="noscript">Turn on JavaScript to open the lessons and use the calculator.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

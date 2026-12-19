@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../../">
+<title>Limits, and the signs of f′ and f″ | TI-84 for IB Math AA SL</title>
+<meta name="claude:search" content="A study guide and practice set for using the TI-84 Plus CE graphing calculator on IB Mathematics Analysis and Approaches SL paper 2. Lessons give the key sequences for graphs, statistics, calculus and the Python app, with worked examples and common traps. A calculator simulator on the same page demonstrates each sequence, and exam-style tasks are checked to 3 significant figures.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Increasing, turning points and concavity are all about signs. A table of f, f′ and f″ shows them faster than three graphs.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://alex-markin.com/ti84/lessons/limits-signs/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="author" content="alex markin">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="alex markin">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://alex-markin.com/ti84/lessons/limits-signs/">
+<meta property="og:title" content="Limits, and the signs of f′ and f″ | TI-84 for IB Math AA SL">
+<meta property="og:description" content="Increasing, turning points and concavity are all about signs. A table of f, f′ and f″ shows them faster than three graphs.">
+<meta property="og:image" content="https://alex-markin.com/ti84/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GDC Lab: the TI-84 Plus CE simulator next to the lesson list for IB Math paper 2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Limits, and the signs of f′ and f″ | TI-84 for IB Math AA SL">
+<meta name="twitter:description" content="Increasing, turning points and concavity are all about signs. A table of f, f′ and f″ shows them faster than three graphs.">
+<meta name="twitter:image" content="https://alex-markin.com/ti84/img/og.png">
+<meta name="twitter:image:alt" content="GDC Lab: the TI-84 Plus CE simulator next to the lesson list for IB Math paper 2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://alex-markin.com/ti84/lessons/limits-signs/#lesson",
+      "url": "https://alex-markin.com/ti84/lessons/limits-signs/",
+      "name": "Limits, and the signs of f′ and f″",
+      "headline": "Limits, and the signs of f′ and f″ | TI-84 for IB Math AA SL",
+      "description": "Increasing, turning points and concavity are all about signs. A table of f, f′ and f″ shows them faster than three graphs.",
+      "inLanguage": "en",
+      "learningResourceType": "lesson",
+      "educationalLevel": "IB Diploma Programme",
+      "isAccessibleForFree": true,
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "TI-84 Plus CE graphing calculator (GDC)"
+        },
+        {
+          "@type": "Thing",
+          "name": "Calculus"
+        }
+      ],
+      "educationalAlignment": {
+        "@type": "AlignmentObject",
+        "alignmentType": "teaches",
+        "educationalFramework": "IB Mathematics: Analysis and Approaches SL",
+        "targetName": "SL 5.1, 5.2, 5.7, 5.8"
+      },
+      "image": "https://alex-markin.com/ti84/img/og.png",
+      "isPartOf": {
+        "@id": "https://alex-markin.com/ti84/#app"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://alex-markin.com/#alex-markin",
+        "name": "alex markin",
+        "url": "https://alex-markin.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "TI-84 guide for IB Math AA SL",
+          "item": "https://alex-markin.com/ti84/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Limits, and the signs of f′ and f″",
+          "item": "https://alex-markin.com/ti84/lessons/limits-signs/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="js/early.js"></script>
+<meta name="color-scheme" content="light dark">
+<link rel="modulepreload" href="./js/main.js">
+<link rel="modulepreload" href="./js/ui/calculator.js">
+<link rel="modulepreload" href="./js/ui/core.js">
+<link rel="modulepreload" href="./js/engine/index.js">
+<link rel="preload" href="fonts/stixtwotext-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/martianmono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/calc.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-view="guide" data-page="lesson" data-lesson="limits-signs">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <header class="top">
+    <a class="brand" href="#guide">GDC Lab</a>
+    <p class="top__what">Free online TI-84 Plus CE simulator and guide for IB Math AA SL</p>
+    <a class="home" href="../">alex-markin.com</a>
+  </header>
+  <nav class="tabs" aria-label="Views">
+    <div class="tabs__in">
+      <a href="#guide" data-tab="guide">Guide</a>
+      <a href="#practice" data-tab="practice">Practice</a>
+      <a href="#sim" data-tab="sim"><span class="tabs__narrow">Calculator</span><span class="tabs__wide">Key finder</span></a>
+    </div>
+  </nav>
+  <main id="main" tabindex="-1">
+    <div id="view">
+    <article class="lesson page">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#guide">Guide</a> <span aria-hidden="true">/</span> <span>Calculus</span></nav>
+      <header class="lesson__head">
+        <p class="lesson__ref"><span class="ref">SL 5.1, 5.2, 5.7, 5.8</span></p>
+        <h1>Limits, and the signs of f′ and f″</h1>
+        <p class="lesson__why">Increasing, turning points and concavity are all about signs. A table of f, f′ and f″ shows them faster than three graphs.</p>
+        <div class="lesson__go">
+          <button type="button" class="btn btn--primary btn--big" data-act="show">Show me</button>
+          <a class="btn" href="#lesson-limits-signs" data-act="practice">Practise (4)</a>
+        </div>
+        
+      </header>
+
+      <section>
+        <h2>Steps</h2>
+        <ol class="steps"><li class="step">
+    <p>Estimate a limit from a table. For (3<sup>x</sup> − 1)/x near 0, set TblStart = −0.003 and ΔTbl = 0.001. The row for 0 says ERROR, and the rows either side close in on 1.10.</p>
+    <span class="keys" role="img" aria-label="Keys: y=, clear, (, 3, ^, X,T,θ,n, −, 1, ), ÷, X,T,θ,n, enter, clear, enter, clear, 2nd, window (tblset), (−), 0, ., 0, 0, 3, enter, 0, ., 0, 0, 1, enter, 2nd, graph (table)"><span class="key key--top" data-at="0" data-count="1" title="y="><span class="key__face">y=</span></span><span class="key key--fn" data-at="1" data-count="1" title="clear"><span class="key__face">clear</span></span><span class="key key--fn" data-at="2" data-count="1" title="("><span class="key__face">(</span></span><span class="key key--num" data-at="3" data-count="1" title="3"><span class="key__face">3</span></span><span class="key key--fn" data-at="4" data-count="1" title="^"><span class="key__face">^</span></span><span class="key key--fn" data-at="5" data-count="1" title="X,T,θ,n"><span class="key__face">X,T,θ,n</span></span><span class="key key--op" data-at="6" data-count="1" title="−"><span class="key__face">−</span></span><span class="key key--num" data-at="7" data-count="1" title="1"><span class="key__face">1</span></span><span class="key key--fn" data-at="8" data-count="1" title=")"><span class="key__face">)</span></span><span class="key key--op" data-at="9" data-count="1" title="÷"><span class="key__face">÷</span></span><span class="key key--fn" data-at="10" data-count="1" title="X,T,θ,n"><span class="key__face">X,T,θ,n</span></span><span class="key key--enter" data-at="11" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--fn" data-at="12" data-count="1" title="clear"><span class="key__face">clear</span></span><span class="key key--enter" data-at="13" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--fn" data-at="14" data-count="1" title="clear"><span class="key__face">clear</span></span><span class="key key--second" data-at="15" data-count="1" title="2nd"><span class="key__face">2nd</span></span><span class="key key--top key--as-2nd" data-at="16" data-count="1" title="tblset (2nd window)"><span class="key__fn">tblset</span><span class="key__base">window</span></span><span class="key key--num" data-at="17" data-count="1" title="(−)"><span class="key__face">(−)</span></span><span class="key key--num" data-at="18" data-count="1" title="0"><span class="key__face">0</span></span><span class="key key--num" data-at="19" data-count="1" title="."><span class="key__face">.</span></span><span class="key key--num" data-at="20" data-count="1" title="0"><span class="key__face">0</span></span><span class="key key--num" data-at="21" data-count="1" title="0"><span class="key__face">0</span></span><span class="key key--num" data-at="22" data-count="1" title="3"><span class="key__face">3</span></span><span class="key key--enter" data-at="23" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--num" data-at="24" data-count="1" title="0"><span class="key__face">0</span></span><span class="key key--num" data-at="25" data-count="1" title="."><span class="key__face">.</span></span><span class="key key--num" data-at="26" data-count="1" title="0"><span class="key__face">0</span></span><span class="key key--num" data-at="27" data-count="1" title="0"><span class="key__face">0</span></span><span class="key key--num" data-at="28" data-count="1" title="1"><span class="key__face">1</span></span><span class="key key--enter" data-at="29" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--second" data-at="30" data-count="1" title="2nd"><span class="key__face">2nd</span></span><span class="key key--top key--as-2nd" data-at="31" data-count="1" title="table (2nd graph)"><span class="key__fn">table</span><span class="key__base">graph</span></span></span>
+    
+    <figure class="lcd"><figcaption>Screen</figcaption><pre>   X        Y1
+   ⁻.001 1.098009
+       0    ERROR
+    .001 1.099216</pre></figure>
+  </li><li class="step">
+    <p>Put f(x) = x³ − 6x² + 5 in Y1, f′ as nDeriv(Y1,X,X) in Y2, and f″ = 6x − 12, found by hand, in Y3.</p>
+    <span class="keys" role="img" aria-label="Keys: y=, clear, X,T,θ,n, math, 3, −, 6, X,T,θ,n, x², +, 5, enter, clear, math, 8, vars, ▶, 1, 1, ,, X,T,θ,n, ,, X,T,θ,n, ), enter, clear, 6, X,T,θ,n, −, 1, 2"><span class="key key--top" data-at="0" data-count="1" title="y="><span class="key__face">y=</span></span><span class="key key--fn" data-at="1" data-count="1" title="clear"><span class="key__face">clear</span></span><span class="key key--fn" data-at="2" data-count="1" title="X,T,θ,n"><span class="key__face">X,T,θ,n</span></span><span class="key key--fn" data-at="3" data-count="1" title="math"><span class="key__face">math</span></span><span class="key key--num" data-at="4" data-count="1" title="3"><span class="key__face">3</span></span><span class="key key--op" data-at="5" data-count="1" title="−"><span class="key__face">−</span></span><span class="key key--num" data-at="6" data-count="1" title="6"><span class="key__face">6</span></span><span class="key key--fn" data-at="7" data-count="1" title="X,T,θ,n"><span class="key__face">X,T,θ,n</span></span><span class="key key--fn" data-at="8" data-count="1" title="x²"><span class="key__face">x²</span></span><span class="key key--op" data-at="9" data-count="1" title="+"><span class="key__face">+</span></span><span class="key key--num" data-at="10" data-count="1" title="5"><span class="key__face">5</span></span><span class="key key--enter" data-at="11" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--fn" data-at="12" data-count="1" title="clear"><span class="key__face">clear</span></span><span class="key key--fn" data-at="13" data-count="1" title="math"><span class="key__face">math</span></span><span class="key key--num" data-at="14" data-count="1" title="8"><span class="key__face">8</span></span><span class="key key--fn" data-at="15" data-count="1" title="vars"><span class="key__face">vars</span></span><span class="key key--arrow" data-at="16" data-count="1" title="▶"><span class="key__face">▶</span></span><span class="key key--num" data-at="17" data-count="1" title="1"><span class="key__face">1</span></span><span class="key key--num" data-at="18" data-count="1" title="1"><span class="key__face">1</span></span><span class="key key--fn" data-at="19" data-count="1" title=","><span class="key__face">,</span></span><span class="key key--fn" data-at="20" data-count="1" title="X,T,θ,n"><span class="key__face">X,T,θ,n</span></span><span class="key key--fn" data-at="21" data-count="1" title=","><span class="key__face">,</span></span><span class="key key--fn" data-at="22" data-count="1" title="X,T,θ,n"><span class="key__face">X,T,θ,n</span></span><span class="key key--fn" data-at="23" data-count="1" title=")"><span class="key__face">)</span></span><span class="key key--enter" data-at="24" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--fn" data-at="25" data-count="1" title="clear"><span class="key__face">clear</span></span><span class="key key--num" data-at="26" data-count="1" title="6"><span class="key__face">6</span></span><span class="key key--fn" data-at="27" data-count="1" title="X,T,θ,n"><span class="key__face">X,T,θ,n</span></span><span class="key key--op" data-at="28" data-count="1" title="−"><span class="key__face">−</span></span><span class="key key--num" data-at="29" data-count="1" title="1"><span class="key__face">1</span></span><span class="key key--num" data-at="30" data-count="1" title="2"><span class="key__face">2</span></span></span>
+    <details class="mp"><summary>Keys in MathPrint mode</summary><span class="keys" role="img" aria-label="MathPrint keys: y=, clear, X,T,θ,n, math, 3, −, 6, X,T,θ,n, x², +, 5, enter, clear, math, 8, X,T,θ,n, ▶, vars, ▶, 1, 1, ▶, X,T,θ,n, enter, clear, 6, X,T,θ,n, −, 1, 2"><span class="key key--top" data-at="0" data-count="1" title="y="><span class="key__face">y=</span></span><span class="key key--fn" data-at="1" data-count="1" title="clear"><span class="key__face">clear</span></span><span class="key key--fn" data-at="2" data-count="1" title="X,T,θ,n"><span class="key__face">X,T,θ,n</span></span><span class="key key--fn" data-at="3" data-count="1" title="math"><span class="key__face">math</span></span><span class="key key--num" data-at="4" data-count="1" title="3"><span class="key__face">3</span></span><span class="key key--op" data-at="5" data-count="1" title="−"><span class="key__face">−</span></span><span class="key key--num" data-at="6" data-count="1" title="6"><span class="key__face">6</span></span><span class="key key--fn" data-at="7" data-count="1" title="X,T,θ,n"><span class="key__face">X,T,θ,n</span></span><span class="key key--fn" data-at="8" data-count="1" title="x²"><span class="key__face">x²</span></span><span class="key key--op" data-at="9" data-count="1" title="+"><span class="key__face">+</span></span><span class="key key--num" data-at="10" data-count="1" title="5"><span class="key__face">5</span></span><span class="key key--enter" data-at="11" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--fn" data-at="12" data-count="1" title="clear"><span class="key__face">clear</span></span><span class="key key--fn" data-at="13" data-count="1" title="math"><span class="key__face">math</span></span><span class="key key--num" data-at="14" data-count="1" title="8"><span class="key__face">8</span></span><span class="key key--fn" data-at="15" data-count="1" title="X,T,θ,n"><span class="key__face">X,T,θ,n</span></span><span class="key key--arrow" data-at="16" data-count="1" title="▶"><span class="key__face">▶</span></span><span class="key key--fn" data-at="17" data-count="1" title="vars"><span class="key__face">vars</span></span><span class="key key--arrow" data-at="18" data-count="1" title="▶"><span class="key__face">▶</span></span><span class="key key--num" data-at="19" data-count="1" title="1"><span class="key__face">1</span></span><span class="key key--num" data-at="20" data-count="1" title="1"><span class="key__face">1</span></span><span class="key key--arrow" data-at="21" data-count="1" title="▶"><span class="key__face">▶</span></span><span class="key key--fn" data-at="22" data-count="1" title="X,T,θ,n"><span class="key__face">X,T,θ,n</span></span><span class="key key--enter" data-at="23" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--fn" data-at="24" data-count="1" title="clear"><span class="key__face">clear</span></span><span class="key key--num" data-at="25" data-count="1" title="6"><span class="key__face">6</span></span><span class="key key--fn" data-at="26" data-count="1" title="X,T,θ,n"><span class="key__face">X,T,θ,n</span></span><span class="key key--op" data-at="27" data-count="1" title="−"><span class="key__face">−</span></span><span class="key key--num" data-at="28" data-count="1" title="1"><span class="key__face">1</span></span><span class="key key--num" data-at="29" data-count="1" title="2"><span class="key__face">2</span></span></span><p class="fine">Fill each box, then press ▶ to move on.</p></details>
+    <figure class="lcd"><figcaption>Screen</figcaption><pre>Y1=X³-6X²+5
+Y2=nDeriv(Y1,X,X)
+Y3=6X-12</pre></figure>
+  </li><li class="step">
+    <p>Start the table at −1 in steps of 1. f′ (Y2) is positive, zero at x = 0, negative up to x = 4, then positive. So f decreases for 0 &lt; x &lt; 4. 1ᴇ⁻6 is how nDeriv( shows zero.</p>
+    <span class="keys" role="img" aria-label="Keys: 2nd, window (tblset), (−), 1, enter, 1, enter, 2nd, graph (table)"><span class="key key--second" data-at="0" data-count="1" title="2nd"><span class="key__face">2nd</span></span><span class="key key--top key--as-2nd" data-at="1" data-count="1" title="tblset (2nd window)"><span class="key__fn">tblset</span><span class="key__base">window</span></span><span class="key key--num" data-at="2" data-count="1" title="(−)"><span class="key__face">(−)</span></span><span class="key key--num" data-at="3" data-count="1" title="1"><span class="key__face">1</span></span><span class="key key--enter" data-at="4" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--num" data-at="5" data-count="1" title="1"><span class="key__face">1</span></span><span class="key key--enter" data-at="6" data-count="1" title="enter"><span class="key__face">enter</span></span><span class="key key--second" data-at="7" data-count="1" title="2nd"><span class="key__face">2nd</span></span><span class="key key--top key--as-2nd" data-at="8" data-count="1" title="table (2nd graph)"><span class="key__fn">table</span><span class="key__base">graph</span></span></span>
+    
+    <figure class="lcd"><figcaption>Screen</figcaption><pre>   X        Y1       Y2
+      ⁻1       ⁻2       15
+       0        5     1ᴇ⁻6
+       1        0       ⁻9
+       2      ⁻11      ⁻12
+       3      ⁻22       ⁻9
+       4      ⁻27     1ᴇ⁻6
+       5      ⁻20       15</pre></figure>
+  </li><li class="step">
+    <p>Scroll right to Y3 (f″). It changes sign at x = 2, a point of inflexion. At x = 0, f′ = 0 and f″ &lt; 0, a maximum. At x = 4, f′ = 0 and f″ &gt; 0, a minimum.</p>
+    <span class="keys" role="img" aria-label="Keys: ▶ ×3"><span class="key key--arrow" data-at="0" data-count="3" title="▶"><span class="key__face">▶</span></span><span class="key__times">×3</span></span>
+    
+    <figure class="lcd"><figcaption>Screen</figcaption><pre>   X        Y2       Y3
+      ⁻1       15      ⁻18
+       0     1ᴇ⁻6      ⁻12
+       1       ⁻9       ⁻6
+       2      ⁻12        0
+       3       ⁻9        6
+       4     1ᴇ⁻6       12</pre></figure>
+  </li><li class="step">
+    <p>When turning points are not whole numbers, graph Y2 and find its zeros (2nd calc 2). f increases where f′ is above the axis.</p>
+    
+    
+    
+  </li></ol>
+        
+      </section>
+
+      
+
+      <section class="example">
+        <h2>Example</h2>
+        <p class="example__q">f(x) = x³ − 6x² + 5. Find the interval on which f is decreasing, and the x-coordinate of the point of inflexion.</p>
+        <ol class="example__work"><li>f ′(x) = 3x² − 12x is negative for 0 &lt; x &lt; 4 (the f ′ column of the table).</li><li>f ″(x) = 6x − 12 changes sign at x = 2.</li></ol>
+        <p class="example__a"><span class="label">Answer</span> Decreasing for 0 &lt; x &lt; 4; point of inflexion at x = 2.</p>
+      </section>
+
+      <section class="traps">
+        <h2>Traps</h2>
+        <ul><li>f ″(x) = 0 is not enough for an inflexion. Show that f ″ changes sign.</li><li>f ′(x) = 0 is a turning point only if f ′ changes sign: positive to negative is a maximum, negative to positive a minimum.</li><li>A limit from a table is an estimate. If the two sides approach different values, there is no limit.</li><li>Increasing means f ′ &gt; 0, not f &gt; 0.</li></ul>
+      </section>
+
+      <section>
+        <h2>Practice</h2>
+        <ul class="plist"><li><span class="ref">SL 5.1</span> Use a table of values to estimate the limit of (3x − 1)/x as x → 0. Give the answer to 3 significant figures. </li><li><span class="ref">SL 5.2, 5.8</span> f(x) = x³ − 3x² − 4x + 2 is decreasing for a &lt; x &lt; b. Find a and b. </li><li><span class="ref">SL 5.7, 5.8</span> f ′(x) = x² e−x − 0.5, for 0 ≤ x ≤ 6. Find the value of x at which f has a local maximum. </li><li><span class="ref">SL 5.7, 5.8</span> f(x) = x² e−x. Find the x-coordinates of the two points of inflexion. </li></ul>
+        <p><a class="btn btn--primary" href="#lesson-limits-signs" data-act="practice">Practise these 4</a></p>
+      </section>
+
+      <nav class="pager" aria-label="Lessons">
+        <a href="lessons/nderiv/" data-lesson="nderiv" rel="prev"><span>Previous</span>Gradients with nDeriv and dy/dx</a>
+        <a href="lessons/tangent-normal/" data-lesson="tangent-normal" rel="next"><span>Next</span>Tangent and normal lines</a>
+      </nav>
+    </article></div>
+  </main>
+  <aside id="dock" class="dock" aria-label="Calculator">
+    <div id="demo" class="demo" hidden></div>
+    <div id="calc"></div>
+    <a class="btn btn--primary dock__open" href="#sim">Open the calculator</a>
+    <p class="dock__note">Unofficial simulator</p>
+  </aside>
+</div>
+<noscript><p class="noscript">Turn on JavaScript to open the lessons and use the calculator.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
