@@ -65,8 +65,8 @@
   white-space: nowrap;
 }
 
-.gdc-brand { font-weight: 700; color: #d5d6d2; }
-.gdc-sub { color: #8b8d92; }
+.gdc-brand { font: 800 1em/1.2 "Martian Mono", system-ui, sans-serif; font-stretch: 82%; color: #e4e5e1; }
+.gdc-sub { color: #96989d; }
 
 .gdc-screen {
   display: block;

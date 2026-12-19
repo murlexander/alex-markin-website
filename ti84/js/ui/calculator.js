@@ -34,7 +34,7 @@ function buildFace(root) {
   const body = el('div', 'gdc-body')
   // the black glass at the top holds the name line and the screen
   const head = el('div', 'gdc-head')
-  head.append(el('span', 'gdc-brand', 'GDC Lab'), el('span', 'gdc-sub', 'study simulator'))
+  head.append(el('span', 'gdc-brand', 'GDC Lab'), el('span', 'gdc-sub', 'practice calculator'))
   const bezel = el('div', 'gdc-bezel')
   const canvas = el('canvas', 'gdc-screen')
   canvas.width = 640

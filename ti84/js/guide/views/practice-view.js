@@ -69,7 +69,7 @@ function inputsHtml(t, locked) {
     return t.parts.map((p, i) => `<label class="field"><span class="field__name">${esc(p)}</span><input ${attrs} name="a${i}" value="${esc(draft[i] ?? '')}"></label>`).join('');
   }
   const many = Array.isArray(t.answer);
-  return `<label class="field field--wide"><span class="field__name">${many ? 'All answers, separated by commas' : 'Your answer'}</span><input ${attrs} name="a0" value="${esc(draft[0] ?? '')}" placeholder="${many ? 'for example 1.23, 4.56' : 'exact or 3 s.f.'}"></label>`;
+  return `<label class="field field--wide"><span class="field__name">${many ? 'All answers, with commas between' : 'Your answer'}</span><input ${attrs} name="a0" value="${esc(draft[0] ?? '')}" placeholder="${many ? 'for example 1.23, 4.56' : 'exact or 3 s.f.'}"></label>`;
 }
 
 function panelHtml(t, name) {
@@ -78,9 +78,9 @@ function panelHtml(t, name) {
     const answer = t.answer === null ? '' : `<p class="reveal__answer"><span class="label">Answer</span> ${esc(expectedText(t))}</p>`;
     return `${answer}<p>${t.markscheme}</p>`;
   }
-  if (!t.solutionKeys.length) return '<p>No calculator needed for this one.</p>';
+  if (!t.solutionKeys.length) return '<p>No calculator needed here.</p>';
   return `${chipsHtml(t.solutionKeys, { label: 'Solution keys' })}
-    <p><button type="button" class="btn btn--small btn--primary" data-act="play">Play on the calculator</button> <span class="fine">Starts from a clean home screen.</span></p>`;
+    <p><button type="button" class="btn btn--small btn--primary" data-act="play">Show me</button> <span class="fine">Starts from a clear home screen.</span></p>`;
 }
 
 function taskHtml(t, { timed = false, finished = false } = {}) {
@@ -90,7 +90,7 @@ function taskHtml(t, { timed = false, finished = false } = {}) {
   const status = live ? '' : result?.status ?? '';
   const stateTask = t.answer === null;
   const panels = ['hint', 'keys', 'ms'].filter((p) => !(p === 'keys' && !t.solutionKeys.length));
-  const names = { hint: 'Hint', keys: 'Show me the keys', ms: 'Markscheme' };
+  const names = { hint: 'Hint', keys: 'Keys', ms: 'Mark scheme' };
   return `<li class="task" id="task-${t.id}" data-task="${t.id}" data-status="${status}">
     <header class="task__head">
       <span class="ref">${esc(t.ref)}</span>
@@ -121,25 +121,25 @@ function browseHtml() {
     <div class="page practice">
       <header class="practice__head">
         <h1>Practice</h1>
-        <p class="lede">Exam-style questions for paper 2. An answer is accepted when it is exact or correct to 3 significant figures, as in IB markschemes.</p>
-        <div class="meter" role="img" aria-label="${done} of ${visible.length} tasks solved"><span style="width:${visible.length ? (100 * done) / visible.length : 0}%"></span></div>
+        <p class="lede">Exam-style questions for paper 2. Give exact answers or 3 significant figures, as the IB asks.</p>
+        <div class="meter" role="img" aria-label="${done} of ${visible.length} questions solved"><span style="width:${visible.length ? (100 * done) / visible.length : 0}%"></span></div>
         <p class="meter__text"><b>${done}</b> of ${visible.length} solved</p>
       </header>
       <section class="sets" aria-label="Sets">
-        <button type="button" class="btn btn--primary" data-act="mixed">Random mixed set (10)</button>
-        <button type="button" class="btn" data-act="timed">Timed paper 2 mini-set</button>
-        <p class="fine">The timed set gives about a minute a mark and marks everything at the end.</p>
+        <button type="button" class="btn btn--primary" data-act="mixed">10 mixed questions</button>
+        <button type="button" class="btn" data-act="timed">Timed set</button>
+        <p class="fine">The timed set gives you a minute per mark and marks your answers at the end.</p>
       </section>
       <form class="filters" aria-label="Filters">
         <fieldset class="pills"><legend>Topic</legend>${pill('all', 'All')}${TOPICS.map((t) => pill(t.id, t.short)).join('')}</fieldset>
         <label class="switch"><input type="checkbox" name="hideDist"${hide ? ' checked' : ''}> <span>${esc(DIST.label)}</span></label>
-        <label class="switch"><input type="checkbox" name="todoOnly"${todoOnly() ? ' checked' : ''}> <span>Hide solved tasks</span></label>
+        <label class="switch"><input type="checkbox" name="todoOnly"${todoOnly() ? ' checked' : ''}> <span>Hide solved questions</span></label>
       </form>
-      <p class="count" role="status">${list.length} ${list.length === 1 ? 'task' : 'tasks'}</p>
+      <p class="count" role="status">${list.length} ${list.length === 1 ? 'question' : 'questions'}</p>
       <ol class="tasks">${list.map((t) => taskHtml(t)).join('')}</ol>
-      ${list.length ? '' : '<p class="empty">Nothing left here. Change the filters, or try a mixed set.</p>'}
+      ${list.length ? '' : '<p class="empty">Nothing left here. Change the filters or try 10 mixed questions.</p>'}
       <p class="reset">${ui.confirmReset
-    ? '<span>Delete all saved progress?</span> <button type="button" class="btn btn--small btn--danger" data-act="reset-yes">Yes, delete it</button> <button type="button" class="btn btn--small btn--quiet" data-act="reset-no">Keep it</button>'
+    ? '<span>Delete all your progress?</span> <button type="button" class="btn btn--small btn--danger" data-act="reset-yes">Yes, delete it</button> <button type="button" class="btn btn--small btn--quiet" data-act="reset-no">Keep it</button>'
     : '<button type="button" class="btn btn--small btn--quiet" data-act="reset">Reset progress</button>'}</p>
     </div>`;
 }
@@ -163,19 +163,19 @@ function setHtml() {
   const { got, total, right } = setScore(set);
   let status;
   if (timed && !set.finished) {
-    status = `<p class="set__status"><span class="timer" data-timer aria-label="Time left">${clock((set.endsAt - Date.now()) / 1000)}</span> <span>${total} marks, ${Math.round(set.seconds / 60)} minutes. Answers are marked when you finish.</span></p>
-      <p><button type="button" class="btn btn--primary" data-act="finish">Finish and mark</button> <button type="button" class="btn btn--quiet" data-act="leave">Leave the set</button></p>`;
+    status = `<p class="set__status"><span class="timer" data-timer aria-label="Time left">${clock((set.endsAt - Date.now()) / 1000)}</span> <span>${total} marks, ${Math.round(set.seconds / 60)} minutes. You get your marks when you finish.</span></p>
+      <p><button type="button" class="btn btn--primary" data-act="finish">Finish and mark</button> <button type="button" class="btn btn--quiet" data-act="leave">Leave</button></p>`;
   } else if (timed) {
-    status = `<p class="set__status"><b class="score">${got} / ${total} marks</b> <span>in ${clock(set.used)} of ${clock(set.seconds)}. An answer with too few significant figures loses its accuracy mark.</span></p>
-      <p><button type="button" class="btn btn--primary" data-act="timed">New timed set</button> <button type="button" class="btn btn--quiet" data-act="leave">All tasks</button></p>`;
+    status = `<p class="set__status"><b class="score">${got} / ${total} marks</b> <span>in ${clock(set.used)} of ${clock(set.seconds)}. Too few significant figures loses 1 mark.</span></p>
+      <p><button type="button" class="btn btn--primary" data-act="timed">New timed set</button> <button type="button" class="btn btn--quiet" data-act="leave">All questions</button></p>`;
   } else {
     status = `<p class="set__status"><b class="score">${right} of ${set.ids.length} correct</b></p>
-      <p>${set.kind === 'mixed' ? '<button type="button" class="btn btn--primary" data-act="mixed">New mixed set</button> ' : ''}${set.back ? `<a class="btn" href="${set.back}">Back to the lesson</a> ` : ''}<button type="button" class="btn btn--quiet" data-act="leave">All tasks</button></p>`;
+      <p>${set.kind === 'mixed' ? '<button type="button" class="btn btn--primary" data-act="mixed">10 new questions</button> ' : ''}${set.back ? `<a class="btn" href="${set.back}">Back to the lesson</a> ` : ''}<button type="button" class="btn btn--quiet" data-act="leave">All questions</button></p>`;
   }
   return `
     <div class="page practice">
       <header class="set">
-        <p class="set__kind">${timed ? 'Timed paper 2 mini-set' : set.kind === 'mixed' ? 'Random mixed set' : 'Lesson practice'}</p>
+        <p class="set__kind">${timed ? 'Timed set' : set.kind === 'mixed' ? 'Mixed set' : 'Lesson practice'}</p>
         <h1>${esc(set.title)}</h1>
         ${status}
       </header>
@@ -225,7 +225,7 @@ function refreshSummary() {
   const done = visible.filter((t) => isSolved(t.id)).length;
   const bar = host.root.querySelector('.meter span');
   if (bar) bar.style.width = `${visible.length ? (100 * done) / visible.length : 0}%`;
-  host.root.querySelector('.meter')?.setAttribute('aria-label', `${done} of ${visible.length} tasks solved`);
+  host.root.querySelector('.meter')?.setAttribute('aria-label', `${done} of ${visible.length} questions solved`);
   const text = host.root.querySelector('.meter__text');
   if (text) text.innerHTML = `<b>${done}</b> of ${visible.length} solved`;
   for (const input of $$('input[name="topic"]', host.root)) {
@@ -245,7 +245,7 @@ function finishTimed() {
     const t = TASK[id];
     const draft = ui.drafts.get(id) ?? [];
     if (draft.some((s) => String(s).trim())) attempt(t, t.parts ? draft : [draft[0]]);
-    else ui.results.set(id, { status: 'wrong', message: 'No answer given.' });
+    else ui.results.set(id, { status: 'wrong', message: 'No answer.' });
     ui.open.set(id, new Set(['ms']));
   }
 }
@@ -292,7 +292,7 @@ function onClick(ev) {
   const t = card ? TASK[card.dataset.task] : null;
   const calc = host.getCalc();
   if (act === 'mixed') {
-    startSet({ kind: 'mixed', title: 'Ten questions across the syllabus', ids: mixedSet(Math.random, !!calc) });
+    startSet({ kind: 'mixed', title: '10 mixed questions', ids: mixedSet(Math.random, !!calc) });
   } else if (act === 'timed') {
     const { ids, marks } = timedSet();
     startSet({ kind: 'timed', title: `${marks} marks in ${marks} minutes`, ids, seconds: marks * 60, startedAt: Date.now(), endsAt: Date.now() + marks * 60000 });
@@ -322,7 +322,7 @@ function onClick(ev) {
   } else if (act === 'play' && t) {
     host.onPlay?.({ title: `${t.ref}: solution keys`, ids: [...HOME, ...t.solutionKeys], needs: t.needs });
   } else if (act === 'check-state' && t) {
-    const result = calc ? checkState(t, calc.state) : { status: 'invalid', message: 'The simulator is not loaded, so this task cannot be checked here.' };
+    const result = calc ? checkState(t, calc.state) : { status: 'invalid', message: 'The calculator did not load, so this cannot be checked here.' };
     if (result.status !== 'invalid') recordAttempt(t.id, result.status);
     ui.results.set(t.id, result);
     refreshCard(t.id);

@@ -5,7 +5,7 @@
 import { chipsHtml } from './keys.js';
 import { esc, $, $$, reducedMotion } from './html.js';
 
-const SPEEDS = [{ label: 'Normal speed', delay: 450 }, { label: 'Fast', delay: 180 }, { label: 'Slow', delay: 900 }];
+const SPEEDS = [{ label: 'Normal', delay: 450 }, { label: 'Fast', delay: 180 }, { label: 'Slow', delay: 900 }];
 
 /** Put lesson scripts into the simulator's Python files without overwriting edited ones. */
 export async function installScripts(calc, scripts) {
@@ -88,7 +88,7 @@ export function tidyFor(calc, job) {
 
 /** The sentence under a demonstration that says what tidyFor() did. */
 export const tidyNote = (done) => (done.length
-  ? `Before the first key the simulator ${done.join(' and ')}, so that the keys count from a reset calculator, as in the exam.`
+  ? `First the calculator ${done.join(' and ')}, like after an exam reset.`
   : '');
 
 /**
@@ -137,7 +137,7 @@ export function createPlayer({ bar, getCalc, onOpen, onClose }) {
         <p class="demo__title"><span class="demo__label">Show me</span> <span class="demo__name">${esc(job.title)}</span></p>
         <button type="button" class="btn btn--quiet btn--small demo__close" data-act="close">${job.back ? esc(job.backLabel ?? 'Back') : 'Close'}</button>
       </div>
-      <div class="demo__keys" tabindex="0" aria-label="Keys in this demonstration">${chipsHtml(job.ids, { label: 'Keys pressed' })}</div>
+      <div class="demo__keys" tabindex="0" aria-label="Keys">${chipsHtml(job.ids, { label: 'Keys pressed' })}</div>
       <div class="demo__foot">
         <p class="demo__meta"><span class="demo__count"></span> <span class="demo__status" role="status"></span></p>
         <div class="demo__btns">
@@ -188,7 +188,7 @@ export function createPlayer({ bar, getCalc, onOpen, onClose }) {
       });
       if (mine !== run) return;
       cancelTape = null;
-      setState('idle', job.tapeOnly ? 'Done. These are the keys for a real calculator.' : 'Done. The simulator is not loaded, so only the keys are shown.');
+      setState('idle', job.tapeOnly ? 'Done. These are the keys for a real calculator.' : 'Done. The calculator did not load, so only the keys are shown.');
     }
     for (const chip of chips) chip.classList.remove('is-now', 'is-done');
   }

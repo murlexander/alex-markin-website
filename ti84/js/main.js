@@ -1,6 +1,6 @@
 // GDC Lab page shell: hash routing between the guide, the practice view and the calculator,
-// and the single calculator that "Show me" drives. The theme follows data-theme on <html> or the
-// system setting (css/app.css); there is no switch.
+// and the single calculator that "Show me" drives. The theme follows the system setting, or
+// data-theme on <html> when it is set (css/app.css); there is no switch.
 //
 // Routes (plain hashes): #guide, #lesson-<id>, #practice, #sim.
 
@@ -48,7 +48,7 @@ async function mountCalc() {
   } catch (e) {
     calc = null;
     dock.dataset.calc = 'missing';
-    calcEl.innerHTML = '<div class="nocalc"><p><b>The simulator could not be loaded.</b></p><p>The lessons still show every key sequence, and "Show me" steps through the keys here.</p></div>';
+    calcEl.innerHTML = '<div class="nocalc"><p><b>The calculator did not load.</b></p><p>The lessons still show every key. Reload the page to try again.</p></div>';
     try { console.error(e); } catch { /* ignore */ }
   }
 }
@@ -79,9 +79,9 @@ async function showMe(job) {
   if (job.needs && calc && !(await simulatorHas(job.needs))) {
     // Keys for an app the simulator does not have: show them without pressing them.
     tapeOnly = true;
-    notes.push(`The simulator has no ${featureLabel(job.needs)} yet, so the keys are shown without being pressed. They are the keys for a real TI-84 Plus CE.`);
+    notes.push(`This calculator has no ${featureLabel(job.needs)} yet, so the keys are only shown. They work on a real TI-84 Plus CE.`);
   }
-  player.play({ ...job, tapeOnly, note: notes.join(' '), back: narrow ? current?.hash : null, backLabel: narrow ? `Back to the ${current?.name === 'practice' ? 'task' : 'lesson'}` : null });
+  player.play({ ...job, tapeOnly, note: notes.join(' '), back: narrow ? current?.hash : null, backLabel: narrow ? `Back to the ${current?.name === 'practice' ? 'question' : 'lesson'}` : null });
 }
 
 // ───────────────────────────── routing ─────────────────────────────
@@ -113,7 +113,7 @@ async function route() {
   } catch {
     if (mine === revision) {
       practice?.leavePractice();
-      view.textContent = 'This view could not load. Reload the page to try again.';
+      view.textContent = 'This page did not load. Reload to try again.';
     }
     return;
   }
@@ -146,7 +146,7 @@ async function route() {
   } else page.renderReference(view, { hasCalc: !!calc });
   focused = null;
   const title = next.name === 'lesson' ? page.LESSON[next.id].title : { guide: 'Guide', practice: 'Practice', sim: 'Calculator' }[next.name];
-  document.title = `${title} · TI-84 Plus CE for IB Math AA SL`;
+  document.title = `${title} | GDC Lab, TI-84 Plus CE guide`;
   const y = scrollAt.get(next.hash);
   window.scrollTo(0, next.name === 'sim' && !wide() ? 0 : y ?? 0);
 }

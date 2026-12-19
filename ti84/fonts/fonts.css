@@ -1,93 +1,52 @@
-/* Local fonts for GDC Lab. Source Serif 4 (reading text) and IBM Plex Mono (labels, headings, code) are the
-   faces of alex-markin.com; JetBrains Mono is the calculator screen. All SIL OFL 1.1: see LICENSE-*.txt and README.md. */
+/* Local fonts for GDC Lab. STIX Two Text is the reading face, Martian Mono sets the headings, and
+   JetBrains Mono is the calculator: its screen, the key chips, buttons and code. A small cut of
+   STIX Two Math supplies the maths symbols for all three. All SIL OFL 1.1: see LICENSE-*.txt and README.md. */
 
 @font-face {
-  font-family: 'Source Serif 4';
+  font-family: 'STIX Two Text';
   font-style: normal;
   font-weight: 400 700;
   font-display: swap;
-  src: url(sourceserif4-greek.woff2) format('woff2');
+  src: url(stixtwotext-greek.woff2) format('woff2');
   unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
 }
 
 @font-face {
-  font-family: 'Source Serif 4';
+  font-family: 'STIX Two Text';
   font-style: normal;
   font-weight: 400 700;
   font-display: swap;
-  src: url(sourceserif4-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-@font-face {
-  font-family: 'Source Serif 4';
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url(sourceserif4-latin.woff2) format('woff2');
+  src: url(stixtwotext-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: 'Source Serif 4';
+  font-family: 'STIX Two Text';
   font-style: italic;
   font-weight: 400 700;
   font-display: swap;
-  src: url(sourceserif4-italic-latin.woff2) format('woff2');
+  src: url(stixtwotext-italic-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Superscripts, subscripts, arrows and operators. First in each text stack, so
+   "sin⁻¹", "≤" and "→" come from one face whatever font surrounds them. */
 @font-face {
-  font-family: 'IBM Plex Mono';
+  font-family: 'STIX Two Math';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url(ibmplexmono-400-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  src: url(stixtwomath-symbols.woff2) format('woff2');
+  unicode-range: U+00B2-00B3, U+00B9, U+02E3, U+1D07, U+2070-208E, U+212F, U+2150-215E, U+2190-2193, U+21D0-21D4, U+2200-2211, U+2213-2214, U+2216-222F, U+2248, U+2260-2265, U+2423;
 }
 
 @font-face {
-  font-family: 'IBM Plex Mono';
+  font-family: 'Martian Mono';
   font-style: normal;
-  font-weight: 400;
+  font-weight: 100 800;
+  font-stretch: 75% 112.5%;
   font-display: swap;
-  src: url(ibmplexmono-400-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(ibmplexmono-500-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(ibmplexmono-500-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(ibmplexmono-600-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(ibmplexmono-600-latin.woff2) format('woff2');
+  src: url(martianmono-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 

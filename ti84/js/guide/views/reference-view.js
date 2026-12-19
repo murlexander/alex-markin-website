@@ -1,4 +1,4 @@
-// "Where is it?": a one-page key reference, shown beside (or under) the calculator at #sim.
+// "Key finder": a one-page key reference, shown beside (or under) the calculator at #sim.
 
 import { REFERENCE } from '../reference.js';
 import { chipsHtml } from '../keys.js';
@@ -12,9 +12,9 @@ export function renderReference(root, { hasCalc }) {
   root.innerHTML = `
     <div class="page reference">
       <header>
-        <h1>Where is it?</h1>
-        <p class="lede">The keys for everything paper 2 asks of the calculator. ${hasCalc ? 'Try each one on the calculator; your work is kept between visits.' : 'The simulator could not be loaded, so this page shows the keys only.'}</p>
-        ${hasCalc ? '<p class="fine">A keyboard works too: click the calculator, then type digits and operators; Enter, Backspace and the arrow keys do what you expect.</p>' : ''}
+        <h1>Key finder</h1>
+        <p class="lede">The keys for each paper 2 job. ${hasCalc ? 'Try them on the calculator. It keeps your work for next time.' : 'The calculator did not load, so this page only lists the keys.'}</p>
+        ${hasCalc ? '<p class="fine">You can type too. Click the calculator, then use the number keys, Enter, Backspace and the arrows.</p>' : ''}
       </header>
       ${REFERENCE.filter((g) => !(hide && g.dist)).map((g) => `
         <section class="refgroup">
@@ -23,7 +23,7 @@ export function renderReference(root, { hasCalc }) {
             <div class="refrow">
               <dt>${esc(r.what)}</dt>
               <dd>${chipsHtml(r.keys, { label: r.what })}${r.note ? `<p class="fine">${esc(r.note)}</p>` : ''}
-                ${r.lesson ? `<a class="reflink" href="#lesson-${r.lesson}">Open lesson on ${esc(r.what)}</a>` : ''}</dd>
+                ${r.lesson ? `<a class="reflink" href="#lesson-${r.lesson}">Open the lesson<span class="sr"> on ${esc(r.what)}</span></a>` : ''}</dd>
             </div>`).join('')}
           </dl>
         </section>`).join('')}

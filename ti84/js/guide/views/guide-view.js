@@ -18,7 +18,7 @@ let query = '';                 // the lesson search, kept while the page is ope
 function lessonRow(l) {
   const done = solved(l.practice);
   const all = done === l.practice.length;
-  const state = all ? 'All practice solved' : done ? `${done} of ${l.practice.length} practice tasks solved` : `${l.practice.length} practice tasks`;
+  const state = all ? 'All questions solved' : done ? `${done} of ${l.practice.length} questions solved` : `${l.practice.length} questions`;
   const find = `${l.title} ${l.ref} ${TOPIC[l.topic].label} ${plain(l.why)}`.toLowerCase();
   return `<li${l.dist ? ' data-dist' : ''} data-find="${esc(find)}">
     <a class="row" href="#lesson-${l.id}" title="${esc(state)}">
@@ -53,15 +53,15 @@ export function renderGuide(root) {
   root.innerHTML = `
     <div class="page page--wide">
       <header class="intro">
-        <h1>${LESSONS.length} lessons, in syllabus order</h1>
-        <p class="lede">Each lesson gives the keys, the screen you should see, a worked example and the traps. Show me plays the keys on the calculator.</p>
+        <h1>TI-84 keys for IB Math paper 2</h1>
+        <p class="lede">${LESSONS.length} short lessons. Each one shows the keys to press and the screen you should get. Show me presses them for you.</p>
         <p class="intro__go">
           <a class="btn btn--primary" href="#lesson-exam-checklist">Start with the exam checklist</a>
-          <a class="btn" href="#practice">Practise exam questions</a>
+          <a class="btn" href="#practice">Practise questions</a>
         </p>
       </header>
       <div class="controls">
-        <label class="find"><span>Find a lesson</span><input type="search" id="find-lesson" value="${esc(query)}" placeholder="normalcdf, tangent, SL 4.9" autocomplete="off" spellcheck="false"></label>
+        <label class="find"><span>Find a lesson</span><input type="search" id="find-lesson" value="${esc(query)}" placeholder="tangent, normalcdf, SL 4.9" autocomplete="off" spellcheck="false"></label>
         <label class="switch"><input type="checkbox" id="hide-dist"${hide ? ' checked' : ''}> <span>${esc(DIST.label)}</span></label>
       </div>
       <div class="topics">
@@ -75,12 +75,12 @@ export function renderGuide(root) {
           <ol class="toc">${lessonsByTopic(t.id).map(lessonRow).join('')}</ol>
         </section>`).join('')}
       </div>
-      <p class="nomatch" role="status" hidden>No lesson matches. Try a command name such as intersect, or a syllabus point such as SL 5.5.</p>
+      <p class="nomatch" role="status" hidden>No lesson found. Try a word like intersect or a code like SL 5.5.</p>
       <section class="about">
-        <h2>About this guide</h2>
-        <p>Key sequences follow Texas Instruments' guidebook for the TI-84 Plus CE (OS 5.x) and were played on the simulator on this page. Exam rules follow the IB document "Use of calculators in examinations". Every worked example and practice answer is recomputed by an automated test.</p>
-        <p>The simulator uses Classic entry. A real calculator in MathPrint shows templates for fractions, integrals, sums and logs; lessons give both key orders where they differ.</p>
-        <p class="fine">Unofficial study aid; not affiliated with or endorsed by Texas Instruments or the International Baccalaureate.</p>
+        <h2>About</h2>
+        <p>The keys follow the Texas Instruments guidebook for the TI-84 Plus CE. Each lesson was run on this calculator, and a test rechecks every answer. Exam rules follow the IB guide “Use of calculators in examinations”.</p>
+        <p>This calculator types maths on one line (Classic mode). A real one in MathPrint mode shows boxes for fractions and integrals. Lessons give both key orders when they differ.</p>
+        <p class="fine">Unofficial. Not made or approved by Texas Instruments or the IB. A project from <a href="../">alex-markin.com</a>.</p>
       </section>
     </div>`;
   root.classList.toggle('hide-dist', hide);
@@ -98,7 +98,7 @@ export function renderGuide(root) {
 }
 
 function stepHtml(s) {
-  const mp = s.mp ? `<details class="mp"><summary>In MathPrint (a calculator straight after a reset)</summary>${chipsHtml(s.mp, { label: 'MathPrint keys' })}<p class="fine">Fill each box of the template, moving on with ▶.</p></details>` : '';
+  const mp = s.mp ? `<details class="mp"><summary>Keys in MathPrint mode</summary>${chipsHtml(s.mp, { label: 'MathPrint keys' })}<p class="fine">Fill each box, then press ▶ to move on.</p></details>` : '';
   return `<li class="step">
     <p>${s.text}</p>
     ${s.keys ? chipsHtml(s.keys, { label: 'Keys' }) : ''}
@@ -131,12 +131,12 @@ export function renderLesson(root, id, actions) {
     <article class="lesson page">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#guide">Guide</a> <span aria-hidden="true">/</span> <span>${esc(topic.label)}</span></nav>
       <header class="lesson__head">
-        <p class="lesson__ref"><span class="ref">${esc(l.ref)}</span>${l.dist ? ` <span class="tag">${esc(DIST.tag)}</span>` : ''}${l.topic === 'python' ? ' <span class="tag">Practice only</span>' : ''}${l.needs === 'finance' ? ' <span class="tag">Finance app</span>' : ''}</p>
+        <p class="lesson__ref"><span class="ref">${esc(l.ref)}</span>${l.dist ? ` <span class="tag">${esc(DIST.tag)}</span>` : ''}${l.topic === 'python' ? ' <span class="tag">Not in the exam</span>' : ''}${l.needs === 'finance' ? ' <span class="tag">Finance app</span>' : ''}</p>
         <h1>${esc(l.title)}</h1>
         <p class="lesson__why">${l.why}</p>
         <div class="lesson__go">
-          <button type="button" class="btn btn--primary btn--big" data-act="show">Show me on the calculator</button>
-          <a class="btn" href="#lesson-${l.id}" data-act="practice">Practise this (${l.practice.length})</a>
+          <button type="button" class="btn btn--primary btn--big" data-act="show">Show me</button>
+          <a class="btn" href="#lesson-${l.id}" data-act="practice">Practise (${l.practice.length})</a>
         </div>
         ${l.showMeNote ? `<p class="fine">${l.showMeNote}</p>` : ''}
       </header>
@@ -149,12 +149,12 @@ export function renderLesson(root, id, actions) {
 
       ${l.scripts ? `<section>
         <h2>Scripts</h2>
-        <p><button type="button" class="btn" data-act="install">Put the scripts in the simulator</button> <span class="fine" role="status" data-install></span></p>
+        <p><button type="button" class="btn" data-act="install">Add the scripts to the calculator</button> <span class="fine" role="status" data-install></span></p>
         ${l.scripts.map(scriptHtml).join('')}
       </section>` : ''}
 
       <section class="example">
-        <h2>Worked example</h2>
+        <h2>Example</h2>
         <p class="example__q">${l.example.prompt}</p>
         <ol class="example__work">${l.example.working.map((w) => `<li>${w}</li>`).join('')}</ol>
         <p class="example__a"><span class="label">Answer</span> ${l.example.answer}</p>
@@ -172,7 +172,7 @@ export function renderLesson(root, id, actions) {
           const ok = taskProgress(pid)?.status === 'correct';
           return `<li><span class="ref">${esc(t.ref)}</span> ${esc(plainPrompt(t.prompt))} ${ok ? '<span class="done">Solved</span>' : ''}</li>`;
         }).join('')}</ul>
-        <p><a class="btn btn--primary" href="#lesson-${l.id}" data-act="practice">Open these ${l.practice.length} tasks</a></p>
+        <p><a class="btn btn--primary" href="#lesson-${l.id}" data-act="practice">Practise these ${l.practice.length}</a></p>
       </section>
 
       <nav class="pager" aria-label="Lessons">
@@ -190,7 +190,7 @@ export function renderLesson(root, id, actions) {
       const out = $('[data-install]', root);
       const result = await actions.onInstall?.(l);
       if (!out) return;
-      if (!result) out.textContent = 'The simulator is not loaded.';
+      if (!result) out.textContent = 'The calculator did not load.';
       else if (result.added.length) out.textContent = `Added ${result.added.join(', ')}. Open the Python app: apps, 6.${result.kept.length ? ` Kept your own ${result.kept.join(', ')}.` : ''}`;
       else if (result.kept.length) out.textContent = `Kept your own version of ${result.kept.join(', ')}.`;
       else out.textContent = 'Already there. Open the Python app: apps, 6.';
