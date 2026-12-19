@@ -48,9 +48,13 @@ function applyFind(root) {
   if (none) none.hidden = shown > 0;
 }
 
-export function renderGuide(root) {
-  const hide = pref('hideDist', false);
-  root.innerHTML = `
+/**
+ * The contents page as HTML. Needs no DOM, so tools/prerender.mjs can write it into index.html
+ * for search engines and first paint (with no saved progress); renderGuide then redraws it with
+ * the visitor's progress.
+ */
+export function guideHtml({ hide = false, find = '' } = {}) {
+  return `
     <div class="page page--wide">
       <header class="intro">
         <h1>TI-84 keys for IB Math paper 2</h1>
@@ -61,7 +65,7 @@ export function renderGuide(root) {
         </p>
       </header>
       <div class="controls">
-        <label class="find"><span>Find a lesson</span><input type="search" id="find-lesson" value="${esc(query)}" placeholder="tangent, normalcdf, SL 4.9" autocomplete="off" spellcheck="false"></label>
+        <label class="find"><span>Find a lesson</span><input type="search" id="find-lesson" value="${esc(find)}" placeholder="tangent, normalcdf, SL 4.9" autocomplete="off" spellcheck="false"></label>
         <label class="switch"><input type="checkbox" id="hide-dist"${hide ? ' checked' : ''}> <span>${esc(DIST.label)}</span></label>
       </div>
       <div class="topics">
@@ -78,12 +82,19 @@ export function renderGuide(root) {
       <p class="nomatch" role="status" hidden>No lesson found. Try a word like intersect or a code like SL 5.5.</p>
       <section class="about">
         <h2>About</h2>
+        <p>The calculator here is a free online TI-84 Plus CE simulator. It is not an emulator, so there is no ROM and nothing to install.</p>
         <p>The keys follow the Texas Instruments guidebook for the TI-84 Plus CE. Each lesson was run on this calculator, and a test rechecks every answer. Exam rules follow the IB guide “Use of calculators in examinations”.</p>
         <p>This calculator types maths on one line (Classic mode). A real one in MathPrint mode shows boxes for fractions and integrals. Lessons give both key orders when they differ.</p>
         <p class="fine">Unofficial. Not made or approved by Texas Instruments or the IB. A project from <a href="../">alex-markin.com</a>.</p>
       </section>
     </div>`;
+}
+
+export function renderGuide(root) {
+  const hide = pref('hideDist', false);
+  root.innerHTML = guideHtml({ hide, find: query });
   root.classList.toggle('hide-dist', hide);
+  root.classList.add('hide-dist-set');
   applyFind(root);
   $('#hide-dist', root).addEventListener('change', (ev) => {
     setPref('hideDist', ev.target.checked);

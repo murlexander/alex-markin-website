@@ -94,6 +94,13 @@ function parse(hash) {
   return { name: 'guide', hash: '#guide' };
 }
 
+// The guide keeps the title written in index.html, which is the one search engines index.
+const TITLES = {
+  guide: document.title,
+  practice: 'IB Math AA SL paper 2 practice questions | TI-84',
+  sim: 'Free online TI-84 Plus CE simulator and key finder',
+};
+
 let revision = 0;
 let practice, focused;
 async function route() {
@@ -114,6 +121,7 @@ async function route() {
     if (mine === revision) {
       practice?.leavePractice();
       view.textContent = 'This page did not load. Reload to try again.';
+      delete document.documentElement.dataset.deep;
     }
     return;
   }
@@ -131,6 +139,12 @@ async function route() {
     if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   }
   view.onclick = null;
+  try { paint(page, next, tasks); } finally { delete document.documentElement.dataset.deep; }
+  const y = scrollAt.get(next.hash);
+  window.scrollTo(0, next.name === 'sim' && !wide() ? 0 : y ?? 0);
+}
+
+function paint(page, next, tasks) {
   if (next.name === 'guide') page.renderGuide(view);
   else if (next.name === 'lesson') {
     page.renderLesson(view, next.id, {
@@ -145,10 +159,7 @@ async function route() {
     practice.renderPractice(view, { getCalc: () => calc, onPlay: showMe });
   } else page.renderReference(view, { hasCalc: !!calc });
   focused = null;
-  const title = next.name === 'lesson' ? page.LESSON[next.id].title : { guide: 'Guide', practice: 'Practice', sim: 'Calculator' }[next.name];
-  document.title = `${title} | GDC Lab, TI-84 Plus CE guide`;
-  const y = scrollAt.get(next.hash);
-  window.scrollTo(0, next.name === 'sim' && !wide() ? 0 : y ?? 0);
+  document.title = next.name === 'lesson' ? `${page.LESSON[next.id].title} | TI-84 for IB Math AA SL` : TITLES[next.name];
 }
 
 // On a narrow screen the guide's contents page shows the top of the calculator as a picture that

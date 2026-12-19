@@ -9,6 +9,7 @@
 ## selected work
 
 - [coffee recipe calculator](https://alex-markin.com/coffee): coffee-to-water ratio calculator for v60, aeropress, and iced coffee, with adjustable quantities and temperatures, text copying, and picture sharing
+- [gdc lab, ti-84 plus ce simulator and guide](https://alex-markin.com/ti84/): free browser simulator of the ti-84 plus ce graphing calculator, with 40 lessons and exam-style questions for ib math analysis and approaches sl paper 2 (graphs, statistics, normal and binomial distributions, calculus, python app)
 - [louppe media culler app](https://louppe.eu/): free, open-source, keyboard-first photo and video culler for macOS
 - [nibomo flashcards app](https://nibomo.com/): open-source smart flashcards app; alex is an active contributor
 - [new york times summer reading contest winner](https://www.nytimes.com/2025/06/24/learning/the-authoritarian-playbook-is-always-the-same-the-week-1-winner-of-our-summer-reading-contest.html): “the authoritarian playbook is always the same”
