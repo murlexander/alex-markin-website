@@ -11,19 +11,20 @@
 }
 .coffee-page [hidden] { display: none !important; }
 .coffee-workspace { padding-top: 24px; }
-.coffee-header { margin-bottom: 20px; text-align: center; }
-.coffee-header .name { margin-bottom: 8px; overflow-wrap: anywhere; }
-.coffee-home { display: inline-block; color: var(--muted); font-size: var(--fs-desc); }
+.coffee-header { margin-bottom: 6px; text-align: center; }
+.coffee-header .name { margin-bottom: 0; overflow-wrap: anywhere; }
+.coffee-home { display: inline-flex; align-items: center; gap: 0.25em; min-height: 44px; color: var(--muted); font-size: var(--fs-desc); }
 .coffee-home:hover { color: var(--ink-hover); }
 .brew-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
 .brew-controls, .brew-method { min-width: 0; }
 .brew-method { border-left: 1px solid var(--rule); padding-left: 32px; }
 .brew-select, .brew-input-wrap, .brew-button { border: 1px solid var(--hairline); border-radius: 0; color: var(--ink); }
+.brew-select, .brew-input-wrap { border-color: var(--faint); }
 .brew-select { width: 100%; min-height: 48px; padding: 10px 12px; font: inherit; background: var(--chip-bg); }
 .brew-caption { margin: 8px 0 20px; min-height: 1.55em; color: var(--muted); font-size: var(--fs-desc); }
 .brew-amounts, .brew-tuning { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: 12px; }
 .brew-amounts { margin-top: 16px; }
-.brew-amounts:has(#ice-field:not([hidden])) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.5rem), 1fr)); }
+.brew-amounts:has(#ice-field:not([hidden])), .brew-tuning:has(#ice-ratio-field:not([hidden])) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.5rem), 1fr)); }
 
 .brew-field { min-width: 0; }
 .brew-field label { display: block; margin-bottom: 6px; font-size: var(--fs-desc); }
@@ -42,7 +43,7 @@
 .brew-button { min-height: 44px; padding: 10px 14px; background: transparent; cursor: pointer; font-family: var(--mono); font-size: var(--fs-heading); }
 .brew-button:hover { border-color: var(--ink-hover); color: var(--ink-hover); }
 .brew-button:disabled { opacity: 0.5; cursor: default; }
-.brew-copy-button { display: inline-grid; }
+.brew-copy-button { display: inline-grid; align-items: center; justify-items: center; }
 .brew-copy-button > span { grid-area: 1 / 1; }
 .brew-copy-width { visibility: hidden; }
 .brew-summary { font-family: var(--mono); font-size: var(--fs-body); line-height: 1.55; margin: 0 0 10px; font-variant-numeric: tabular-nums; }
@@ -52,6 +53,11 @@
 .brew-equipment dd { margin: 0; text-align: right; font-size: var(--fs-desc); }
 .brew-method .recipe-method { font-size: var(--fs-body); gap: 4px; padding-left: 1.7em; }
 .brew-method .recipe-method li::marker, .brew-method .recipe-time { color: var(--muted); }
+/* Timed methods keep every step's text on one column; times sit in a fixed gutter. */
+.brew-method .recipe-method.is-timed li { padding-left: 2.5rem; }
+.brew-method .recipe-method.is-timed li:has(.recipe-time) { text-indent: -2.5rem; }
+.brew-method .recipe-method.is-timed .recipe-time { display: inline-block; box-sizing: border-box; width: 2.5rem; margin: 0; padding-left: 0.35em; text-indent: 0; }
+.brew-method .recipe-time { color: var(--ink); }
 .brew-method .recipe-note { margin-top: 12px; }
 @media (max-width: 839px) {
   .coffee-workspace { max-width: var(--page-narrow); }
@@ -60,7 +66,7 @@
 }
 @media (max-width: 640px) {
   .coffee-page { --fs-display: 2rem; }
-  .coffee-header { margin-bottom: 24px; }
+  .coffee-header { margin-bottom: 10px; }
   .coffee-header .name { font-size: var(--fs-display); }
   .brew-input-wrap { padding: 0 10px; gap: 6px; }
   .brew-amounts, .brew-tuning { gap: 12px; }

@@ -22,7 +22,7 @@
     const iceRatio = source.querySelector('[data-recipe-ice-value]')?.dataset.recipeIceValue;
     defaults = {coffee: 15, ratio: Number(value('ratio')), iceRatio: iceRatio ? Number(iceRatio) : null, temperature: value('temperature')};
     state = {...defaults};
-    $('preset-description').textContent = source.querySelector('.tagline')?.textContent.trim() || 'a timed, inverted brew';
+    $('preset-description').textContent = source.querySelector('.tagline')?.textContent.trim() || '';
     $('brew-equipment').textContent = value('brewer');
     $('brew-grind').textContent = value('grind');
     $('grind-row').hidden = !value('grind');
@@ -36,7 +36,7 @@
   }
 
   function clearErrors() {
-    Object.values(fields).forEach(input => input.removeAttribute('aria-invalid'));
+    Object.values(fields).forEach(input => { input.removeAttribute('aria-invalid'); input.removeAttribute('aria-describedby'); });
     $('brew-error').textContent = '';
     syncShareControls();
   }
@@ -46,14 +46,15 @@
     const bloom = Math.min(amounts.water, amounts.coffee * 2.5);
     const calculations = {
       bloom: `${format(bloom)}g`,
-      'remaining-half': `${format((amounts.water - bloom) / 2)}g`
+      'remaining-half': `${format((amounts.water - bloom) / 2)}g`,
+      ice: `${format(amounts.ice)}g`
     };
     const values = {...amounts, ratio: state.ratio, 'ice-ratio': state.iceRatio ?? 8, temperature: state.temperature};
     Object.entries(fields).forEach(([key, input]) => {
       if (input !== skip) input.value = key === 'temperature' ? values[key] : format(values[key]);
     });
     $('reset-brew').disabled = !dirty() && !Object.values(fields).some(field => field.hasAttribute('aria-invalid'));
-    $('brew-summary').textContent = `${format(amounts.coffee)}g coffee · ${format(amounts.water)}g water${hasIce() ? ` · ${format(amounts.ice)}g ice` : ''} · ${state.temperature}°c`;
+    $('brew-summary').textContent = [`${format(amounts.coffee)}g\u00a0coffee`, `${format(amounts.water)}g\u00a0water`, hasIce() && `${format(amounts.ice)}g\u00a0ice`, `${state.temperature}°c`].filter(Boolean).join('\u00a0· ');
     // Replace original quantities in a single pass, preventing cascading replacements.
     const replacements = {[value('coffee') + 'g']: format(amounts.coffee) + 'g', [value('water') + 'g']: format(amounts.water) + 'g', [value('temperature') + '℃']: state.temperature + '°c'};
     const steps = [...source.querySelectorAll('.recipe-method > li')].map(step => {
@@ -67,6 +68,7 @@
       return clone;
     });
     $('brew-method').replaceChildren(...steps);
+    $('brew-method').classList.toggle('is-timed', steps.some(step => step.querySelector('.recipe-time')));
     preparePicture();
     $('share-feedback').textContent = '';
     clearDownload();
@@ -87,6 +89,7 @@
       text !== '' && Number.isFinite(number) && number >= 0 && number <= Number(input.max) && !zeroRatioConflict;
     if (!valid) {
       input.setAttribute('aria-invalid', 'true');
+      if (key !== 'temperature') input.setAttribute('aria-describedby', 'brew-error');
       $('brew-error').textContent = key === 'temperature' ? '' : zeroRatioConflict ?
         `${key} must be 0 when its ratio is 0.` : `enter a value from 0 to ${input.max}.`;
       syncShareControls();
@@ -94,6 +97,7 @@
       return;
     }
     input.removeAttribute('aria-invalid');
+    input.removeAttribute('aria-describedby');
     if (!Object.values(fields).some(field => field.hasAttribute('aria-invalid'))) clearErrors();
     if (key === 'coffee') state.coffee = number;
     if (key === 'water') state.coffee = state.ratio === 0 ? 0 : number / state.ratio;
@@ -270,7 +274,7 @@
       if (copied) {
         const button = $('copy-text');
         clearTimeout(copyFeedbackTimer);
-        $('copy-text-label').textContent = 'copied!';
+        $('copy-text-label').textContent = 'copied';
         copyFeedbackTimer = setTimeout(() => { $('copy-text-label').textContent = 'copy as text'; }, 1000);
       } else {
         $('share-feedback').textContent = 'copy unavailable. select and copy the recipe text on this page.';
@@ -316,8 +320,9 @@
     input.addEventListener('keydown', event => {
       if (!['ArrowUp', 'ArrowDown'].includes(event.key)) return;
       event.preventDefault();
-      const increment = {coffee: 1, water: 25, ice: 25, ratio: 0.5, 'ice-ratio': 0.5}[key];
-      const next = Number(input.value) + (event.key === 'ArrowUp' ? increment : -increment);
+      const increment = (event.shiftKey ? {coffee: 0.1, water: 1, ice: 1, ratio: 0.1, 'ice-ratio': 0.1} :
+        {coffee: 1, water: 25, ice: 25, ratio: 0.5, 'ice-ratio': 0.5})[key];
+      const next = Math.round((Number(input.value) + (event.key === 'ArrowUp' ? increment : -increment)) * 10) / 10;
       if (next >= 0 && next <= Number(input.max)) {
         input.value = format(next);
         update(key, input);
@@ -342,6 +347,13 @@
     $('copy-text-label').textContent = 'copy as text';
     if (!pictureFile) preparePicture();
   });
+  // Keep the screen on while the recipe is visible; browsers release the lock when the tab hides.
+  async function keepAwake() {
+    if (document.visibilityState !== 'visible' || !navigator.wakeLock) return;
+    try { await navigator.wakeLock.request('screen'); } catch (_) { /* unsupported or denied: the screen sleeps as usual */ }
+  }
+  document.addEventListener('visibilitychange', keepAwake);
+  keepAwake();
   loadPreset();
   $('coffee-app').hidden = false;
 })();

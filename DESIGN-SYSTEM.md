@@ -189,14 +189,18 @@ Defaults remain 15g coffee at each authored ratio (1:10, 1:8:8, 1:16.6). Amount 
 batch; ratio edits keep coffee fixed. Zero is valid for amounts, ratios, and temperature.
 The V60 preset calculates its bloom as 2.5× the coffee dose and splits the remaining water evenly
 between the two later pours.
+The iced preset opens its method with the scaled ice amount, filled from a `data-recipe-calculation="ice"` slot.
+When any step has a time, every step's text starts on one column and times sit in a fixed gutter, in `--ink`
+so they stand apart from the muted step numbers. Input and select borders use `--faint` for visibility.
+The page requests a screen wake lock while visible, with no UI, so a phone stays on mid-brew.
 Temperature accepts a number or ascending range and has no helper or validation copy.
-Keyboard arrows change coffee by 1g, water/ice by 25g, and ratios by 0.5. Invalid amount entries
+Keyboard arrows change coffee by 1g, water/ice by 25g, and ratios by 0.5; with Shift, by 0.1g, 1g and 0.1. Invalid amount entries
 show an inline message; all invalid entries prevent sharing until corrected or reset. Reset restores
 the selected preset.
 Headings are `preset`, `adjust`, and `brew`; the `adjust` heading has no adjacent state qualifier.
 The `copy as text` and `share as picture`
 buttons are always visible below the method and note, with no extra share toggle. Text copies directly to the
-clipboard, changes the button label to `copied!` for one second without changing its dimensions, and retains a legacy clipboard fallback. Pictures use the native
+clipboard, changes the button label to `copied` for one second without changing its dimensions, and retains a legacy clipboard fallback. Pictures use the native
 Web Share API when supported. Picture sharing prepares a PNG recipe card from current state before the
 choice is clicked, preserving browser user activation. The triggering button stays active while the native share
 sheet is open so platform popovers can retain the control as their anchor; an in-progress guard prevents duplicate
