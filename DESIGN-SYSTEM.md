@@ -23,7 +23,7 @@ bounded palettes in `appearance.js` and `appearances.css`.
 |---|---|---|
 | `--bg` | `#000000` | base page background |
 | `--ink` | `#ccc6b9` | body text and link default |
-| `--ink-bright` | `#eae5da` | display text (the name) only |
+| `--ink-bright` | `#eae5da` | display text (the name); on the coffee page also the running clock and the step due now |
 | `--ink-hover` | `#ffffff` | link hover |
 | `--muted` | `#847e70` | descriptions, taglines, secondary text |
 | `--faint` | `#66614f` | mono tags, metadata |
@@ -181,23 +181,39 @@ common laptop viewport without reducing type or control sizes. Compact screens m
 Center the calculator title at the top with the home link immediately below it. The coffee page has no
 tagline, adjustment helper copy, or footer; its only route home is the link below the title.
 Use existing color/type tokens, rem-based type, 44px minimum controls, clear focus outlines,
-and no decorative motion. Both action buttons use the same outlined button treatment.
+and no decorative motion. All calculator buttons use the same outlined button treatment.
 
 Authored recipes live once in inert `<template>` elements. `coffee.js` reads their annotated
 specs and clones only the selected method, substituting current quantities and temperature.
 Defaults remain 15g coffee at each authored ratio (1:10, 1:8:8, 1:16.6). Amount edits scale the
 batch; ratio edits keep coffee fixed. Zero is valid for amounts, ratios, and temperature.
+Water, ice and pour amounts show whole grams; coffee and ratios keep one decimal.
 The V60 preset calculates its bloom as 2.5× the coffee dose and splits the remaining water evenly
-between the two later pours.
+between the two later pours. Its pours read as scale totals (`pour to 38g`, `pour to 143g`, `pour to 249g` at the default 15g),
+so the last pour always lands on the total water.
 The iced preset opens its method with the scaled ice amount, filled from a `data-recipe-calculation="ice"` slot.
 When any step has a time, every step's text starts on one column and times sit in a fixed gutter, in `--ink`
 so they stand apart from the muted step numbers. Input and select borders use `--faint` for visibility.
 The page requests a screen wake lock while visible, with no UI, so a phone stays on mid-brew.
+
+Timed methods show a brew timer between the equipment list and the method: one outlined button on the
+left (`start timer`, then `stop`, then `reset timer`) and a 1.5rem mono clock on the right, the page's one
+off-scale size, muted at rest and `--ink-bright` while running. Starting the timer scrolls the timer row to
+the top when the method runs past the bottom of the viewport. While the timer is running or stopped, the step due now is `--ink-bright` and
+the others are `--muted`; the polite status region announces each new step. Changing the preset resets the
+timer; editing amounts or `reset to preset` does not.
+
+The address holds the recipe: `?preset=` when it is not the first preset, plus `coffee`, `ratio`, `ice-ratio`
+and `temp` once anything differs from the preset (compared at two decimals). Updates use a debounced `history.replaceState` and keep
+any other parameters. A link restores those values when its preset is valid and ignores invalid ones.
+Copied text ends with that full link, which always names its preset; the picture keeps the short `alex-markin.com/coffee`. Without a
+`preset` parameter, the page opens the last preset chosen on this device (`localStorage`, key `coffee-preset`).
 Temperature accepts a number or ascending range and has no helper or validation copy.
 Keyboard arrows change coffee by 1g, water/ice by 25g, and ratios by 0.5; with Shift, by 0.1g, 1g and 0.1. Invalid amount entries
 show an inline message; all invalid entries prevent sharing until corrected or reset. Reset restores
 the selected preset.
 Headings are `preset`, `adjust`, and `brew`; the `adjust` heading has no adjacent state qualifier.
+`reset to preset` sits at the right end of the `adjust` heading row, disabled until something changes.
 The `copy as text` and `share as picture`
 buttons are always visible below the method and note, with no extra share toggle. Text copies directly to the
 clipboard, changes the button label to `copied` for one second without changing its dimensions, and retains a legacy clipboard fallback. Pictures use the native
@@ -205,13 +221,12 @@ Web Share API when supported. Picture sharing prepares a PNG recipe card from cu
 choice is clicked, preserving browser user activation. The triggering button stays active while the native share
 sheet is open so platform popovers can retain the control as their anchor; an in-progress guard prevents duplicate
 requests. Text and picture include current specs,
-adjusted method, note, and source URL. Unsupported picture sharing downloads PNG with a visible
+adjusted method, note, and source URL (text with the recipe link). Unsupported picture sharing downloads PNG with a visible
 save link; cancellation is silent, and other errors expose a save fallback. Invalid inputs disable sharing;
 an active share request is guarded against duplicates, and a picture being prepared disables only that choice.
 
 There is no separate recipe catalogue, appearance chooser, about section, or duplicate page
-copy action. The calculator intentionally
-starts at the default preset on reload; saved preferences can be considered after review.
+copy action.
 
 ### section
 ```html

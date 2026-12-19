@@ -4,7 +4,7 @@ Personal site for alex markin. Static HTML and CSS, with no build step and no fr
 
 ## Files
 - `index.html`: page content and structure
-- `coffee.html`, `coffee.css`, `coffee.js`: the coffee calculator with a fixed design. It has presets, adjustable quantities, live instructions, text copying and native picture sharing
+- `coffee.html`, `coffee.css`, `coffee.js`: the coffee calculator with a fixed design. It has presets, adjustable quantities, live instructions, a brew timer, recipe links in the address, text copying and native picture sharing
 - `ti84/`: TI-84 Plus CE guide for IB Math AA SL: a calculator simulator, 40 lessons and 122 practice tasks. Built in `/home/agent/projects/gdc-lab` (VPS) and copied here by its `tools/deploy-site.sh`; edit it there, not here. It has its own CSS, local fonts and a vendored MicroPython WebAssembly runtime (MIT)
 - `louppe/`: legacy redirect to the standalone site at `louppe.eu`
 - `trials/`: the trials index and the full-screen webdesign experiments

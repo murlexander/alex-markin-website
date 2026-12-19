@@ -39,7 +39,9 @@
 .brew-error { min-height: 1.55em; margin: 8px 0 10px; font-size: var(--fs-desc); color: var(--ink); }
 .brew-error:empty { margin: 0; min-height: 0; }
 .brew-input-wrap:has([aria-invalid="true"]) { border-color: var(--ink); border-style: dashed; }
-.brew-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--rule); }
+/* The 44px reset button overlaps the heading's own spacing so the heading rhythm matches preset and brew. */
+.brew-adjust-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: -10px 0 4px; }
+.brew-adjust-head .heading { margin: 0; }
 .brew-button { min-height: 44px; padding: 10px 14px; background: transparent; cursor: pointer; font-family: var(--mono); font-size: var(--fs-heading); }
 .brew-button:hover { border-color: var(--ink-hover); color: var(--ink-hover); }
 .brew-button:disabled { opacity: 0.5; cursor: default; }
@@ -59,6 +61,12 @@
 .brew-method .recipe-method.is-timed .recipe-time { display: inline-block; box-sizing: border-box; width: 2.5rem; margin: 0; padding-left: 0.35em; text-indent: 0; }
 .brew-method .recipe-time { color: var(--ink); }
 .brew-method .recipe-note { margin-top: 12px; }
+.brew-timer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 12px; }
+.brew-clock { font-family: var(--mono); font-size: 1.5rem; line-height: 1; font-variant-numeric: tabular-nums; color: var(--muted); }
+.brew-clock.is-running { color: var(--ink-bright); }
+/* While the timer runs, the step due now is bright and the rest recede. */
+.brew-method .recipe-method.is-following li, .brew-method .recipe-method.is-following .recipe-time { color: var(--muted); }
+.brew-method .recipe-method.is-following li.is-current, .brew-method .recipe-method.is-following li.is-current .recipe-time { color: var(--ink-bright); }
 @media (max-width: 839px) {
   .coffee-workspace { max-width: var(--page-narrow); }
   .brew-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }

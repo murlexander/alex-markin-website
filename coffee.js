@@ -11,10 +11,21 @@
   let downloadUrl;
   let sharing = false;
   let copyFeedbackTimer;
+  let urlTimer;
+  let timerStart = null;
+  let timerElapsed = 0;
+  let timerTick;
+  let currentStep = -1;
+  const params = new URLSearchParams(location.search);
   const format = value => String(Math.round(value * 10) / 10);
+  // Water, ice and pours are poured on a scale, so they show whole grams.
+  const grams = value => String(Math.round(value));
+  const precise = value => String(Math.round(value * 100) / 100);
   const value = key => source.querySelector(`[data-recipe-spec="${key}"] [data-recipe-value]`)?.dataset.recipeValue || '';
   const hasIce = () => state.iceRatio !== null;
-  const dirty = () => Object.keys(defaults).some(key => state[key] !== defaults[key]);
+  // Compare at link precision so float leftovers (249 / 16.6 * 16.6) do not count as a change.
+  const same = (a, b) => typeof a === 'number' && typeof b === 'number' ? precise(a) === precise(b) : a === b;
+  const dirty = () => Object.keys(defaults).some(key => !same(state[key], defaults[key]));
   const masses = () => ({coffee: state.coffee, water: state.coffee * state.ratio, ice: state.coffee * (state.iceRatio || 0)});
 
   function loadPreset() {
@@ -44,34 +55,164 @@
   function render(skip) {
     const amounts = masses();
     const bloom = Math.min(amounts.water, amounts.coffee * 2.5);
+    // Pours are scale readings: each names the running total to pour up to.
     const calculations = {
-      bloom: `${format(bloom)}g`,
-      'remaining-half': `${format((amounts.water - bloom) / 2)}g`,
-      ice: `${format(amounts.ice)}g`
+      bloom: `${grams(bloom)}g`,
+      'second-pour': `${grams(bloom + (amounts.water - bloom) / 2)}g`,
+      'total-water': `${grams(amounts.water)}g`,
+      ice: `${grams(amounts.ice)}g`
     };
     const values = {...amounts, ratio: state.ratio, 'ice-ratio': state.iceRatio ?? 8, temperature: state.temperature};
     Object.entries(fields).forEach(([key, input]) => {
-      if (input !== skip) input.value = key === 'temperature' ? values[key] : format(values[key]);
+      if (input !== skip) input.value = key === 'temperature' ? values[key] : ['water', 'ice'].includes(key) ? grams(values[key]) : format(values[key]);
     });
     $('reset-brew').disabled = !dirty() && !Object.values(fields).some(field => field.hasAttribute('aria-invalid'));
-    $('brew-summary').textContent = [`${format(amounts.coffee)}g\u00a0coffee`, `${format(amounts.water)}g\u00a0water`, hasIce() && `${format(amounts.ice)}g\u00a0ice`, `${state.temperature}°c`].filter(Boolean).join('\u00a0· ');
+    $('brew-summary').textContent = [`${format(amounts.coffee)}g\u00a0coffee`, `${grams(amounts.water)}g\u00a0water`, hasIce() && `${grams(amounts.ice)}g\u00a0ice`, `${state.temperature}°c`].filter(Boolean).join('\u00a0· ');
     // Replace original quantities in a single pass, preventing cascading replacements.
-    const replacements = {[value('coffee') + 'g']: format(amounts.coffee) + 'g', [value('water') + 'g']: format(amounts.water) + 'g', [value('temperature') + '℃']: state.temperature + '°c'};
+    const replacements = {[value('coffee') + 'g']: format(amounts.coffee) + 'g', [value('water') + 'g']: grams(amounts.water) + 'g', [value('temperature') + '℃']: state.temperature + '°c'};
     const steps = [...source.querySelectorAll('.recipe-method > li')].map(step => {
       const clone = step.cloneNode(true);
-      clone.querySelectorAll('[data-recipe-calculation]').forEach(slot => {
-        slot.textContent = calculations[slot.dataset.recipeCalculation] || '';
-      });
       const walker = document.createTreeWalker(clone, NodeFilter.SHOW_TEXT);
       let node;
       while ((node = walker.nextNode())) node.textContent = node.textContent.replace(/\d+(?:\.\d+)?(?:[–-]\d+(?:\.\d+)?)?(?:g|℃)/g, match => replacements[match] || match);
+      // Fill calculated slots after substitution so a computed value is never replaced again.
+      clone.querySelectorAll('[data-recipe-calculation]').forEach(slot => {
+        slot.textContent = calculations[slot.dataset.recipeCalculation] || '';
+      });
       return clone;
     });
     $('brew-method').replaceChildren(...steps);
     $('brew-method').classList.toggle('is-timed', steps.some(step => step.querySelector('.recipe-time')));
+    syncTimer(false);
     preparePicture();
     $('share-feedback').textContent = '';
     clearDownload();
+    syncUrl();
+  }
+
+  // The address holds the current recipe, so a reload keeps it and the link can be sent.
+  const recipeKeys = ['preset', 'coffee', 'ratio', 'ice-ratio', 'temp'];
+  // The address stays short for the untouched first preset; a shared link always names its preset.
+  function recipeQuery(base = '', forSharing = false) {
+    const query = new URLSearchParams(base);
+    recipeKeys.forEach(key => query.delete(key));
+    if (forSharing || picker.value !== picker.options[0].value || dirty()) query.set('preset', picker.value);
+    if (dirty()) {
+      query.set('coffee', precise(state.coffee));
+      query.set('ratio', precise(state.ratio));
+      if (hasIce()) query.set('ice-ratio', precise(state.iceRatio));
+      query.set('temp', state.temperature.replace('–', '-'));
+    }
+    const text = query.toString();
+    return text ? '?' + text : '';
+  }
+
+  function writeUrl() {
+    clearTimeout(urlTimer);
+    urlTimer = null;
+    // Other parameters, such as campaign tags, stay in the address untouched.
+    try { history.replaceState(history.state, '', location.pathname + recipeQuery(location.search) + location.hash); } catch (_) { /* the address stays as it was */ }
+  }
+
+  function syncUrl() {
+    clearTimeout(urlTimer);
+    // Debounced: Safari throws when replaceState runs too often while typing.
+    urlTimer = setTimeout(writeUrl, 250);
+  }
+
+  function initialPreset() {
+    const options = [...picker.options].map(option => option.value);
+    let stored = null;
+    try { stored = localStorage.getItem('coffee-preset'); } catch (_) { /* storage blocked */ }
+    return [params.get('preset'), stored].find(key => options.includes(key)) || picker.value;
+  }
+
+  // Values from a shared link apply only alongside a valid preset; invalid ones keep the preset's value.
+  function applyLinkValues() {
+    if (params.get('preset') !== picker.value) return;
+    const read = (name, max) => {
+      const text = (params.get(name) || '').trim();
+      // Links store two decimals, so allow the rounding a stored value can carry above the limit.
+      return /^\d+(?:\.\d+)?$/.test(text) && Number(text) <= max + 0.005 ? Number(text) : null;
+    };
+    const ratio = read('ratio', Number(fields.ratio.max));
+    const iceRatio = hasIce() ? read('ice-ratio', Number(fields['ice-ratio'].max)) : null;
+    // A water or ice edit can push coffee past its own field limit, so allow what those limits imply.
+    const waterRatio = ratio ?? state.ratio, meltRatio = iceRatio ?? state.iceRatio;
+    const coffee = read('coffee', Math.max(Number(fields.coffee.max),
+      waterRatio > 0 ? Number(fields.water.max) / waterRatio : 0,
+      hasIce() && meltRatio > 0 ? Number(fields.ice.max) / meltRatio : 0));
+    const temperature = (params.get('temp') || '').trim();
+    if (coffee !== null) state.coffee = coffee;
+    if (ratio !== null) state.ratio = ratio;
+    if (iceRatio !== null) state.iceRatio = iceRatio;
+    if (validTemperature(temperature)) state.temperature = temperature.replace(/\s*[–-]\s*/, '–');
+    render();
+  }
+
+  // Brew timer: counts up from the first timed pour and follows the method's times.
+  const elapsed = () => timerStart === null ? timerElapsed : (performance.now() - timerStart) / 1000;
+  const clock = seconds => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+  const stepSeconds = text => text.split(':').reduce((total, part) => total * 60 + Number(part), 0);
+
+  function syncTimer(announce) {
+    const list = $('brew-method');
+    const timed = list.classList.contains('is-timed');
+    const running = timerStart !== null;
+    const following = running || timerElapsed > 0;
+    $('brew-timer').hidden = !timed;
+    $('timer-toggle').textContent = running ? 'stop' : following ? 'reset timer' : 'start timer';
+    $('brew-clock').textContent = clock(elapsed());
+    $('brew-clock').classList.toggle('is-running', running);
+    list.classList.toggle('is-following', timed && following);
+    let current = -1;
+    if (timed && following) {
+      [...list.children].forEach((step, index) => {
+        const time = step.querySelector('.recipe-time');
+        if (time && stepSeconds(time.textContent) <= elapsed()) current = index;
+      });
+    }
+    [...list.children].forEach((step, index) => {
+      step.classList.toggle('is-current', index === current);
+      if (index === current) step.setAttribute('aria-current', 'step');
+      else step.removeAttribute('aria-current');
+    });
+    // Only announcing calls record the step, so an edit landing between ticks cannot swallow an announcement.
+    if (!announce) return;
+    if (current !== currentStep && current >= 0) {
+      const step = list.children[current].cloneNode(true);
+      step.querySelector('.recipe-time')?.append(' ');
+      $('brew-feedback').textContent = step.textContent.trim();
+    }
+    currentStep = current;
+  }
+
+  function stopTicking() {
+    clearInterval(timerTick);
+    timerTick = null;
+  }
+
+  function toggleTimer() {
+    if (timerStart !== null) {
+      timerElapsed = elapsed();
+      timerStart = null;
+      stopTicking();
+    } else if (timerElapsed > 0) {
+      timerElapsed = 0;
+    } else {
+      timerStart = performance.now();
+      // On a phone the method sits below the fold; bring the clock and every step into view.
+      if ($('brew-method').getBoundingClientRect().bottom > window.innerHeight) $('brew-timer').scrollIntoView({block: 'start'});
+      timerTick = setInterval(() => syncTimer(true), 250);
+    }
+    syncTimer(true);
+  }
+
+  function resetTimer() {
+    stopTicking();
+    timerStart = null;
+    timerElapsed = 0;
+    currentStep = -1;
   }
 
   function validTemperature(text) {
@@ -111,10 +252,10 @@
     invalidValues.forEach(([field, val]) => { field.value = val; });
   }
 
-  function recipeText() {
+  function recipeText(shortLink = false) {
     const amounts = masses();
-    const lines = [source.querySelector('.heading').textContent.trim(), '', `brewer: ${value('brewer')}`, `coffee: ${format(amounts.coffee)}g`, `water: ${format(amounts.water)}g`];
-    if (hasIce()) lines.push(`ice: ${format(amounts.ice)}g`);
+    const lines = [source.querySelector('.heading').textContent.trim(), '', `brewer: ${value('brewer')}`, `coffee: ${format(amounts.coffee)}g`, `water: ${grams(amounts.water)}g`];
+    if (hasIce()) lines.push(`ice: ${grams(amounts.ice)}g`);
     lines.push(`ratio: 1:${format(state.ratio)}${hasIce() ? ':' + format(state.iceRatio) : ''}`, `water temperature: ${state.temperature}°c`);
     if (value('grind')) lines.push(`grind: ${value('grind')}`);
     lines.push('', 'method');
@@ -125,7 +266,7 @@
       lines.push(`${i + 1}. ${clone.textContent.trim()}`);
     });
     if ($('brew-note').textContent) lines.push('', 'note: ' + $('brew-note').textContent);
-    lines.push('', 'from: alex-markin.com/coffee');
+    lines.push('', 'from: alex-markin.com/coffee' + (shortLink ? '' : recipeQuery('', true)));
     return lines.join('\n') + '\n';
   }
 
@@ -155,7 +296,7 @@
       try {
         await document.fonts.ready;
         if (version !== pictureVersion) return;
-        const text = recipeText();
+        const text = recipeText(true);
         const key = picker.value;
         const blob = await recipePicture(text);
         if (version !== pictureVersion) return;
@@ -329,7 +470,12 @@
       }
     });
   });
-  picker.addEventListener('change', loadPreset);
+  picker.addEventListener('change', () => {
+    try { localStorage.setItem('coffee-preset', picker.value); } catch (_) { /* storage blocked: nothing to remember */ }
+    resetTimer();
+    loadPreset();
+  });
+  $('timer-toggle').addEventListener('click', toggleTimer);
   $('reset-brew').addEventListener('click', () => {
     loadPreset();
     $('brew-feedback').textContent = 'preset restored';
@@ -337,6 +483,7 @@
   $('copy-text').addEventListener('click', copyRecipeText);
   $('share-picture').addEventListener('click', shareRecipePicture);
   window.addEventListener('pagehide', () => {
+    if (urlTimer) writeUrl(); // Keep an edit made just before leaving.
     clearDownload();
     clearTimeout(pictureTimer);
     clearTimeout(copyFeedbackTimer);
@@ -354,6 +501,8 @@
   }
   document.addEventListener('visibilitychange', keepAwake);
   keepAwake();
+  picker.value = initialPreset();
   loadPreset();
+  applyLinkValues();
   $('coffee-app').hidden = false;
 })();

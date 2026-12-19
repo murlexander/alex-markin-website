@@ -61,7 +61,7 @@
 
   <link rel="stylesheet" href="fonts.css?v=20260909-1" />
   <link rel="stylesheet" href="styles.css?v=20261202-4" />
-  <link rel="stylesheet" href="coffee.css?v=20261219-2" />
+  <link rel="stylesheet" href="coffee.css?v=20261219-6" />
   <link rel="stylesheet" href="privacy.css?v=20260923-3" />
   <script src="/prefetch.js?v=20261008-1" defer></script>
 </head>
@@ -83,7 +83,10 @@
           <option value="v60">v60</option>
         </select>
         <p class="brew-caption" id="preset-description"></p>
-        <h2 class="heading" id="adjust-heading">adjust</h2>
+        <div class="brew-adjust-head">
+          <h2 class="heading" id="adjust-heading">adjust</h2>
+          <button class="brew-button" id="reset-brew" type="button">reset to preset</button>
+        </div>
         <div role="group" aria-labelledby="adjust-heading">
           <div class="brew-tuning">
             <div class="brew-field">
@@ -115,9 +118,6 @@
           </div>
           <p class="brew-error" id="brew-error" role="status"></p>
         </div>
-        <div class="brew-actions">
-          <button class="brew-button" id="reset-brew" type="button">reset to preset</button>
-        </div>
         <p class="sr-only" id="brew-feedback" role="status" aria-live="polite"></p>
       </section>
       <section class="brew-method" aria-labelledby="method-heading">
@@ -127,6 +127,10 @@
           <div><dt>brewer</dt><dd id="brew-equipment"></dd></div>
           <div id="grind-row"><dt>grind</dt><dd id="brew-grind"></dd></div>
         </dl>
+        <div class="brew-timer" id="brew-timer" hidden>
+          <button class="brew-button" id="timer-toggle" type="button">start timer</button>
+          <span class="brew-clock" id="brew-clock" role="timer">0:00</span>
+        </div>
         <ol class="recipe-method" id="brew-method"></ol>
         <p class="recipe-note" id="brew-note"></p>
         <div class="brew-share" id="brew-share">
@@ -234,13 +238,13 @@
           <h3 class="recipe-subheading">method</h3>
           <ol class="recipe-method">
             <li>damp the filter and check it sits well</li>
-            <li><span class="recipe-time">0:00</span>pour <span data-recipe-calculation="bloom"></span> with high agitation</li>
-            <li><span class="recipe-time">1:00</span>pour <span data-recipe-calculation="remaining-half"></span> round to center</li>
-            <li><span class="recipe-time">1:30</span>pour <span data-recipe-calculation="remaining-half"></span> round to center and swirl</li>
+            <li><span class="recipe-time">0:00</span>pour to <span data-recipe-calculation="bloom"></span> with high agitation</li>
+            <li><span class="recipe-time">1:00</span>pour to <span data-recipe-calculation="second-pour"></span> round to center</li>
+            <li><span class="recipe-time">1:30</span>pour to <span data-recipe-calculation="total-water"></span> round to center and swirl</li>
           </ol>
 
   </template>
-  <script src="coffee.js?v=20261219-3"></script>
+  <script src="coffee.js?v=20261219-7"></script>
   <script src="privacy.js?v=20261111-1"></script>
 </body>
 </html>
