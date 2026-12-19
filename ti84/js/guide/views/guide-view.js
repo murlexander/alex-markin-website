@@ -54,7 +54,7 @@ export function renderGuide(root) {
     <div class="page page--wide">
       <header class="intro">
         <h1>TI-84 keys for IB Math paper 2</h1>
-        <p class="lede">${LESSONS.length} short lessons. Each one shows the keys to press and the screen you should get. Show me presses them for you.</p>
+        <p class="lede">${LESSONS.length} short lessons. Each shows the keys to press and the screen you should get. Show me presses them for you.</p>
         <p class="intro__go">
           <a class="btn btn--primary" href="#lesson-exam-checklist">Start with the exam checklist</a>
           <a class="btn" href="#practice">Practise questions</a>
