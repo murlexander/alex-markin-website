@@ -1,0 +1,2 @@
+MicroPython WebAssembly port (PyScript variant), npm `@micropython/micropython-webassembly-pyscript@1.29.0-6`, MIT licence (https://github.com/micropython/micropython). Unmodified `micropython.mjs` and `micropython.wasm`.
+API: `const mp = await loadMicroPython({ stdout, stderr, linebuffer })` → `mp.runPython(src)`, `mp.runPythonAsync(src)`, `mp.registerJsModule(name, obj)`, `mp.pyimport(name)`, `mp.globals`, `mp.FS`, `mp.replInit()`, `mp.replProcessChar(c)`, `mp.replProcessCharWithAsyncify(c)`.

@@ -1,0 +1,200 @@
+/* GDC Lab calculator face. Everything is scoped under .gdc and sized from the container width.
+   The look follows a black graphing calculator of this family: a black glass panel with the colour
+   screen, a row of short light graph keys under it, dark function keys, white number keys, light
+   operator keys, a blue 2nd key and a green alpha key with labels in the same two colours, and a
+   four-part arrow ring. No maker's name or logo is drawn. */
+
+.gdc {
+  --gdc-body: #232427;
+  --gdc-glass: #060607;
+  --gdc-well: #121315;
+  --gdc-fn: #45484f;
+  --gdc-fn-ink: #f4f4f2;
+  --gdc-light: #c9ccd1;
+  --gdc-num: #f3f3f0;
+  --gdc-dark-ink: #131417;
+  --gdc-second: #5aa9e6;
+  --gdc-alpha: #6cc070;
+  --gdc-second-label: #7cc4f8;
+  --gdc-alpha-label: #8fdc93;
+  container-type: inline-size;
+  width: 100%;
+  max-width: 430px;
+  margin-inline: auto;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.gdc-body {
+  --gdc-key-h: clamp(36px, 10.4cqw, 44px);
+  --gdc-gap: clamp(4px, 1.5cqw, 7px);
+  --gdc-pad: clamp(10px, 3.4cqw, 15px);
+  --gdc-r-top: clamp(14px, 5cqw, 22px);
+  --gdc-r-foot: clamp(22px, 8.5cqw, 38px);
+  background: var(--gdc-body);
+  border-radius: var(--gdc-r-top) var(--gdc-r-top) var(--gdc-r-foot) var(--gdc-r-foot);
+  padding: 0 var(--gdc-pad) clamp(16px, 5cqw, 24px);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1), 0 16px 30px -16px rgb(0 0 0 / 0.55);
+}
+
+/* keyboard input goes to the calculator while it has focus */
+.gdc:focus .gdc-body { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.34), 0 16px 30px -16px rgb(0 0 0 / 0.55); }
+.gdc:focus-visible .gdc-body { outline: 2px solid var(--focus, #fff); outline-offset: 3px; }
+
+/* the glass: edge to edge across the top of the body */
+.gdc-bezel {
+  margin: 0 calc(-1 * var(--gdc-pad));
+  padding: clamp(7px, 2.4cqw, 11px) clamp(14px, 5cqw, 22px) clamp(12px, 4cqw, 18px);
+  background: var(--gdc-glass);
+  border-radius: var(--gdc-r-top) var(--gdc-r-top) 0 0;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1), inset 0 -1px 0 rgb(255 255 255 / 0.12);
+}
+
+.gdc-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 1px clamp(5px, 1.8cqw, 8px);
+  font-size: clamp(10px, 3cqw, 13px);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.gdc-brand { font-weight: 700; color: #d5d6d2; }
+.gdc-sub { color: #8b8d92; }
+
+.gdc-screen {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  background: #fff;
+}
+
+.gdc-keys {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: var(--gdc-gap);
+  row-gap: clamp(2px, 0.9cqw, 4px);
+  margin-top: clamp(6px, 2cqw, 10px);
+}
+
+.gdc-cell {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* the 2nd function at the left and the alpha function at the right, above each key */
+.gdc-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 2px;
+  height: clamp(11px, 3.5cqw, 15px);
+  padding: 0 2px;
+  font-size: clamp(8px, 2.5cqw, 11px);
+  font-weight: 600;
+  line-height: clamp(11px, 3.5cqw, 15px);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.gdc-l2 { color: var(--gdc-second-label); }
+.gdc-la { color: var(--gdc-alpha-label); }
+
+.gdc-key {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  margin: 0;
+  padding: 0 2px;
+  height: var(--gdc-key-h);
+  min-width: 0;
+  border-radius: clamp(5px, 1.7cqw, 7px);
+  background: var(--gdc-fn);
+  color: var(--gdc-fn-ink);
+  font: 600 clamp(11px, 3.4cqw, 14px) / 1 inherit;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 2px 0 #0b0b0c, inset 0 1px 0 rgb(255 255 255 / 0.16);
+  transition: transform 0.04s, filter 0.04s, box-shadow 0.12s;
+  white-space: nowrap;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+.gdc-key:active { transform: translateY(1px); filter: brightness(0.86); }
+
+/* the key a demonstration is pressing: a ring that shows on every key colour */
+.gdc-key.is-flash {
+  transform: translateY(1px);
+  box-shadow: 0 0 0 2px var(--gdc-body), 0 0 0 5px #fff;
+}
+
+.gdc-key--top {
+  height: calc(var(--gdc-key-h) * 0.76);
+  background: var(--gdc-light);
+  color: var(--gdc-dark-ink);
+  font-size: clamp(10px, 3cqw, 12.5px);
+}
+.gdc-key--num { background: var(--gdc-num); color: var(--gdc-dark-ink); font-size: clamp(15px, 4.7cqw, 20px); }
+.gdc-key--op { background: var(--gdc-light); color: var(--gdc-dark-ink); font-size: clamp(15px, 4.7cqw, 20px); }
+.gdc-key--enter { background: var(--gdc-light); color: var(--gdc-dark-ink); }
+.gdc-key--second { background: var(--gdc-second); color: #06233a; }
+.gdc-key--alpha { background: var(--gdc-alpha); color: #0a2a0d; }
+
+/* 2nd or alpha is waiting for the next key */
+.gdc[data-shift="2nd"] .gdc-key--second,
+.gdc[data-shift="alpha"] .gdc-key--alpha {
+  box-shadow: 0 2px 0 #0b0b0c, inset 0 0 0 2px #fff;
+}
+
+/* arrow ring: four keys cut from one rounded pad, with a well in the middle */
+.gdc-arrows {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.gdc-pad {
+  position: relative;
+  width: min(100%, 31cqw);
+  aspect-ratio: 1.3;
+  border-radius: 24% / 31%;
+  overflow: hidden;
+  background: var(--gdc-well);
+  box-shadow: 0 2px 0 #0b0b0c;
+}
+
+.gdc-key--arrow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  padding: 0;
+  border-radius: 0;
+  background: var(--gdc-light);
+  color: #2a2c31;
+  font-size: clamp(8px, 2.5cqw, 11px);
+  box-shadow: none;
+  transition: background-color 0.08s;
+}
+
+.gdc-key--arrow[data-key="up"] { clip-path: polygon(3% 0, 97% 0, 67% 31%, 33% 31%); align-items: flex-start; justify-content: center; padding-top: 7%; }
+.gdc-key--arrow[data-key="down"] { clip-path: polygon(33% 69%, 67% 69%, 97% 100%, 3% 100%); align-items: flex-end; justify-content: center; padding-bottom: 7%; }
+.gdc-key--arrow[data-key="left"] { clip-path: polygon(0 4%, 30% 34%, 30% 66%, 0 96%); align-items: center; justify-content: flex-start; padding-left: 8%; }
+.gdc-key--arrow[data-key="right"] { clip-path: polygon(100% 4%, 100% 96%, 70% 66%, 70% 34%); align-items: center; justify-content: flex-end; padding-right: 8%; }
+
+.gdc-key--arrow:active { transform: none; filter: none; background: #9ea2a9; }
+.gdc-key--arrow.is-flash { transform: none; box-shadow: none; background: #fff; color: #000; font-size: clamp(12px, 3.8cqw, 16px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .gdc-key, .gdc-body { transition: none; }
+}

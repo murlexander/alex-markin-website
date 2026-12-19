@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TI-84 Plus CE for IB Math AA SL</title>
+<meta name="claude:search" content="A study guide and practice set for using the TI-84 Plus CE graphing calculator on IB Mathematics Analysis and Approaches SL paper 2. Lessons give the key sequences for graphs, statistics, calculus and the Python app, with worked examples and common traps. A calculator simulator on the same page demonstrates each sequence, and exam-style tasks are checked to 3 significant figures.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Key sequences, worked examples and exam-style practice for the TI-84 Plus CE on IB Math AA SL paper 2, with a calculator simulator on the page.">
+<meta name="color-scheme" content="light dark">
+<link rel="modulepreload" href="./js/main.js">
+<link rel="modulepreload" href="./js/ui/calculator.js">
+<link rel="modulepreload" href="./js/ui/core.js">
+<link rel="modulepreload" href="./js/engine/index.js">
+<link rel="preload" href="fonts/sourceserif4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibmplexmono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/calc.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-view="guide" data-page="guide">
+<a class="skip" href="#main">Skip to the content</a>
+<div class="shell">
+  <header class="top">
+    <a class="brand" href="#guide">TI-84 Plus CE guide</a>
+    <p class="top__meta"><a class="home" href="../">alex-markin.com</a> <span>IB Math AA SL paper 2</span></p>
+  </header>
+  <nav class="tabs" aria-label="Views">
+    <div class="tabs__in">
+      <a href="#guide" data-tab="guide">Guide</a>
+      <a href="#practice" data-tab="practice">Practice</a>
+      <a href="#sim" data-tab="sim"><span class="tabs__narrow">Calculator</span><span class="tabs__wide">Where is it?</span></a>
+    </div>
+  </nav>
+  <main id="main" tabindex="-1">
+    <div id="view"><p class="loading">Loading the guide…</p></div>
+  </main>
+  <aside id="dock" class="dock" aria-label="Calculator simulator">
+    <div id="demo" class="demo" hidden></div>
+    <div id="calc"></div>
+    <a class="btn btn--primary dock__open" href="#sim">Open the calculator</a>
+    <p class="dock__note">Unofficial simulator, Classic entry</p>
+  </aside>
+</div>
+<noscript><p class="noscript">This guide needs JavaScript: the lessons, the practice checker and the calculator all run in the page.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

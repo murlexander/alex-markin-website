@@ -575,6 +575,9 @@ use per-file color edits or change image-frame geometry for a look.
   `contact` list via the `cv` tag.
 - `/coffee` → `coffee.html` — the fixed-design coffee calculator, with its own `coffee.css`
   and `coffee.js`. Presets supply editable quantities and a live method, with text/PNG sharing.
+- `/ti84/` → `ti84/index.html` — the TI-84 Plus CE guide: a fixed study tool like the coffee page,
+  scoped in its own `ti84/css/`, with local Source Serif 4 and IBM Plex Mono, the site's black, warm grey
+  and olive, and an `alex-markin.com` link under the title. Generated from the gdc-lab project; change it there.
 - `/louppe/` → `louppe/index.html` — legacy redirect to the standalone louppe site at
   `https://louppe.eu/`. The homepage project entry links directly to the new domain.
 - `/portfolio/` → `portfolio/index.html`: an unlisted mirror of the portfolio deck. Nothing on the
