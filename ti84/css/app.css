@@ -100,7 +100,7 @@ b { font-weight: 700; color: var(--ink-bright); }
 .sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .fine { font-size: var(--fs-desc); color: var(--muted); }
-.lede { color: var(--ink); max-width: 34rem; margin-top: 14px; }
+.lede { color: var(--ink); margin-top: 14px; text-wrap: pretty; }
 .label { font: 600 var(--fs-tag)/1 var(--mono); color: var(--muted); margin-right: 0.6em; }
 .ref, .tag, .done { display: inline-block; font: 500 var(--fs-tag)/1 var(--mono); padding: 5px 7px; border-radius: 5px; white-space: nowrap; }
 .ref { background: var(--sunk); color: var(--ink); }
