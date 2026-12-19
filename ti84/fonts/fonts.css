@@ -32,7 +32,7 @@
 /* Superscripts, subscripts, arrows and operators. First in each text stack, so
    "sin⁻¹", "≤" and "→" come from one face whatever font surrounds them. */
 @font-face {
-  font-family: 'STIX Two Math';
+  font-family: 'GDC Math';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
