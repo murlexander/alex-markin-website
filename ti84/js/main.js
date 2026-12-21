@@ -43,7 +43,7 @@ async function mountCalc() {
     const { mountCalculator } = await import('./ui/calculator.js');
     let fresh = false;
     try { fresh = localStorage.getItem('gdc-lab') === null; } catch { /* no storage: start empty */ }
-    calc = mountCalculator(calcEl, { storageKey: 'gdc-lab' });
+    calc = mountCalculator(calcEl, { storageKey: 'gdc-lab', keyboard: 'page' });
     dock.dataset.calc = 'ready';
     if (fresh) firstVisit(calc);
   } catch (e) {

@@ -2,7 +2,8 @@
 // Everything that needs the DOM lives here; the logic is in core.js.
 
 import { Calculator } from './core.js'
-import { LAYOUT, ARROWS, KEYS, keyboardToIds } from './keys.js'
+import { LAYOUT, ARROWS, KEYS } from './keys.js'
+import { createKeyboard, startsTyping } from './keyboard.js'
 import { loadFont } from './font.js'
 
 export { Calculator, createCalculator } from './core.js'
@@ -68,7 +69,8 @@ function buildFace(root) {
 /**
  * Build a calculator inside `root`.
  * opts: storageKey (localStorage key, omit for no persistence), keyboard 'focus' (default: keys
- * work while the calculator has focus) | 'global' (whenever no text field has focus) | false,
+ * work while the calculator has focus) | 'page' (also, typing a character anywhere outside a field
+ * focuses the calculator) | 'global' (every key, whenever no text field has focus) | false,
  * hot (default true: register the state with window.claude.hot so a republish keeps it).
  */
 export function mountCalculator(root, opts = {}) {
@@ -100,23 +102,32 @@ export function mountCalculator(root, opts = {}) {
 
   // physical keyboard
   const mode = opts.keyboard ?? 'focus'
+  const keyboard = createKeyboard(calc)
+  cleanup.push(keyboard.destroy)
   const onKey = e => {
     if (e.defaultPrevented) return
-    if (mode === 'global') {
-      const t = e.target
-      if (t.closest?.('input, textarea, select, [contenteditable]') || !root.offsetParent) return
+    if (!root.contains(e.target)) {
+      if (e.target.closest?.('input, textarea, select, [contenteditable]') || !root.offsetParent || root.inert) return
+      // Enter, Space and the arrows stay with the page until the calculator has focus
+      if (mode === 'page') {
+        if (!startsTyping(e)) return
+        root.focus({ preventScroll: true })
+      }
     }
     // apps that take text (the Python editor) see Alt/AltGr combos too: [ ] { } | \ @ on many layouts
-    if (calc.app?.keyboard?.(calc, e)) { e.preventDefault(); return }
-    if (e.ctrlKey || e.metaKey || e.altKey) return
-    const ids = keyboardToIds(e.key, calc)
-    if (!ids) return
-    e.preventDefault()
-    calc.stop()
-    for (const id of ids) calc.press(id)
+    if (calc.app?.keyboard?.(calc, e) || keyboard.handle(e)) e.preventDefault()
   }
   if (mode === 'focus') listen(root, 'keydown', onKey)
-  else if (mode === 'global') listen(document, 'keydown', onKey)
+  else if (mode) listen(document, 'keydown', onKey)
+
+  // a key pressed from the keyboard goes down on the face too
+  cleanup.push(calc.on('typed', id => {
+    const b = buttons[id]
+    if (!b) return
+    b.classList.add('is-down')
+    clearTimeout(b.downTimer)
+    b.downTimer = setTimeout(() => b.classList.remove('is-down'), 120)
+  }))
 
   // highlight for play(), and the lit 2nd / alpha keys
   cleanup.push(calc.on('flash', (id, ms) => {

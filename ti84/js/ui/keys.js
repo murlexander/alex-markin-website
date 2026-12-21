@@ -120,28 +120,3 @@ export function nextMods(id, { shift, alock }) {
 export function modsAfterKey({ alock }) {
   return { shift: alock ? 'alpha' : null, alock }
 }
-
-// Physical keyboard → key id sequences.
-const LETTER_KEYS = Object.fromEntries(
-  Object.values(KEYS).filter(key => key.alpha?.token && /^[A-Zθ]$/.test(key.alpha.token))
-    .map(key => [key.alpha.token.toLowerCase(), key.id]))
-
-const DIRECT = {
-  Enter: ['enter'], Backspace: ['del'], Delete: ['del'], Escape: ['clear'],
-  ArrowUp: ['up'], ArrowDown: ['down'], ArrowLeft: ['left'], ArrowRight: ['right'],
-  Home: ['2nd', 'left'], End: ['2nd', 'right'], Insert: ['2nd', 'del'],
-  '+': ['add'], '-': ['sub'], '*': ['mul'], '/': ['div'], '^': ['pow'], '(': ['lparen'], ')': ['rparen'],
-  ',': ['comma'], '.': ['dot'], '{': ['2nd', 'lparen'], '}': ['2nd', 'rparen'], '[': ['2nd', 'mul'],
-  ']': ['2nd', 'sub'], ' ': ['alpha', '0'], ':': ['alpha', 'dot'], '?': ['alpha', 'neg'],
-  '"': ['alpha', 'add'], '=': ['enter'], F1: ['y='], F2: ['window'], F3: ['zoom'], F4: ['trace'], F5: ['graph']
-}
-
-/** Map a keyboard event's `key` to the key ids to press; `mods` avoids a double alpha. */
-export function keyboardToIds(key, mods = {}) {
-  if (/^[0-9]$/.test(key)) return [key]
-  if (DIRECT[key]) return DIRECT[key]
-  const lower = key.length === 1 ? key.toLowerCase() : ''
-  if (lower === 'x' && mods.shift !== 'alpha') return ['xtn']
-  if (LETTER_KEYS[lower]) return mods.shift === 'alpha' ? [LETTER_KEYS[lower]] : ['alpha', LETTER_KEYS[lower]]
-  return null
-}

@@ -139,6 +139,14 @@ body[data-view="sim"] .dock { display: block; }
 #calc { margin: 0 auto; }
 .dock .dock__open { display: none; }
 .dock__note { margin: 12px auto 0; max-width: 430px; text-align: center; font-size: var(--fs-small); line-height: 1.4; }
+/* keyboard help: only where there is a mouse or trackpad, so most likely a keyboard */
+.dock__type, .typing { display: none; }
+.dock__type a { color: inherit; }
+.dock__type a:hover { color: var(--ink-bright); }
+@media (hover: hover) and (pointer: fine) and (min-width: 1000px) {
+  .dock__type { display: inline; }
+  .typing { display: block; }
+}
 .nocalc { max-width: 430px; margin: 0 auto; padding: 24px 20px; border-radius: 10px; background: var(--surface); color: var(--ink); }
 .nocalc p:last-child { margin: 0; }
 
@@ -394,6 +402,8 @@ table.data th { background: var(--sunk); font-weight: 600; }
 .refrow:first-child { border-top: 0; padding-top: 2px; }
 .refrow dt { color: var(--ink-bright); }
 .refrow dd { margin: 0; }
+.typing__keys { margin: 0 0 2px; line-height: 1.9; }
+.typing__keys kbd { padding: 3px 7px; border-radius: 5px; background: var(--sunk); color: var(--ink); font-size: 0.875em; white-space: nowrap; }
 .refrow .keys { margin: 0 0 6px; }
 .refrow .fine { margin: 0 0 2px; }
 .reflink { font-size: var(--fs-desc); display: flex; width: fit-content; align-items: center; min-height: 44px; }
