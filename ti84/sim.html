@@ -16,7 +16,7 @@
 <div id="calc"></div>
 <script type="module">
   import { mountCalculator } from './js/ui/calculator.js'
-  const calc = mountCalculator(document.getElementById('calc'), { storageKey: 'gdc-lab-sim', keyboard: 'global' })
+  const calc = mountCalculator(document.getElementById('calc'), { storageKey: 'gdc-lab-sim', keyboard: 'page' })
   window.calc = calc          // for tests: calc.press('2'), calc.screenText(), calc.state …
   calc.el.focus()
 </script>

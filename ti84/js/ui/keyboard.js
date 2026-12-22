@@ -61,9 +61,21 @@ const TOP_ROW = ['y=', 'window', 'zoom', 'trace', 'graph']
 const SOLVES = new Set(['tvm', 'solver'])                 // screens where alpha enter is SOLVE
 const APP_FIELDS = ['editing', 'sel', 'recall']           // what typing changes besides the edit line
 
-/** True for a key that may start typing from anywhere on the page. */
-export const startsTyping = e =>
+const TEXT_FIELD = 'input:not([type="checkbox"], [type="radio"]), textarea, select, [contenteditable]'
+const startsTyping = e =>
   !e.ctrlKey && !e.metaKey && !e.altKey && /^[0-9a-z.(+*√π-]$/i.test(e.key)
+
+/**
+ * May the calculator have a key pressed while the focus is elsewhere on the page? Yes, except in a
+ * text field. tabbed: the focus was moved there with Tab. text: the app on the screen takes text.
+ */
+export function takesFromPage(e, { tabbed = false, text = false } = {}) {
+  if (e.target?.closest?.(TEXT_FIELD)) return false
+  // someone moving through the page with Tab needs Enter, Space and the arrows on what they reach
+  if (tabbed && !startsTyping(e)) return false
+  // Tab moves through the page; Space scrolls it, unless it is text for the app
+  return e.key !== 'Tab' && (e.key !== ' ' || text)
+}
 
 export function createKeyboard(calc) {
   let typed = ''             // letters and digits just typed, which may become a word

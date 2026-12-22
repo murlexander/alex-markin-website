@@ -3,7 +3,7 @@
 
 import { Calculator } from './core.js'
 import { LAYOUT, ARROWS, KEYS } from './keys.js'
-import { createKeyboard, startsTyping } from './keyboard.js'
+import { createKeyboard, takesFromPage } from './keyboard.js'
 import { loadFont } from './font.js'
 
 export { Calculator, createCalculator } from './core.js'
@@ -69,8 +69,7 @@ function buildFace(root) {
 /**
  * Build a calculator inside `root`.
  * opts: storageKey (localStorage key, omit for no persistence), keyboard 'focus' (default: keys
- * work while the calculator has focus) | 'page' (also, typing a character anywhere outside a field
- * focuses the calculator) | 'global' (every key, whenever no text field has focus) | false,
+ * work while the calculator has focus) | 'page' (keys work whenever no text field has focus) | false,
  * hot (default true: register the state with window.claude.hot so a republish keeps it).
  */
 export function mountCalculator(root, opts = {}) {
@@ -104,21 +103,25 @@ export function mountCalculator(root, opts = {}) {
   const mode = opts.keyboard ?? 'focus'
   const keyboard = createKeyboard(calc)
   cleanup.push(keyboard.destroy)
+  let tabbed = false       // focus last moved with Tab, not with a click
   const onKey = e => {
     if (e.defaultPrevented) return
-    if (!root.contains(e.target)) {
-      if (e.target.closest?.('input, textarea, select, [contenteditable]') || !root.offsetParent || root.inert) return
-      // Enter, Space and the arrows stay with the page until the calculator has focus
-      if (mode === 'page') {
-        if (!startsTyping(e)) return
-        root.focus({ preventScroll: true })
-      }
+    const outside = !root.contains(e.target)
+    if (outside) {
+      if (!root.offsetParent || root.inert) return
+      if (!takesFromPage(e, { tabbed: tabbed && e.target !== document.body, text: !!calc.app?.keyboard })) return
     }
     // apps that take text (the Python editor) see Alt/AltGr combos too: [ ] { } | \ @ on many layouts
-    if (calc.app?.keyboard?.(calc, e) || keyboard.handle(e)) e.preventDefault()
+    if (!calc.app?.keyboard?.(calc, e) && !keyboard.handle(e)) return
+    e.preventDefault()
+    if (outside) root.focus({ preventScroll: true })
   }
   if (mode === 'focus') listen(root, 'keydown', onKey)
-  else if (mode) listen(document, 'keydown', onKey)
+  else if (mode) {
+    listen(document, 'keydown', e => { if (e.key === 'Tab') tabbed = true }, true)
+    listen(document, 'pointerdown', () => { tabbed = false }, true)
+    listen(document, 'keydown', onKey)
+  }
 
   // a key pressed from the keyboard goes down on the face too
   cleanup.push(calc.on('typed', id => {
