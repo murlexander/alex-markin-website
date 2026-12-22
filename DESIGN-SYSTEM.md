@@ -238,7 +238,7 @@ copy action.
 
 On the homepage, creative work is divided semantically into two separate sections: `projects`
 contains louppe, nibomo, and the coffee calculator; `publications` contains the authored,
-edited, filmed, or photographed pieces. Do not merge these headings into one list.
+edited, or filmed pieces. Do not merge these headings into one list.
 
 ### stacked sections in one column
 Two short sections sharing a single grid cell (e.g. contact above social).
