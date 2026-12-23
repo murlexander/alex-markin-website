@@ -4,8 +4,9 @@
 //   node scripts/meld/analyse-photos.mjs
 //
 // It needs macOS, because `sips` makes the 24 by 24 copies. The list below is every album
-// photograph without a recognisable person. Add new ones at the end: a shared link names a
-// colour by its place in this list.
+// photograph without a recognisable person. Add new ones at the end and never reorder or
+// remove one: a shared link names its photographs and its colours by their place in this list,
+// and a link without `a=` draws from the first 22.
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -22,6 +23,10 @@ const PHOTOS = [
   "55543772463", "55583449601", "55583568793", "55583867575", "55583868035", "55604062201",
   "55604190038", "55604264464", "55604265159", "55604470125"
 ];
+
+// Soft pale folds, which read as bare skin once they are toned warm. Pictures with one of
+// these are printed in black and white, blue or green only.
+const COOL = new Set(["55543772463"]);
 
 function bitmap(file) {
   const data = readFileSync(file);
@@ -43,7 +48,7 @@ const photos = PHOTOS.map(id => {
   const source = path.join(root, "flickr-photos", id + ".jpg"), small = path.join(scratch, id + ".bmp");
   const size = execFileSync("sips", ["-g", "pixelWidth", "-g", "pixelHeight", source], { encoding: "utf8" });
   execFileSync("sips", ["-s", "format", "bmp", "-z", "24", "24", source, "--out", small], { stdio: "ignore" });
-  return Object.assign({ file: id + ".jpg", w: Number(/pixelWidth: (\d+)/.exec(size)[1]), h: Number(/pixelHeight: (\d+)/.exec(size)[1]) }, analyse(bitmap(small)));
+  return Object.assign({ file: id + ".jpg", w: Number(/pixelWidth: (\d+)/.exec(size)[1]), h: Number(/pixelHeight: (\d+)/.exec(size)[1]) }, analyse(bitmap(small)), COOL.has(id) ? { cool: true } : {});
 });
 rmSync(scratch, { recursive: true });
 

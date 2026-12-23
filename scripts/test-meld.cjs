@@ -13,7 +13,7 @@ const photos = listed.map(R.prepare);
 
 const picture = (address, pool = photos, recipe = R) => {
   const settings = recipe.parseAddress(address, pool);
-  return recipe.adjust(recipe.compose(pool, settings.seed, settings.family), settings, pool);
+  return recipe.adjust(recipe.compose(pool, settings.seed, settings.family, settings.album), settings, pool);
 };
 // Numbers are rounded to six places, so the last bits of a sine don't decide a digest.
 const digest = value => createHash('sha256')
@@ -43,10 +43,66 @@ test('links made today rebuild the same pictures later', () => {
     '#n=3': '9398262889566cd7',
     '#n=1042&f=vortex': '6290b40a4cbecf96',
     '#n=77&f=halftone&c=1&s=140': '48acb63d92f9a03e',
-    '#n=500&c=values&s=45&b=0.1,-0.2,0.3,0.05': '75a01369db1ee533'
+    '#n=500&c=values&s=45&b=0.1,-0.2,0.3,0.05': '75a01369db1ee533',
+    '#n=12&f=mosaic': '31f01fba94d9d321',
+    '#n=17&f=blocks': '9f4e1f3f3c217888',
+    '#n=1216': '9280c8e6fdc1a8ec'
   };
   const now = Object.fromEntries(Object.keys(pinned).map(address => [address, digest(picture(address))]));
   assert.deepEqual(now, pinned, 'now: ' + JSON.stringify(now));
+});
+
+test('photographs added to the end of the album leave earlier links alone', () => {
+  // Three more photographs, as a later album would have them: appended, nothing moved.
+  const later = photos.concat(photos.slice(0, 3).map((photo, i) => Object.assign({}, photo, { file: 'later-' + i + '.jpg' })));
+  assert.equal(R.ALBUM_SIZE, 22, 'a link without a= means the first 22 photographs, for good');
+  for (let seed = 0; seed < 400; seed++) {
+    for (const address of ['#n=' + seed, '#n=' + seed + '&f=' + R.FAMILIES[seed % 6], '#n=' + seed + '&c=1&s=140']) {
+      assert.equal(JSON.stringify(picture(address, later)), JSON.stringify(picture(address)), address);
+    }
+  }
+  // A picture made from the larger album says so in its link, and that link gives it back.
+  const made = Object.assign(R.parseAddress('#n=7', later), { album: later.length });
+  const address = R.formatAddress(made);
+  assert.equal(address, '#n=7&a=25');
+  assert.equal(R.parseAddress(address, later).album, 25);
+  assert.equal(JSON.stringify(picture(address, later)), JSON.stringify(R.adjust(R.compose(later, 7, 'any', 25), made, later)));
+  let changed = 0;
+  for (let seed = 0; seed < 100; seed++) if (JSON.stringify(picture('#n=' + seed + '&a=25', later)) !== JSON.stringify(picture('#n=' + seed, later))) changed++;
+  assert.ok(changed > 90, 'the larger album is used when a link names it: ' + changed);
+  // An album smaller than a link says is used whole.
+  assert.equal(R.parseAddress('#n=7&a=25', photos).album, 22);
+  assert.equal(R.parseAddress('#n=7&a=0', photos).album, 1);
+  assert.equal(R.formatAddress(R.parseAddress('#n=7&a=22', later)), '#n=7');
+});
+
+test('grey mosaics take ink, blocks get three groups of values, and soft folds stay cool', () => {
+  let blocks = 0, grouped = 0, cool = 0;
+  for (let seed = 0; seed < 1200; seed++) {
+    const mosaic = R.compose(photos, seed, 'mosaic');
+    if (mosaic.mono || !photos[mosaic.layers[0].photo].colourful) {
+      assert.ok(['gradientMap', 'paletteSwap'].includes(mosaic.fx.colour) && mosaic.fx.colourMix >= 0.45, 'seed ' + seed + ' is a grey mosaic');
+    }
+    const made = R.compose(photos, seed, 'blocks'), base = made.layers[0];
+    blocks++;
+    if (R.valueGroups(photos[base.photo], base, made.warp.pixel * R.BLOCK, made.warp.x, made.warp.y) >= 3) grouped++;
+    for (const recipe of [R.compose(photos, seed), mosaic, made]) {
+      const soft = recipe.layers.some(layer => photos[layer.photo].cool);
+      assert.equal(!!recipe.mono, soft, 'seed ' + seed);
+      if (!soft) continue;
+      cool++;
+      for (const colour of ['own', '1']) {
+        const shown = R.adjust(recipe, { strength: 100, colour }, photos);
+        const inks = shown.fx.colours.concat(shown.structure.inks);
+        if (shown.fx.colour === 'none' || shown.fx.colour === 'posterize') assert.equal(shown.fx.colours.length, 0);
+        else assert.ok(['gradientMap', 'paletteSwap'].includes(shown.fx.colour), 'seed ' + seed + ' ' + shown.fx.colour);
+        // Blue or green ink: red is never the strongest part of the dark stop.
+        for (let i = 0; i < inks.length; i += 2) assert.ok(inks[i][0] < Math.max(inks[i][1], inks[i][2]), 'seed ' + seed + ' has a warm ink');
+      }
+    }
+  }
+  assert.ok(photos.filter(photo => photo.cool).length === 1 && cool > 100);
+  assert.ok(grouped / blocks > 0.95, 'blocks with three groups of values: ' + grouped + ' of ' + blocks);
 });
 
 test('an address round-trips, and a broken one falls back to something drawable', () => {

@@ -23,6 +23,9 @@
   const FAMILIES = ["flow", "vortex", "blocks", "slits", "mosaic", "halftone"];
   const MAX_SEED = 9999999;
   const GRID = 16;
+  // A link names its picture by a number, and that number draws from the album as it was when
+  // the link was made. A link that doesn't say how many photographs that was means the first 22.
+  const ALBUM_SIZE = 22;
 
   // ---- seeded randomness -------------------------------------------------------------------
   // sfc32, started from the seed and a stream number, so the family, the plan and the
@@ -149,6 +152,40 @@
     return (spread + 0.2 * Math.min(mean, 0.45)) * (1 - 0.7 * Math.max(0, dark - 0.35) / 0.65);
   }
 
+  /** How many thirds of a crop's own range of values its blocks fall into, from 1 to 3: the
+   *  least of the whole square, the band a wide screen shows and the band a tall one shows.
+   *  A part that is more than half black counts as two at most.
+   *  Blocks of `size` are laid from (cx, cy) as the picture lays them. With darks, lights and
+   *  something between, blocks read as a picture; with fewer they read as a pattern. */
+  function valueGroups(photo, layer, size, cx, cy) {
+    const width = Math.max(1, photo.aspect) * layer.scale, height = Math.max(1 / photo.aspect, 1) * layer.scale;
+    const c = Math.cos(rad(layer.rotation)), s = Math.sin(rad(layer.rotation));
+    const sc = Math.cos(rad(layer.stretchAngle)), ss = Math.sin(rad(layer.stretchAngle)), f = Math.max(0.01, layer.stretch);
+    // Undo the stretch, then the turn, then the size, as the drawing does.
+    const u = [sc * sc / f + ss * ss, sc * ss / f - sc * ss, sc * ss / f - sc * ss, ss * ss / f + sc * sc];
+    const m = [(c * u[0] + s * u[2]) / width, (c * u[1] + s * u[3]) / width, (-s * u[0] + c * u[2]) / height, (-s * u[1] + c * u[3]) / height];
+    const fold = t => { t = Math.abs(t) % 2; return t > 1 ? 2 - t : t; };
+    const cell = t => Math.min(GRID - 1, Math.floor(fold(t) * GRID));
+    const first = centre => centre + (Math.floor((-0.5 - centre) / size) + 0.5) * size;
+    const blocks = [];
+    for (let y = first(cy); y < 0.5; y += size) for (let x = first(cx); x < 0.5; x += size) {
+      const dx = x - layer.x, dy = y - layer.y;
+      blocks.push([x, y, photo.grid[cell(0.5 + m[2] * dx + m[3] * dy) * GRID + cell(0.5 + m[0] * dx + m[1] * dy)]]);
+    }
+    const groups = part => {
+      const values = blocks.filter(part).map(block => block[2]).sort((a, b) => a - b);
+      if (values.length < 6) return 3;
+      const low = values[Math.floor(values.length * 0.04)], high = values[Math.ceil(values.length * 0.96) - 1];
+      if (high - low < 0.12) return 1;
+      const thirds = [0, 0, 0];
+      for (const value of values) thirds[clamp(Math.floor((value - low) / (high - low) * 3), 0, 2)]++;
+      const count = thirds.filter(share => share >= values.length * 0.12).length;
+      // Blocks that are mostly black read as a few lights on nothing, whatever their groups.
+      return values.filter(value => value < 0.1).length > values.length / 2 ? Math.min(count, 2) : count;
+    };
+    return Math.min(groups(() => true), groups(block => Math.abs(block[1]) <= 0.32), groups(block => Math.abs(block[0]) <= 0.25));
+  }
+
   /** A dark ink and a lighter paper from a palette, far enough apart to read as dark and
    *  light without the black of a newspaper. `turn` steps through four kinds of print: the
    *  palette's strongest colour on pale paper, blue, the own colour on darker tinted paper,
@@ -174,6 +211,8 @@
   // A layer at scale 1 just fills the square unturned. It is centred at (x, y), turned by
   // `rotation` degrees and may be pulled `stretch` times longer along `stretchAngle`.
   const MARGIN = 1.02, FLAT = 0.17;
+  // The side of a block at full strength, as a part of the square's side for each unit of `pixel`.
+  const BLOCK = 0.12;
   const rad = degrees => degrees * Math.PI / 180;
 
   function minimumCoverScale(aspect, rotation, x, y, stretch = 1, stretchAngle = 0) {
@@ -223,11 +262,14 @@
   }
   /** A turned crop: `amount` times the scale that covers the square at that angle, with a
    *  point of the photograph moved to the middle. Zoomed crops try four points and keep the
-   *  one with the clearest lights and darks, so a detail reads as shapes, not flat darkness. */
-  function place(layer, photo, amount, random, tries = amount > 1.15 ? 3 : 0) {
+   *  one with the clearest lights and darks, so a detail reads as shapes, not flat darkness.
+   *  `fits` may refuse a crop; a refused one is kept only when every try was refused. */
+  function place(layer, photo, amount, random, tries = amount > 1.15 ? 3 : 0, fits = null) {
     layer.rotation = angle(random);
     const cover = MARGIN * minimumCoverScale(photo.aspect, layer.rotation, 0, 0);
     layer.scale = Math.max(cover, Math.min(MAX_SCALE, cover * amount));
+    // A layer that is already stretched is enlarged less, as the stretch enlarges it too.
+    if (layer.stretch > 1.001) layer.scale = Math.min(layer.scale, Math.max(1, 4.5 / layer.stretch));
     const width = Math.max(1, photo.aspect) * layer.scale, height = Math.max(1 / photo.aspect, 1) * layer.scale;
     const c = Math.cos(rad(layer.rotation)), s = Math.sin(rad(layer.rotation));
     const reach = (Math.abs(c) + Math.abs(s)) / 2;
@@ -237,12 +279,13 @@
       layer.x = -(c * u - s * v); layer.y = -(s * u + c * v);
       fill(layer, photo.aspect);
       const cu = -(c * layer.x + s * layer.y), cv = -(-s * layer.x + c * layer.y);
-      return { x: layer.x, y: layer.y, scale: layer.scale, score: valueStructure(photo, 0.5 + cu / width, 0.5 + cv / height, reach / width, reach / height) };
+      const score = valueStructure(photo, 0.5 + cu / width, 0.5 + cv / height, reach / width, reach / height);
+      return { x: layer.x, y: layer.y, scale: layer.scale, score: fits && !fits(layer) ? score - 1 : score };
     };
     const point = () => settle(random.value(-0.5, 0.5) * width, random.value(-0.5, 0.5) * height);
     let best = point();
-    // A crop that is still flat after its tries gets a few more.
-    for (let i = 0; i < tries || (tries > 0 && best.score < FLAT && i < tries + 6); i++) {
+    // A crop that is still flat, or refused, after its tries gets a few more.
+    for (let i = 0; i < tries || (tries > 0 && best.score < FLAT && i < tries + (fits ? 14 : 6)); i++) {
       const next = point();
       if (next.score > best.score) best = next;
     }
@@ -441,16 +484,19 @@
   }
 
   /** The recipe of picture `seed`. `family` overrides the one the seed's group gives it.
-   *  `photos` are prepared photographs; a recipe names them by their place in that list. */
-  function compose(photos, seed, family) {
+   *  `photos` are prepared photographs; a recipe names them by their place in that list.
+   *  `count` is how many of them, from the start, the picture may draw from: photographs added
+   *  to the end of the album later leave the pictures of earlier links as they were. */
+  function compose(photos, seed, family, count) {
     seed = seedOf(seed);
+    const album = photos.slice(0, clamp(Math.floor(Number(count)) || photos.length, 1, Math.max(1, photos.length)));
     const set = group(Math.floor(seed / 6)), slot = seed % 6;
     const plan = Object.assign({}, set.plans[slot]);
     family = FAMILIES.includes(family) ? family : set.families[slot];
     const random = makeRandom(seed, 3);
-    const order = random.shuffle(photos.map((_, i) => i));
-    let indices = order.slice(0, Math.min(photos.length, random.pick([2, 3])));
-    const sets = photos.filter(p => p.colourful);
+    const order = random.shuffle(album.map((_, i) => i));
+    let indices = order.slice(0, Math.min(album.length, random.pick([2, 3])));
+    const sets = album.filter(p => p.colourful);
     const recipe = {
       seed, family, plan, layers: [], pattern: null,
       warp: { wave: 0, wavelength: 3, twist: 0, bulge: 0, pixel: 0, x: 0, y: 0, saturation: 1, contrast: 1 },
@@ -481,6 +527,7 @@
     });
     const pattern = (kind, opacity, blend, frequency, rotation) => ({ kind, opacity: Math.min(opacity, 0.3), blend, frequency, rotation, ink, paper });
     const warp = recipe.warp, base = recipe.layers[0];
+    const grouped = crop => valueGroups(picked[0], crop, warp.pixel * BLOCK, warp.x, warp.y) >= 3;
     warp.x = random.value(-0.2, 0.2); warp.y = random.value(-0.2, 0.2);
     warp.saturation = random.value(0.8, 1.25);
     switch (family) {
@@ -495,9 +542,9 @@
         warp.bulge = random.value(-0.25, 0.4); warp.wave = random.value(0, 0.08);
         break;
       case "blocks":
-        place(base, picked[0], random.value(1.3, 2.2), random, 7);
-        recipe.pattern = pattern("checker", random.value(0.1, 0.24), "softLight", random.value(3, 9), random.pick([0, 45]));
         warp.pixel = random.value(0.45, 0.95); warp.contrast = random.value(1.02, 1.18);
+        place(base, picked[0], random.value(1.3, 2.2), random, 7, grouped);
+        recipe.pattern = pattern("checker", random.value(0.1, 0.24), "softLight", random.value(3, 9), random.pick([0, 45]));
         break;
       case "halftone":
         place(base, picked[0], random.value(1, 2.1), random, 5);
@@ -533,18 +580,39 @@
     const smears = family === "slits" || (family === "halftone" && recipe.structure.lines);
     if (smears && plan.surface !== "grain") plan.surface = "none";
     applyStages(plan, recipe, picked, photos, sets, random);
+    // A stretch changes what the base shows, so a stretched base of blocks is placed again.
+    if (family === "blocks" && base.stretch > 1.001) place(base, picked[0], random.value(1.3, 2.2), random, 7, grouped);
     // A strong blur would dissolve the cells and blocks again.
     if (family === "mosaic" || family === "blocks") recipe.fx.blurMix *= 0.5;
-    const fx = recipe.fx, grey = !picked.some(p => p.colourful);
-    // A picture made only of black and white photographs is printed in two inks more often
-    // than not, as long as the budget of strong stages has room for it.
-    recipe.turn = random.pick([0, 0, 1, 1, 2, 3]);
+    // A photograph marked `cool` is all soft pale folds, which read as bare skin once they are
+    // toned warm. A picture with it reads every photograph in black and white and prints in
+    // blue or green, or not at all.
+    const fx = recipe.fx, cool = picked.some(p => p.cool), grey = cool || !picked.some(p => p.colourful);
+    recipe.turn = cool ? random.pick([1, 3]) : random.pick([0, 0, 1, 1, 2, 3]);
     const inkSet = sets.length ? random.pick(sets).colours : colours;
-    const made = stagesOf(recipe);
-    const room = strongCount(made) < STRONG_LIMIT && weight(made) <= WEIGHT_LIMIT - 1;
-    if (grey && fx.colour === "none" && room && sets.length && family !== "halftone" && random.unit() < 0.7) {
-      fx.colour = "gradientMap"; fx.colours = inks(inkSet, recipe.turn); fx.colourMix = random.value(0.7, 1);
-      recipe.inked = true;
+    const print = () => { fx.colour = "gradientMap"; fx.colours = inks(inkSet, recipe.turn); fx.colourMix = random.value(0.7, 1); recipe.inked = true; };
+    const tint = (low, high = 0.95) => { fx.colour = "paletteSwap"; fx.colours = inks(inkSet, recipe.turn); fx.colourMix = clamp(fx.colourMix, low, high); };
+    const room = () => { const made = stagesOf(recipe); return strongCount(made) < STRONG_LIMIT && weight(made) <= WEIGHT_LIMIT - 1; };
+    if (cool) {
+      recipe.mono = true;
+      if (fx.colour === "gradientMap") fx.colours = inks(inkSet, recipe.turn);
+      else if (fx.colour === "paletteSwap") tint(0.5);
+      else if (fx.colour === "hue") tint(0.5, 0.65);
+    }
+    if ((grey || !picked[0].colourful) && sets.length && family === "mosaic") {
+      // Cells in plain greys look like a print that lost its ink, so a mosaic on a grey base
+      // always gets some: two inks where the budget of strong stages has room, a tint where
+      // it has none.
+      if (fx.colour === "posterize") print();
+      else if (fx.colour === "paletteSwap" || fx.colour === "hue") tint(0.75);
+      else if (fx.colour === "none") {
+        if (!room()) { fx.blur = "none"; fx.blurAmount = 0; }
+        if (room()) print(); else tint(random.value(0.75, 0.95));
+      }
+    } else if (grey && fx.colour === "none" && room() && sets.length && family !== "halftone" && random.unit() < 0.7) {
+      // A picture made only of black and white photographs is printed in two inks more often
+      // than not, as long as the budget of strong stages has room for it.
+      print();
     }
     if (family === "halftone") {
       const treated = (fx.colour === "gradientMap" || fx.colour === "paletteSwap") && fx.colourMix > 0.001 && fx.colours.length >= 2;
@@ -607,7 +675,7 @@
     const set = photos[Number(settings.colour)];
     if (settings.colour !== "own" && !out.values && set) {
       const middle = set.colours[1 + recipe.seed % 2];
-      fx.colours = recipe.inked || fx.colours.length === 2 ? inks(set.colours, recipe.turn) : mapStops(set.colours, middle);
+      fx.colours = recipe.inked || recipe.mono || fx.colours.length === 2 ? inks(set.colours, recipe.turn) : mapStops(set.colours, middle);
       fx.colourMix = fx.colour === "gradientMap" ? Math.max(fx.colourMix, 0.7) : 0.85;
       fx.colour = "gradientMap";
       if (structure.kind === "halftone") structure.inks = inks(set.colours, recipe.turn);
@@ -634,10 +702,13 @@
   }
 
   // ---- the address --------------------------------------------------------------------------
-  // #n=1042&f=vortex&c=3&s=120&b=0.1,-0.2,0.3,0.05 — only what differs from the defaults.
+  // #n=1042&f=vortex&a=25&c=3&s=120&b=0.1,-0.2,0.3,0.05, with only what differs from the
+  // defaults. `a` is how many album photographs the picture draws from.
   function parseAddress(hash, photos) {
     const params = new URLSearchParams(String(hash || "").replace(/^#/, ""));
     const settings = { seed: DEFAULTS.seed, family: "any", colour: "own", strength: 100, bend: [0, 0, 0, 0] };
+    const album = /^\d{1,4}$/.test(params.get("a") || "") ? Number(params.get("a")) : ALBUM_SIZE;
+    settings.album = clamp(album, 1, Math.max(1, photos.length));
     settings.hasSeed = /^\d{1,7}$/.test(params.get("n") || "");
     if (settings.hasSeed) settings.seed = seedOf(params.get("n"));
     if (FAMILIES.includes(params.get("f"))) settings.family = params.get("f");
@@ -655,6 +726,7 @@
   function formatAddress(settings) {
     const parts = ["n=" + seedOf(settings.seed)];
     if (FAMILIES.includes(settings.family)) parts.push("f=" + settings.family);
+    if (settings.album && Number(settings.album) !== ALBUM_SIZE) parts.push("a=" + Number(settings.album));
     if (settings.colour !== "own") parts.push("c=" + settings.colour);
     if (Number(settings.strength) !== 100) parts.push("s=" + Number(settings.strength));
     if (settings.bend && settings.bend.some(n => Math.abs(n) >= 0.0005)) parts.push("b=" + settings.bend.map(n => round(n, 3)).join(","));
@@ -662,7 +734,7 @@
   }
 
   return {
-    FAMILIES, MAX_SEED, DEFAULTS, STRENGTH, STRONG_LIMIT, WEIGHT_LIMIT,
+    FAMILIES, MAX_SEED, ALBUM_SIZE, BLOCK, DEFAULTS, STRENGTH, STRONG_LIMIT, WEIGHT_LIMIT, valueGroups,
     analyse, prepare, compose, adjust, describe, stagesOf, group, inks, hex, luminance,
     minimumCoverScale, parseAddress, formatAddress, seedOf, makeRandom,
     budget: names => ({ strong: strongCount(names), weight: weight(names) })
