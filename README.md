@@ -70,8 +70,8 @@ The vendor source, license, and local stylesheet patch are documented next to th
 Mac app. A press makes another picture, a drag bends it, and the address holds the seed and
 settings, so a link rebuilds the picture. A visitor's own photographs are read in the page
 and never sent anywhere. It has no dependencies. `trials/meld/README.md` describes the
-generator and its checks, and `node --test scripts/test-meld.cjs` pins the pictures behind
-shared links.
+generator and its checks. `node --test scripts/test-meld.cjs` pins the pictures behind
+shared links, and `node scripts/meld/check-page.mjs` drives the page in a headless Chrome.
 
 ## Flickr album sync
 
