@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>meld: abstract pictures from photographs · alex markin</title>
+<meta name="description" content="abstract pictures made in the browser from alex markin's photographs, or from your own: flow, vortex, blocks, slits, mosaic and halftone, in colours taken from the photographs.">
+<meta name="author" content="alex markin">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://alex-markin.com/trials/meld/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="meld: abstract pictures from photographs · alex markin">
+<meta property="og:description" content="abstract pictures made in the browser from alex markin's photographs, or from your own: flow, vortex, blocks, slits, mosaic and halftone, in colours taken from the photographs.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alex-markin.com/trials/meld/">
+<meta property="og:site_name" content="alex markin">
+<meta property="og:image" content="https://alex-markin.com/trials/meld/still.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="meld: abstract pictures from photographs · alex markin">
+<meta name="twitter:description" content="abstract pictures made in the browser from alex markin's photographs, or from your own: flow, vortex, blocks, slits, mosaic and halftone, in colours taken from the photographs.">
+<meta name="twitter:image" content="https://alex-markin.com/trials/meld/still.jpg">
+<link rel="stylesheet" href="../../fonts.css?v=20260909-1" />
+<link rel="stylesheet" href="../_shared/trial.css?v=20260804-1">
+<style>
+  html, body { height: 100%; }
+  body { overflow: hidden; overscroll-behavior: none; }
+
+  /* --- the picture: the whole screen is one button. a press makes another, a drag bends it --- */
+  .stage {
+    position: fixed;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: var(--bg);
+    cursor: crosshair;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .stage canvas, .still {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .stage canvas { opacity: 0; transition: opacity 500ms ease; }
+  body[data-ready] .stage canvas { opacity: 1; }
+  .stage:focus-visible { outline-offset: -4px; }
+  .still {
+    position: fixed;
+    inset: 0;
+    object-fit: cover;
+  }
+
+  /* --- chrome: black slips laid on the picture, so they read on any colour --- */
+  .slip {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 10;
+    padding: .4rem .65rem;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: rgba(0, 0, 0, .93);
+  }
+  .panel-head .title {
+    margin: 0;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+  .plate {
+    margin: 0;
+    padding: .5rem .7rem;
+    color: var(--fg);
+    line-height: 1.45;
+  }
+  .panel:not([data-folded]) .plate { border-bottom: 1px solid var(--line); }
+  .hint {
+    margin: .2rem 0 .7rem;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .hint:empty { display: none; }
+
+  /* --- choices: one of a few, as words or as strips of colour --- */
+  .choice {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem;
+    min-width: 0;
+    margin: 0 0 .55rem;
+    padding: 0;
+    border: 0;
+  }
+  .choice legend {
+    width: 100%;
+    padding: 0;
+  }
+  .choice label { position: relative; cursor: pointer; }
+  .choice input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .choice span {
+    display: flex;
+    align-items: center;
+    gap: 1px;
+    min-height: 1.5rem;
+    padding: .18rem .45rem;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    color: var(--muted);
+  }
+  .choice label:hover span { color: var(--accent); }
+  .choice input:checked + span {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .choice input:focus-visible + span {
+    outline: 1px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .choice i {
+    width: .55rem;
+    height: .8rem;
+    background: var(--c);
+  }
+  .choice .strip { padding: .18rem .3rem; }
+
+  .acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem;
+    margin-bottom: .55rem;
+  }
+  .panel .acts button { min-height: 1.5rem; }
+  .panel button[disabled] { opacity: .42; cursor: default; }
+  .panel button[disabled]:hover { border-color: var(--line); color: var(--muted); }
+
+  .unseen {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .drop {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: none;
+    place-items: center;
+    padding: 2rem;
+    background: rgba(0, 0, 0, .82);
+    color: var(--fg);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: .08em;
+    text-align: center;
+    pointer-events: none;
+  }
+  body[data-dropping] .drop { display: grid; }
+
+  /* without webgl2 the page shows one picture made earlier and says so */
+  body[data-still] .stage,
+  body[data-still] .panel-body { display: none; }
+  body[data-still] .panel #reset,
+  body[data-still] .panel #fold { display: none; }
+  body:not([data-still]) .still { display: none; }
+
+  @media (max-width: 46rem) {
+    .slip { top: .75rem; left: .75rem; }
+    /* the site's privacy button sits in the bottom left corner */
+    .panel { bottom: 3.6rem; max-height: 62vh; }
+    .choice span, .panel .acts button { min-height: 2rem; padding-inline: .6rem; }
+    .panel-head button { min-height: 1.8rem; padding-inline: .7rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stage canvas { transition: none; }
+  }
+</style>
+  <link rel="stylesheet" href="/privacy.css?v=20260923-3" />
+  <script src="/prefetch.js?v=20261008-1" defer></script>
+</head>
+<body>
+  <button class="stage" id="stage" type="button" aria-label="make another picture" aria-describedby="label">
+    <canvas id="picture" aria-hidden="true"></canvas>
+  </button>
+  <img class="still" src="still.jpg" width="1600" height="1000" loading="lazy" alt="an abstract picture: a vortex made from two of alex markin's photographs">
+
+  <a class="back slip" href="../">← trials</a>
+
+  <aside class="panel" id="panel" aria-label="meld controls">
+    <div class="panel-head">
+      <h1 class="title">meld</h1>
+      <button id="reset" type="button">reset</button>
+      <button id="fold" type="button" aria-expanded="true" aria-controls="panelBody">hide</button>
+    </div>
+    <p class="plate" id="label" role="status">abstract pictures from photographs, to paint from.</p>
+    <div class="panel-body" id="panelBody">
+      <p class="hint">press the picture for another. drag to bend it.</p>
+
+      <fieldset class="choice" id="family">
+        <legend class="group">family</legend>
+        <label><input type="radio" name="family" value="any" checked><span>any</span></label>
+        <label><input type="radio" name="family" value="flow"><span>flow</span></label>
+        <label><input type="radio" name="family" value="vortex"><span>vortex</span></label>
+        <label><input type="radio" name="family" value="blocks"><span>blocks</span></label>
+        <label><input type="radio" name="family" value="slits"><span>slits</span></label>
+        <label><input type="radio" name="family" value="mosaic"><span>mosaic</span></label>
+        <label><input type="radio" name="family" value="halftone"><span>halftone</span></label>
+      </fieldset>
+
+      <fieldset class="choice" id="colour">
+        <legend class="group">colour</legend>
+      </fieldset>
+
+      <div id="strength"></div>
+
+      <h2 class="group">photographs</h2>
+      <div class="acts">
+        <button id="choose" type="button">use your own</button>
+        <button id="album" type="button" hidden>back to alex's</button>
+        <input class="unseen" id="files" type="file" accept="image/*" multiple tabindex="-1" aria-label="choose photographs">
+      </div>
+      <p class="hint" id="source">from alex's album. yours would stay in this browser.</p>
+
+      <h2 class="group">picture</h2>
+      <div class="acts">
+        <button id="previous" type="button">previous</button>
+        <button id="save" type="button">save png</button>
+        <button id="link" type="button">copy link</button>
+      </div>
+      <p class="hint" id="notice" role="status"></p>
+    </div>
+  </aside>
+
+  <div class="drop" aria-hidden="true">drop photographs to make pictures from them.<br>they stay in this browser.</div>
+
+  <noscript><style>.stage, .panel-body, #reset, #fold { display: none; } .still { display: block !important; }</style></noscript>
+
+  <script src="../_shared/trial-ui.js?v=20260804-1"></script>
+  <script src="photos.js?v=20261223-1"></script>
+  <script src="meld-recipe.js?v=20261223-1"></script>
+  <script src="meld-draw.js?v=20261223-1"></script>
+  <script src="meld.js?v=20261223-1"></script>
+  <script src="/privacy.js?v=20261111-1"></script>
+</body>
+</html>
