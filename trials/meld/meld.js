@@ -6,26 +6,31 @@
   const R = window.MeldRecipe, UI = window.TrialUI;
   const $ = id => document.getElementById(id);
   const stage = $("stage"), panel = $("panel"), label = $("label"), notice = $("notice");
-  const draw = window.MeldDraw.create($("picture"));
-  if (!draw) {
+  /** Without WebGL2, or when its programs don't build, the page shows one picture made earlier. */
+  function fallBack() {
     document.body.setAttribute("data-still", "");
-    label.textContent = "this browser has no webgl2, which meld draws with. this picture was made earlier.";
-    return;
+    label.textContent = "meld draws with webgl2, which didn't start in this browser. this picture was made earlier.";
   }
+  const draw = window.MeldDraw.create($("picture"));
+  if (!draw) { fallBack(); return; }
 
   const ALBUM = window.MELD_PHOTOS.map(photo => Object.assign(R.prepare(photo), { key: "../../flickr-photos/" + photo.file }));
-  // Pictures worth opening on, checked at desk and phone sizes.
-  const OPENERS = [3, 6, 9, 16, 21, 34, 36, 44];
+  // The picture the page opens on, chosen at desk and phone sizes.
+  const OPENER = 36;
   const FADE = 260, LIVE = 180, LARGE = 2400, MOST = 24;
   const still = matchMedia("(prefers-reduced-motion: reduce)");
 
-  let photos = ALBUM, own = [];
+  // `photos` is the list the next picture is made from; `from` is the list the picture on
+  // screen was made from, which is the other one for a moment after the lists are switched.
+  let photos = ALBUM, from = ALBUM, own = [];
   const settings = R.parseAddress(location.hash, ALBUM);
-  if (!settings.hasSeed) settings.seed = OPENERS[Math.floor(Math.random() * OPENERS.length)];
+  if (!settings.hasSeed) settings.seed = OPENER;
 
   let recipe = null, picture = null, turn = 0, ratio = 1;
-  let frame = 0, dirty = false, sharp = true, fadeFrom = null, liveUntil = 0, liveScale = 1, lastLive = 0, slow = 0;
-  let easing = null, press = null, swallow = false;
+  // `faded` runs from 0 to 1 while a new picture fades in, and rests at 1.
+  let frame = 0, dirty = false, sharp = true, faded = 1, fadeLast = 0, liveUntil = 0;
+  let liveScale = 1, lastLive = 0, slow = 0, usual = 0, probe = null, pacing = true;
+  let easing = null, press = null, dragged = 0;
 
   // ---- photographs ---------------------------------------------------------------------------
   const loading = new Map(), recent = [];
@@ -42,12 +47,12 @@
     }
     return loading.get(photo.key);
   }
-  function loadAll(made) {
-    return Promise.all(made.layers.map(layer => load(photos[layer.photo])));
+  function loadAll(made, list) {
+    return Promise.all(made.layers.map(layer => load(list[layer.photo])));
   }
-  function remember(made) {
+  function remember(made, list) {
     for (const layer of made.layers) {
-      const key = photos[layer.photo].key, at = recent.indexOf(key);
+      const key = list[layer.photo].key, at = recent.indexOf(key);
       if (at >= 0) recent.splice(at, 1);
       recent.push(key);
     }
@@ -73,32 +78,57 @@
       const t = Math.min(1, (time - easing.start) / LIVE), left = 1 - t * (2 - t);
       settings.bend = [easing.from[0], easing.from[1], easing.from[2] * left, easing.from[3] * left];
       if (t >= 1) { settings.bend = [0, 0, 0, 0]; easing = null; address(); }
-      picture = R.adjust(recipe, settings, photos);
+      picture = R.adjust(recipe, settings, from);
       dirty = true; liveUntil = time + 60;
     }
     const live = time < liveUntil;
-    const t = fadeFrom === null ? 1 : Math.min(1, (time - fadeFrom) / FADE);
-    if (t >= 1) fadeFrom = null;
-    const fade = t * t * (3 - 2 * t);
+    if (faded < 1) {
+      // A frame that came late moves the fade on by two frames' worth at most, so a slow
+      // moment never skips the fade.
+      if (fadeLast) faded = Math.min(1, faded + Math.min(time - fadeLast, 34) / FADE);
+      fadeLast = time;
+    }
+    const fade = eased(faded);
     if (!live && !sharp) dirty = true;
     if (dirty) {
       // While something moves the picture may be drawn smaller; it is drawn in full when it rests.
-      draw.draw(picture, photos, { scale: live ? liveScale : 1, samples: live || ratio >= 2 ? 1 : 4, fade });
+      draw.draw(picture, from, { scale: live ? liveScale : 1, samples: live || ratio >= 2 ? 1 : 4, fade });
       dirty = false; sharp = !live;
       if (live) pace(time);
     } else draw.show(fade);
-    if (fadeFrom !== null || live || !sharp || easing) request();
+    if (faded < 1 || live || !sharp || easing) request();
   }
-  /** Drops the size of moving frames when they come slower than about 45 a second. */
+  const eased = t => t * t * (3 - 2 * t);
+  /** Starts a fade from what is on screen, which may itself be halfway through one. */
+  function fadeOn() {
+    draw.keep(eased(faded));
+    faded = still.matches ? 1 : 0;
+    fadeLast = 0;
+  }
+  /** Draws moving frames smaller when they come slower than about 45 a second and a smaller
+   *  frame comes sooner. A screen that shows 30 frames a second is slow at every size: when no
+   *  size helps, the full size comes back and stays. */
   function pace(time) {
-    if (lastLive && time - lastLive < 100) {
-      slow = time - lastLive > 22 ? slow + 1 : Math.max(0, slow - 1);
-      if (slow > 5 && liveScale > 0.5) { liveScale = Math.max(0.5, liveScale - 0.125); slow = 0; }
-    }
+    const gap = time - lastLive;
     lastLive = time;
+    if (!pacing || !(gap > 0 && gap < 100)) return;
+    if (probe) {
+      probe.sum += gap;
+      if (--probe.left) return;
+      if (probe.sum / 6 < probe.gap * 0.85) probe = null;
+      else if (liveScale > 0.5) { liveScale -= 0.125; probe.left = 6; probe.sum = 0; }
+      else { liveScale = probe.was; probe = null; pacing = false; }
+      return;
+    }
+    usual = usual ? usual * 0.7 + gap * 0.3 : gap;
+    slow = gap > 22 ? slow + 1 : Math.max(0, slow - 1);
+    if (slow > 5 && liveScale > 0.5) {
+      probe = { was: liveScale, gap: usual, left: 6, sum: 0 };
+      liveScale -= 0.125; slow = 0;
+    }
   }
   function live() {
-    picture = R.adjust(recipe, settings, photos);
+    picture = R.adjust(recipe, settings, from);
     dirty = true;
     liveUntil = performance.now() + LIVE;
     request();
@@ -106,33 +136,33 @@
 
   /** Composes and shows the picture the settings name, fading from the one on screen. */
   async function show() {
-    const mine = ++turn;
-    const made = R.compose(photos, settings.seed, settings.family);
-    const adjusted = R.adjust(made, settings, photos);
-    try { await loadAll(adjusted); }
+    const mine = ++turn, list = photos;
+    const made = R.compose(list, settings.seed, settings.family, settings.album);
+    try { await loadAll(made, list); }
     catch (error) {
       if (mine === turn) say("a photograph didn't load. press the picture to try another.");
       return;
     }
     if (mine !== turn) return;
     const first = !picture;
-    recipe = made; picture = adjusted;
-    if (!first) { draw.keep(); fadeFrom = still.matches ? null : performance.now(); }
+    // Adjusted only now: colour, strength or a bend may have changed while the photographs loaded.
+    recipe = made; from = list; picture = R.adjust(made, settings, list);
+    if (!first) fadeOn();
     dirty = true; sharp = true;
     request();
-    remember(adjusted);
+    remember(made, list);
     label.textContent = R.describe(picture);
     address();
     document.body.setAttribute("data-ready", "");
     // The next picture's photographs, so a press answers at once.
-    const next = R.compose(photos, step(1), settings.family);
-    next.layers.forEach(layer => load(photos[layer.photo]).catch(() => {}));
+    const next = R.compose(list, step(1), settings.family, list.length);
+    next.layers.forEach(layer => load(list[layer.photo]).catch(() => {}));
   }
   /** The same picture with other settings, fading. */
   function look() {
     if (!recipe) return;
-    picture = R.adjust(recipe, settings, photos);
-    draw.keep(); fadeFrom = still.matches ? null : performance.now();
+    picture = R.adjust(recipe, settings, from);
+    fadeOn();
     dirty = true; sharp = true;
     request();
     label.textContent = R.describe(picture);
@@ -141,6 +171,8 @@
   function step(by) { return (settings.seed + by + R.MAX_SEED + 1) % (R.MAX_SEED + 1); }
   function another(by) {
     settings.seed = step(by);
+    // A new picture draws from the whole album as it is today, and its link says how large that is.
+    settings.album = photos.length;
     settings.bend = [0, 0, 0, 0];
     easing = null;
     say("");
@@ -174,6 +206,7 @@
   }
   stage.addEventListener("pointerdown", event => {
     if (event.button || press) return;
+    dragged = 0;
     press = { id: event.pointerId, x: event.clientX, y: event.clientY, at: point(event), moved: false };
     try { stage.setPointerCapture(event.pointerId); } catch (error) { /* already gone */ }
   });
@@ -190,13 +223,17 @@
   });
   function lift(event) {
     if (!press || event.pointerId !== press.id) return;
-    if (press.moved) { swallow = event.type === "pointerup"; address(); }
+    // A mouse sends a click right after a drag ends, and that click must not make a new
+    // picture. A finger sends none, so the click is ignored only for a moment.
+    if (press.moved) { dragged = event.type === "pointerup" ? performance.now() : 0; address(); }
     press = null;
   }
   stage.addEventListener("pointerup", lift);
   stage.addEventListener("pointercancel", lift);
   stage.addEventListener("click", () => {
-    if (swallow) { swallow = false; return; }
+    const after = performance.now() - dragged;
+    dragged = 0;
+    if (after < 350) return;
     another(1);
   });
   stage.addEventListener("keydown", event => {
@@ -266,7 +303,8 @@
     show();
   });
   UI.bindPanelFold(panel, $("fold"));
-  if (matchMedia("(max-width: 46rem)").matches) $("fold").click();
+  // A phone, upright or on its side, starts with the picture and a folded panel.
+  if (matchMedia("(max-width: 46rem), (max-height: 32rem)").matches) $("fold").click();
   $("previous").addEventListener("click", () => another(-1));
 
   function flash(button, text) {
@@ -278,7 +316,7 @@
   }
   $("save").addEventListener("click", () => {
     if (!picture) return;
-    const shot = draw.capture(picture, photos, LARGE);
+    const shot = draw.capture(picture, from, LARGE);
     dirty = true; request();
     const sheet = document.createElement("canvas");
     sheet.width = shot.width; sheet.height = shot.height;
@@ -303,9 +341,12 @@
 
   // ---- your own photographs ------------------------------------------------------------------
   async function read(file) {
-    let source;
-    if (window.createImageBitmap) source = await createImageBitmap(file);
-    else {
+    let source = null;
+    if (window.createImageBitmap) {
+      // Some browsers read more kinds of file through an image element, HEIC among them.
+      try { source = await createImageBitmap(file); } catch (error) { source = null; }
+    }
+    if (!source) {
       const url = URL.createObjectURL(file);
       source = new Image();
       source.src = url;
@@ -343,7 +384,7 @@
     if (!made.length) { say("none of those could be read as pictures here."); return; }
     leave();
     own = made; photos = own;
-    Object.assign(settings, { colour: "own", bend: [0, 0, 0, 0], seed: Math.floor(Math.random() * 100000) });
+    Object.assign(settings, { colour: "own", bend: [0, 0, 0, 0], seed: Math.floor(Math.random() * 100000), album: own.length });
     const missed = Math.min(chosen.length, MOST) - made.length, extra = chosen.length - MOST;
     say(missed > 0 ? made.length + " read; " + missed + " couldn't be." : extra > 0 ? "the first " + MOST + " are in use." : "");
     source();
@@ -362,13 +403,19 @@
   }
   $("choose").addEventListener("click", () => $("files").click());
   $("files").addEventListener("change", event => { use(event.target.files); event.target.value = ""; });
-  $("album").addEventListener("click", () => {
+  /** Back to the album, with the picture `wanted` names or the one the page opens on. */
+  function home(wanted) {
+    const held = document.activeElement === $("album");
     leave(); photos = ALBUM;
-    Object.assign(settings, { colour: "own", bend: [0, 0, 0, 0], seed: OPENERS[Math.floor(Math.random() * OPENERS.length)] });
+    Object.assign(settings, wanted || { family: settings.family, colour: "own", strength: settings.strength, bend: [0, 0, 0, 0], seed: OPENER, album: R.ALBUM_SIZE });
+    easing = null;
     say("");
     source();
+    // The button that was pressed is gone now, and the focus would go with it.
+    if (held) $("choose").focus();
     show();
-  });
+  }
+  $("album").addEventListener("click", () => home());
   const carries = event => event.dataTransfer && Array.from(event.dataTransfer.types || []).includes("Files");
   let over = 0;
   addEventListener("dragenter", event => { if (carries(event)) { over++; document.body.setAttribute("data-dropping", ""); } });
@@ -384,10 +431,12 @@
   // ---- the page ------------------------------------------------------------------------------
   addEventListener("resize", fit);
   addEventListener("hashchange", () => {
-    if (own.length) return;
     const wanted = R.parseAddress(location.hash, ALBUM);
     if (!wanted.hasSeed) return;
+    // A link names a picture from the album, so it ends a visit to one's own photographs.
+    if (own.length) { home(wanted); return; }
     Object.assign(settings, wanted);
+    easing = null;
     sync();
     show();
   });
@@ -395,7 +444,8 @@
   const canvas = $("picture");
   canvas.addEventListener("webglcontextlost", event => { event.preventDefault(); picture = null; });
   canvas.addEventListener("webglcontextrestored", () => {
-    draw.restart(); loading.clear(); recent.length = 0;
+    try { draw.restart(); } catch (error) { fallBack(); return; }
+    loading.clear(); recent.length = 0;
     fit();
     show();
   });

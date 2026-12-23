@@ -81,6 +81,12 @@
     line-height: 1.45;
   }
   .panel:not([data-folded]) .plate { border-bottom: 1px solid var(--line); }
+  /* what went wrong, outside the part that folds, so a phone shows it too */
+  .word { color: var(--muted); }
+  .word:empty { display: none; }
+  .panel[data-folded] .word { padding-top: 0; }
+  /* on this page the small headings are as readable as the rest of the panel */
+  .panel .group { opacity: 1; }
   .hint {
     margin: .2rem 0 .7rem;
     color: var(--muted);
@@ -125,7 +131,8 @@
   .choice label:hover span { color: var(--accent); }
   .choice input:checked + span {
     border-color: var(--accent);
-    color: var(--accent);
+    background: var(--accent);
+    color: #000;
   }
   .choice input:focus-visible + span {
     outline: 1px solid var(--accent);
@@ -188,6 +195,12 @@
     .choice span, .panel .acts button { min-height: 2rem; padding-inline: .6rem; }
     .panel-head button { min-height: 1.8rem; padding-inline: .7rem; }
   }
+  /* fingers get targets of at least 36 pixels */
+  @media (pointer: coarse) {
+    .choice span, .panel .acts button, .panel-head button { min-height: 36px; padding-inline: .6rem; }
+    .slip { display: flex; align-items: center; min-height: 36px; }
+    .ctrl input[type="range"] { height: 36px; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .stage canvas { transition: none; }
   }
@@ -199,7 +212,7 @@
   <button class="stage" id="stage" type="button" aria-label="make another picture" aria-describedby="label">
     <canvas id="picture" aria-hidden="true"></canvas>
   </button>
-  <img class="still" src="still.jpg" width="1600" height="1000" loading="lazy" alt="an abstract picture: a vortex made from two of alex markin's photographs">
+  <img class="still" src="still.jpg" width="1600" height="1000" loading="lazy" alt="an abstract picture in dark blue and white: a vortex made from three of alex markin's photographs">
 
   <a class="back slip" href="../">← trials</a>
 
@@ -210,6 +223,8 @@
       <button id="fold" type="button" aria-expanded="true" aria-controls="panelBody">hide</button>
     </div>
     <p class="plate" id="label" role="status">abstract pictures from photographs, to paint from.</p>
+    <p class="plate word" id="notice" role="status"></p>
+    <noscript><p class="plate word">meld draws with javascript, which is off in this browser. this picture was made earlier.</p></noscript>
     <div class="panel-body" id="panelBody">
       <p class="hint">press the picture for another. drag to bend it.</p>
 
@@ -244,7 +259,6 @@
         <button id="save" type="button">save png</button>
         <button id="link" type="button">copy link</button>
       </div>
-      <p class="hint" id="notice" role="status"></p>
     </div>
   </aside>
 
@@ -253,10 +267,10 @@
   <noscript><style>.stage, .panel-body, #reset, #fold { display: none; } .still { display: block !important; }</style></noscript>
 
   <script src="../_shared/trial-ui.js?v=20260804-1"></script>
-  <script src="photos.js?v=20261223-1"></script>
-  <script src="meld-recipe.js?v=20261223-1"></script>
-  <script src="meld-draw.js?v=20261223-1"></script>
-  <script src="meld.js?v=20261223-1"></script>
+  <script src="photos.js?v=20261223-2"></script>
+  <script src="meld-recipe.js?v=20261223-2"></script>
+  <script src="meld-draw.js?v=20261223-2"></script>
+  <script src="meld.js?v=20261223-2"></script>
   <script src="/privacy.js?v=20261111-1"></script>
 </body>
 </html>
