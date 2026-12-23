@@ -24,6 +24,13 @@
   const from = n("from") || 0, count = n("count") || 36, w = n("w") || 320, h = n("h") || 200, cols = n("cols") || 6;
   const seeds = q.get("seeds") ? q.get("seeds").split(",").map(Number) : Array.from({ length: count }, (_, i) => from + i);
   const R = MeldRecipe, photos = MELD_PHOTOS.map((p, i) => Object.assign(R.prepare(p), { key: p.file }));
+  if (q.get("lift") === "0") {
+    // The picture as the recipe gives it, without the opening and spreading of its values.
+    const gl = document.getElementById("draw").getContext("webgl2", { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "high-performance" });
+    const find = gl.getUniformLocation.bind(gl), set = gl.uniform2f.bind(gl), lifts = new Set();
+    gl.getUniformLocation = (program, name) => { const at = find(program, name); if (name === "uLift" && at) lifts.add(at); return at; };
+    gl.uniform2f = (at, x, y) => set(at, x, lifts.has(at) ? 0 : y);
+  }
   const draw = MeldDraw.create(document.getElementById("draw"));
   draw.resize(w, h);
   const sheet = document.getElementById("sheet"), pad = 4, label = 14;
