@@ -660,6 +660,25 @@ cursors through its public service. Its automatic stylesheet link is pinned loca
 as documented beside the vendor files. Keep connection state and public-data details
 visible on the experiment; no visitor text or uploaded images are accepted here.
 
+### meld (`/trials/meld/`)
+
+The picture fills the screen and is one button: a press makes another picture and a drag
+bends it. The chrome is the `← trials` link on a black slip and the shared panel, whose
+first line names the picture, for example `no. 3 · flow · fade, three inks`. Folded, the
+panel shows only that line. It starts folded at 46rem and below, and sits above the
+privacy button there.
+
+Controls are few and each changes the picture at once: family and colour as one-of-a-few
+choices (`.choice`, radio inputs drawn as bordered words or strips of four colours),
+strength as a `TrialUI` range, and plain buttons for the visitor's own photographs,
+previous, save and copy link. Colour strips show colours taken from the photographs, so
+they are the only place where picture colours enter the chrome. Text on the page says what
+a control does or what happened, and nothing explains the picture.
+
+A new picture fades in over 260 ms, or appears at once with reduced motion. Without WebGL2
+or JavaScript the page shows `still.jpg` and one line that says so. `trials/meld/README.md`
+covers the generator, the drawing and the address.
+
 ## shared behaviour (`site.js`)
 
 Standard page behaviour lives in `site.js`: the public GitHub `.ago` annotations (activity and stars),
