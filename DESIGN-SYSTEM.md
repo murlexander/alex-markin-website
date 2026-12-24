@@ -249,10 +249,15 @@ says how the mix misses, and only when it does: `close, but the mix is a little 
 An out-of-reach answer keeps the target's hue and gives way on lightness: a saturated orange gets yellow and
 red, never an ochre of the right value.
 
-The `tubes` section is a grid of checkbox labels, each 44px tall. The square is the checkbox: filled with
-the tube's colour when you own it, hollow and muted when you don't. A chip shows the paint thinned with
-white to its most vivid point, so the dark blues and magenta can be told apart. The choice is kept in
-`localStorage` (key `paint-tubes`).
+The `tubes` section lists Amsterdam Standard Series tubes in the order of their numbers. One muted line
+names the range, then three buttons switch on a boxed set (`set of 6`, `set of 12`, `set of 24`); the one
+that matches the tubes switched on is outlined in `--ink`. The page starts with the set of 12. Below is a
+grid of checkbox labels, each at least 44px tall and two to a row on a phone. The square is the checkbox:
+filled with the tube's colour when you own it, hollow and muted when you don't. The number printed on the
+tube comes next in mono `--faint`, in a column of its own so a tube is found by scanning down the numbers,
+then the name. A chip shows the paint thinned with white to its most vivid point, so the dark blues and
+violets can be told apart. A recipe row carries the same chip, number and name. The choice is kept in
+`localStorage` (key `paint-tubes`, the tube numbers).
 
 The page states one limit, once, under the tubes: the mix shows dry paint and wet acrylic looks lighter.
 The privacy button is not fixed on this page. As on the coffee page it ends the page (`.paint-page
