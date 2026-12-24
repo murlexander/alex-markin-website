@@ -22,10 +22,16 @@
     return raw.map(value => value * WHITE[axis] / sum);
   });
 
-  // Reflectance of an opaque layer from absorption K and scattering S.
+  // Reflectance inside an opaque layer from absorption K and scattering S.
   const reflectance = (k, s) => { const q = k / s; return 1 + q - Math.sqrt(q * q + 2 * q); };
-  // The same relation read backwards: K/S from a measured reflectance.
+  // The same relation read backwards: K/S from a reflectance inside the layer.
   const ratio = r => (1 - r) * (1 - r) / (2 * r);
+  /* Saunderson's correction for the paint's surface. K1 of the light bounces off the top without meeting
+     pigment, and K2 of the light on its way out is turned back in. Without it the few percent every dark
+     paint reflects are counted as pigment. The constants are Okumura's (2005) for Golden acrylics. */
+  const K1 = 0.03, K2 = 0.6;
+  const surface = (r, k1 = K1, k2 = K2) => k1 + (1 - k1) * (1 - k2) * r / (1 - k2 * r);
+  const interior = (r, k1 = K1, k2 = K2) => (r - k1) / ((1 - k1) * (1 - k2) + k2 * (r - k1));
 
   // tubes: [{k, s}], parts: amounts of each. Returns the mixture's XYZ under D65.
   function mixXyz(tubes, parts) {
@@ -33,7 +39,7 @@
     for (let i = 0; i < BANDS; i++) {
       let k = 0, s = 0;
       for (let t = 0; t < tubes.length; t++) { k += parts[t] * tubes[t].k[i]; s += parts[t] * tubes[t].s[i]; }
-      const r = reflectance(k, s);
+      const r = surface(reflectance(k, s));
       x += r * weights[0][i]; y += r * weights[1][i]; z += r * weights[2][i];
     }
     return [x, y, z];
@@ -67,7 +73,8 @@
   const xyzToSrgb = xyz => xyzToLinear(xyz).map(v => Math.round(255 * encode(Math.min(1, Math.max(0, v)))));
 
   // CIEDE2000 colour difference. About 1 is the smallest step most people can see side by side.
-  function deltaE(a, b) {
+  // kl above 1 counts a difference in lightness for less, as the formula's 2:1:1 form does.
+  function deltaE(a, b, kl = 1) {
     const rad = Math.PI / 180;
     const c1 = Math.hypot(a[1], a[2]), c2 = Math.hypot(b[1], b[2]);
     const cm = (c1 + c2) / 2;
@@ -89,7 +96,7 @@
     const sc = 1 + 0.045 * cpm, sh = 1 + 0.015 * cpm * t;
     const rc = 2 * Math.sqrt(Math.pow(cpm, 7) / (Math.pow(cpm, 7) + 6103515625));
     const rt = -Math.sin(2 * 30 * Math.exp(-Math.pow((hm - 275) / 25, 2)) * rad) * rc;
-    return Math.sqrt(Math.pow(dL / sl, 2) + Math.pow(dC / sc, 2) + Math.pow(dH / sh, 2) + rt * (dC / sc) * (dH / sh));
+    return Math.sqrt(Math.pow(dL / (kl * sl), 2) + Math.pow(dC / sc, 2) + Math.pow(dH / sh, 2) + rt * (dC / sc) * (dH / sh));
   }
 
   /* Recipes. A recipe is whole parts of at most four tubes, where a part is an amount of paint as
@@ -100,14 +107,32 @@
   const TOUCH = 0.25;
   const PART_COST = 0.1;  // CIEDE2000 units a recipe may give up for each part it saves,
   const TUBE_COST = 0.5;  // and for each tube it leaves out: the simpler recipe wins when the loss is hard to see
-  const CLOSE = 2;        // a mix this near its target is reported as a match
+  const CLOSE = 2;        // a mix this near its target is reported as a match,
+  const NEAR = 5;         // and one further than this as a different colour
+  /* When no mix comes near, the solver looks again with lightness counted at half weight. The plain formula
+     forgives a loss of strength in a vivid colour more easily than a step in lightness, so it answers a
+     saturated orange with ochre of the right value. A painter reaches for yellow and red: the second
+     search keeps the hue and as much strength as the tubes have, and gives way on lightness. */
+  const LIGHTNESS = 2;
 
   const gcd = (a, b) => b ? gcd(b, a % b) : a;
 
   // target: Lab. tubes: [{k, s, ...}]. Returns {parts: [{tube, parts}], lab, rgb, error}, or null without tubes.
   function solve(target, tubes) {
     if (!tubes.length) return null;
-    const error = (set, weights) => deltaE(xyzToLab(mixXyz(set, weights)), target);
+    let chosen = search(target, tubes, 1);
+    if (deltaE(chosen.lab, target) > NEAR) chosen = search(target, tubes, LIGHTNESS);
+    return {
+      parts: chosen.set.map((tube, i) => ({tube, parts: chosen.parts[i]})).sort((a, b) => b.parts - a.parts),
+      lab: chosen.lab,
+      rgb: xyzToSrgb(chosen.xyz),
+      error: deltaE(chosen.lab, target),
+    };
+  }
+
+  // The recipe that costs least, with a lightness difference divided by kl.
+  function search(target, tubes, kl) {
+    const error = (set, weights) => deltaE(xyzToLab(mixXyz(set, weights)), target, kl);
 
     // Best continuous proportions for one set of tubes: the first weight stays 1, the rest move in log steps.
     function proportions(set, weights) {
@@ -162,17 +187,11 @@
         tried.add(key);
         const xyz = mixXyz(set, parts);
         const lab = xyzToLab(xyz);
-        recipes.push({set, parts, xyz, lab, error: deltaE(lab, target), total: parts.reduce((a, b) => a + b, 0)});
+        recipes.push({set, parts, xyz, lab, error: deltaE(lab, target, kl), total: parts.reduce((a, b) => a + b, 0)});
       }
     }
     const cost = recipe => recipe.error + PART_COST * recipe.total + TUBE_COST * recipe.set.length;
-    const chosen = recipes.reduce((a, b) => cost(b) < cost(a) ? b : a);
-    return {
-      parts: chosen.set.map((tube, i) => ({tube, parts: chosen.parts[i]})).sort((a, b) => b.parts - a.parts),
-      lab: chosen.lab,
-      rgb: xyzToSrgb(chosen.xyz),
-      error: chosen.error,
-    };
+    return recipes.reduce((a, b) => cost(b) < cost(a) ? b : a);
   }
 
   /* How a mix misses its target, in a painter's words. level is 'close' (hard to tell apart),
@@ -198,8 +217,8 @@
       [Math.abs(radial), radial > 0 ? 'more vivid' : 'duller'],
       [Math.hypot(ta, tb), hue],
     ].filter(([size]) => size >= 2).sort((a, b) => b[0] - a[0]);
-    return {level: distance <= CLOSE ? 'close' : distance <= 5 ? 'near' : 'far', words: shifts.slice(0, 2).map(([, word]) => word)};
+    return {level: distance <= CLOSE ? 'close' : distance <= NEAR ? 'near' : 'far', words: shifts.slice(0, 2).map(([, word]) => word)};
   }
 
-  return {BANDS, TOUCH, reflectance, ratio, mixXyz, spectrumXyz, xyzToLab, srgbToLab, xyzToSrgb, deltaE, solve, describe};
+  return {BANDS, TOUCH, reflectance, ratio, surface, interior, mixXyz, spectrumXyz, xyzToLab, srgbToLab, xyzToSrgb, deltaE, solve, describe};
 });

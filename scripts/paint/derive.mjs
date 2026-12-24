@@ -5,25 +5,47 @@ import {createRequire} from 'node:module';
 
 const require = createRequire(import.meta.url);
 export const PaintMix = require('../../paint-mix.js');
-const {ratio, mixXyz, spectrumXyz, xyzToLab, deltaE} = PaintMix;
+const {ratio, reflectance, surface, interior, mixXyz, spectrumXyz, xyzToLab, deltaE} = PaintMix;
 const data = name => new URL('./data/' + name, import.meta.url);
 export const BANDS = Array.from({length: 31}, (_, i) => 400 + 10 * i);
 
 export const lchToLab = ([, l, c, h]) => [l, c * Math.cos(h * Math.PI / 180), c * Math.sin(h * Math.PI / 180)];
 export const mixLab = (tubes, parts) => xyzToLab(mixXyz(tubes, parts));
-/* A tube at a given strength. Its scattering is capped at titanium white's, the strongest scatterer there is.
-   Where a paint reflects nearly everything, the masstone and tint barely differ and the derived scattering
-   runs far above white's; the cap keeps the masstone's K/S and stops yellows and reds from lightening blues. */
-const scaled = (tube, factor) => {
-  const s = tube.s.map(v => Math.min(1, v * factor));
-  return {k: s.map((v, i) => v * tube.k[i] / tube.s[i]), s};
-};
+// A tube at a given strength: more or less pigment for the same white. The masstone does not change.
+const scaled = (tube, factor) => ({k: tube.k.map(v => v * factor), s: tube.s.map(v => v * factor)});
 
-// A paint's K and S from its masstone and one tint with a white whose S is 1 by definition.
-// share is the paint's part of the tint. Both inputs are K/S curves of opaque samples.
-function fromMasstoneAndTint(masstone, tint, share, white) {
-  const s = BANDS.map((_, i) => Math.max(1e-4, (1 - share) * (tint[i] - white.k[i]) / (share * (masstone[i] - tint[i]))));
-  return {k: s.map((v, i) => v * masstone[i]), s};
+/* Every instrument sees some light bounce off the paint's surface, so no reading goes below a floor.
+   The surface share for a set of readings is taken as nine tenths of its lowest one (Okumura starts from
+   the lowest reading for the same reason: more would make the darkest paint reflect less than nothing).
+   The share turned back inside the paint is Okumura's 0.6. */
+const surfaceOf = lowest => [0.9 * lowest, 0.6];
+// K/S inside the layer from a measured reflectance.
+const inside = (r, [k1, k2]) => ratio(Math.max(1e-4, interior(r, k1, k2)));
+
+/* A paint's K and S from its masstone and one tint with a white whose S is 1 by definition.
+   All three inputs are measured reflectances of opaque samples; share is the paint's part of the tint.
+   The two samples only fix the scattering where they tell three things apart: the tint from the white by
+   more than BRIGHT of reflectance, and the masstone from the tint by more than DARK. Where a paint reflects
+   nearly everything, or the tint is as dark as the masstone, the ratio that gives S is noise over noise and
+   comes out too high. There S is carried over from the nearest wavelengths where it is known, and K is taken
+   from the sample that still says something: the masstone in the bright bands, the tint in the dark ones. */
+const BRIGHT = 0.1, DARK = 0.03;
+function fromMasstoneAndTint(masstone, tint, share, white, constants) {
+  const am = masstone.map(r => inside(r, constants)), ax = tint.map(r => inside(r, constants)), kw = white.map(r => inside(r, constants));
+  const bright = BANDS.map((_, i) => white[i] - tint[i] <= BRIGHT);
+  const told = BANDS.map((_, i) => !bright[i] && tint[i] - masstone[i] > DARK && am[i] > ax[i] && ax[i] > kw[i]);
+  const raw = BANDS.map((_, i) => (1 - share) * (ax[i] - kw[i]) / (share * (am[i] - ax[i])));
+  const known = BANDS.map((_, i) => i).filter(i => told[i]);
+  if (!known.length) throw new Error('no band tells this paint\'s scattering');
+  const s = BANDS.map((_, i) => {
+    if (told[i]) return raw[i];
+    const before = known.filter(j => j < i).pop(), after = known.find(j => j > i);
+    if (before === undefined) return raw[after];
+    if (after === undefined) return raw[before];
+    return Math.exp(Math.log(raw[before]) + (Math.log(raw[after]) - Math.log(raw[before])) * (i - before) / (after - before));
+  });
+  const k = s.map((v, i) => Math.max(1e-6, told[i] || bright[i] ? am[i] * v : (ax[i] * (share * v + 1 - share) - (1 - share) * kw[i]) / share));
+  return {k, s};
 }
 
 /* Kimera Kolors acrylics, measured by Michał Iwanicki (github.com/miciwan/PaintMixing, MIT).
@@ -45,11 +67,13 @@ function kimeraSpectra(file) {
 
 export function kimeraPaints() {
   const masstones = Object.fromEntries(kimeraSpectra('kimera-masstone.json').map(({name, bands}) => [name, bands]));
-  const paints = {white: {k: masstones.white.map(ratio), s: BANDS.map(() => 1)}};
-  for (const {bands, components} of kimeraSpectra('kimera-tints.json')) {
+  const tints = kimeraSpectra('kimera-tints.json');
+  const constants = surfaceOf(Math.min(...Object.values(masstones).flat(), ...tints.flatMap(tint => tint.bands)));
+  const paints = {white: {k: masstones.white.map(r => inside(r, constants)), s: BANDS.map(() => 1)}};
+  for (const {bands, components} of tints) {
     const name = Object.keys(components).find(key => key !== 'white');
     const share = components[name] / (components[name] + components.white);
-    paints[name] = fromMasstoneAndTint(masstones[name].map(ratio), bands.map(ratio), share, paints.white);
+    paints[name] = fromMasstoneAndTint(masstones[name], bands, share, masstones.white, constants);
   }
   return paints;
 }
@@ -60,7 +84,7 @@ export function revigo() {
   const spectra = {};
   for (const line of fs.readFileSync(data('revigo-spectra.txt'), 'utf8').trim().split('\n').slice(1)) {
     const [name, ...values] = line.split('\t');
-    spectra[name] = values.map(value => Number(value) / 100);
+    spectra[name] = values.slice(0, BANDS.length).map(value => Number(value) / 100);
   }
   const recipes = {};
   for (const line of fs.readFileSync(data('revigo-mixtures.txt'), 'utf8').trim().split('\n')) {
@@ -68,22 +92,48 @@ export function revigo() {
     const [names, amounts] = recipe.split('|');
     recipes[id] = Object.fromEntries(names.split('-').map((name, i) => [name, Number(amounts.split('-')[i]) / 100]));
   }
-  // Reflectance of a layer too thick to see through, from one layer over two known backgrounds.
+  const constants = surfaceOf(Math.min(...Object.values(spectra).flat().filter(value => value > 0)));
+  const within = r => Math.max(1e-4, interior(r, ...constants));
+  // Reflectance of a layer too thick to see through, from one layer over two known backgrounds,
+  // worked inside the paint and brought back out through its surface.
   const opaque = id => BANDS.map((_, i) => {
-    const overBlack = spectra[id + '_ob'][i], black = spectra[id + '_b'][i];
-    const overWhite = spectra[id + '_ow'][i], white = spectra[id + '_w'][i];
-    if (overWhite - overBlack < 0.004) return (overBlack + overWhite) / 2; // already opaque
-    const a = ((1 + overBlack * black) / (overBlack - black) - (1 + overWhite * white) / (overWhite - white)) /
-      ((overBlack + black) / (overBlack - black) - (overWhite + white) / (overWhite - white));
-    return a > 1 ? a - Math.sqrt(a * a - 1) : (overBlack + overWhite) / 2; // noise can push a just under 1
+    const overBlack = within(spectra[id + '_ob'][i]), black = within(spectra[id + '_b'][i]);
+    const overWhite = within(spectra[id + '_ow'][i]), white = within(spectra[id + '_w'][i]);
+    let inner = (overBlack + overWhite) / 2; // already opaque
+    if (overWhite - overBlack >= 0.004) {
+      const a = ((1 + overBlack * black) / (overBlack - black) - (1 + overWhite * white) / (overWhite - white)) /
+        ((overBlack + black) / (overBlack - black) - (overWhite + white) / (overWhite - white));
+      if (a > 1) inner = a - Math.sqrt(a * a - 1); // noise can push a just under 1
+    }
+    return surface(inner, ...constants);
   });
-  const white = {k: opaque('07A').map(ratio), s: BANDS.map(() => 1)};
+  const whiteCurve = opaque('07A');
+  const white = {k: whiteCurve.map(r => inside(r, constants)), s: BANDS.map(() => 1)};
   // Masstone A and the roughly 10 % tint B characterise a pigment; the roughly 50 % tint C is not used.
   const pigment = series => {
     const name = Object.keys(recipes[series + 'A'])[0];
-    return {name, ...fromMasstoneAndTint(opaque(series + 'A').map(ratio), opaque(series + 'B').map(ratio), recipes[series + 'B'][name], white)};
+    return {name, ...fromMasstoneAndTint(opaque(series + 'A'), opaque(series + 'B'), recipes[series + 'B'][name], whiteCurve, constants)};
   };
-  return {recipes, opaque, white, pigment};
+  // Colour of a mixture as this instrument would read it.
+  const lab = (tubes, parts) => xyzToLab(spectrumXyz(BANDS.map((_, i) => {
+    let k = 0, s = 0;
+    tubes.forEach((tube, t) => { k += parts[t] * tube.k[i]; s += parts[t] * tube.s[i]; });
+    return surface(reflectance(k, s), ...constants);
+  })));
+  /* Bone black has no masstone in the set. Two of its tints with zinc white give two equations per band,
+     c K - c a S = (1 - c)(a - Kw), for its K and S; a is the tint's K/S and c the black's share. */
+  const black = (first = '07D', second = '07F') => {
+    const tints = [first, second].map(id => ({a: opaque(id).map(r => inside(r, constants)), c: recipes[id].BoneBlack}));
+    const k = [], s = [];
+    BANDS.forEach((_, i) => {
+      const [p, q] = tints.map(({a, c}) => [c, -c * a[i], (1 - c) * (a[i] - white.k[i])]);
+      const det = p[0] * q[1] - p[1] * q[0];
+      s.push(Math.max(1e-4, (p[0] * q[2] - p[2] * q[0]) / det));
+      k.push(Math.max(1e-6, (p[2] * q[1] - p[1] * q[2]) / det));
+    });
+    return {name: 'BoneBlack', k, s};
+  };
+  return {recipes, opaque, white, pigment, black, lab};
 }
 
 // How far the model lands from each measured step of a published tint ladder.
@@ -95,9 +145,12 @@ export function ladder(tube, white, rows) {
   });
 }
 
-// One number per tube: how concentrated it is next to the white, set from a single ladder step.
+/* One number per tube: how concentrated it is next to the white, set from a single ladder step.
+   Depth is how far a tint sits from white. Matching it sets how much pigment the tube holds without
+   letting a difference in hue between the measured paint and the published one pull the strength. */
 function strength(tube, white, row) {
-  const error = exponent => ladder(scaled(tube, 2 ** exponent), white, [row])[0].error;
+  const depth = lab => Math.hypot(100 - lab[0], lab[1], lab[2]);
+  const error = exponent => Math.abs(depth(ladder(scaled(tube, 2 ** exponent), white, [row])[0].lab) - depth(lchToLab(row)));
   let best = 0;
   for (let step = 1; step > 1e-4; step /= 2) {
     for (const candidate of [best - step, best + step]) if (error(candidate) < error(best)) best = candidate;
@@ -139,6 +192,8 @@ export const TUBES = [
   {id: 'deep-yellow', name: 'deep yellow', pigment: 'PY83', measured: 'warm yellow', golden: 'Diarylide Yellow'},
   {id: 'ochre', name: 'yellow ochre', pigment: 'PY42', measured: 'yellow oxide', golden: 'Yellow Ochre', on: true},
   {id: 'red', name: 'naphthol red', pigment: 'PR170', measured: 'red', golden: 'Naphthol Red Medium', on: true},
+  // Not on the page: Okumura's measured mixtures use this red. The curve is the naphthol's, the strength Pyrrole Red's.
+  {id: 'pyrrole-red', name: 'pyrrole red', pigment: 'PR254', measured: 'red', golden: 'Pyrrole Red', test: true},
   {id: 'red-oxide', name: 'red oxide', pigment: 'PR101', measured: 'red oxide', golden: 'Red Oxide'},
   {id: 'magenta', name: 'magenta', pigment: 'PR122', measured: 'magenta', golden: 'Quinacridone Magenta', on: true},
   {id: 'purple', name: 'dioxazine purple', pigment: 'PV23', measured: 'violet', golden: 'Dioxazine Purple'},
@@ -153,12 +208,14 @@ export const TUBES = [
 // The ladder step that sets a tube's strength; every other step is left for the tests.
 export const STRENGTH_STEP = 40;
 export const published = JSON.parse(fs.readFileSync(data('okumura-2005-tints.json'), 'utf8')).paints;
+export const mixtures = JSON.parse(fs.readFileSync(data('okumura-2005-mixtures.json'), 'utf8')).mixtures;
 
-export function buildTubes() {
+// The tubes for the page; with everything set, the test-only paints as well.
+export function buildTubes({everything = false} = {}) {
   const kimera = kimeraPaints();
   const white = kimera.white;
   const round = values => values.map(value => Number(value.toPrecision(4)));
-  return TUBES.map(spec => {
+  return TUBES.filter(spec => everything || !spec.test).map(spec => {
     const rows = published[spec.golden];
     let tube;
     if (spec.id === 'white') tube = white;

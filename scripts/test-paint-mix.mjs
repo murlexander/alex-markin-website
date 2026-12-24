@@ -4,15 +4,20 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createRequire} from 'node:module';
-import {PaintMix, TUBES, STRENGTH_STEP, published, ladder, revigo, mixLab} from './paint/derive.mjs';
+import {PaintMix, TUBES, STRENGTH_STEP, published, mixtures, buildTubes, ladder, revigo, mixLab} from './paint/derive.mjs';
 import {source} from './paint/build-tubes.mjs';
 
 const require = createRequire(import.meta.url);
 const tubes = require('../paint-tubes.js');
 const tube = id => tubes.find(item => item.id === id);
+// The page's tubes plus the paints that exist only to check the model against measurements.
+const everything = buildTubes({everything: true});
+const any = id => everything.find(item => item.id === id);
 const {deltaE, solve, srgbToLab, xyzToSrgb, mixXyz, describe, TOUCH} = PaintMix;
 const report = (...lines) => { if (process.env.PAINT_REPORT) console.log(lines.join('\n')); };
 const mean = values => values.reduce((a, b) => a + b, 0) / values.length;
+const median = values => { const sorted = values.slice().sort((a, b) => a - b), half = sorted.length >> 1; return sorted.length % 2 ? sorted[half] : (sorted[half - 1] + sorted[half]) / 2; };
+const summary = values => `n ${values.length}, mean ${mean(values).toFixed(2)}, worst ${Math.max(...values).toFixed(2)}`;
 const hue = lab => (Math.atan2(lab[2], lab[1]) * 180 / Math.PI + 360) % 360;
 const chroma = lab => Math.hypot(lab[1], lab[2]);
 
@@ -35,18 +40,17 @@ test('CIEDE2000 matches the published test pairs (Sharma, Wu, Dalal 2005)', () =
 /* Golden Matte Fluid Acrylics tinted with titanium white (Okumura 2005, Table A-IIb): another brand of the
    same pigments. One step of each ladder set the tube's strength; the other steps are held out here. */
 test('tints with white land near the published Golden tints', () => {
-  const white = tube('white');
+  const white = any('white');
   const lines = [], tints = [], masstones = [];
   for (const spec of TUBES.filter(item => item.golden && !item.blend)) {
-    const steps = ladder(tube(spec.id), white, published[spec.golden]).filter(step => Math.round(step.percent / 10) * 10 !== STRENGTH_STEP);
+    const steps = ladder(any(spec.id), white, published[spec.golden]).filter(step => Math.round(step.percent / 10) * 10 !== STRENGTH_STEP);
     for (const step of steps) (step.percent === 100 ? masstones : tints).push(step.error);
     lines.push(`  ${spec.name.padEnd(17)} ${steps.map(step => `${step.percent.toFixed(0)}%: ${step.error.toFixed(1)}`).join('  ')}`);
   }
   report('held-out Golden tint steps, CIEDE2000:', ...lines,
-    `  tints: n ${tints.length}, mean ${mean(tints).toFixed(2)}, worst ${Math.max(...tints).toFixed(2)}`,
-    `  masstones: n ${masstones.length}, mean ${mean(masstones).toFixed(2)}, worst ${Math.max(...masstones).toFixed(2)}`);
-  assert.ok(mean(tints) < 3.5 && Math.max(...tints) < 6, 'tints');
-  assert.ok(mean(masstones) < 5 && Math.max(...masstones) < 12, 'masstones');
+    `  tints: ${summary(tints)}`, `  masstones: ${summary(masstones)}`);
+  assert.ok(mean(tints) < 3 && Math.max(...tints) < 6, 'tints');
+  assert.ok(mean(masstones) < 4.5 && Math.max(...masstones) < 12, 'masstones');
 });
 
 test('the blended earth colours follow their published ladders', () => {
@@ -56,27 +60,85 @@ test('the blended earth colours follow their published ladders', () => {
     all.push(...steps.map(step => step.error));
     lines.push(`  ${spec.name.padEnd(17)} ${steps.map(step => `${step.percent.toFixed(0)}%: ${step.error.toFixed(1)}`).join('  ')}`);
   }
-  report('earth blends against the ladders they were fitted to, CIEDE2000:', ...lines, `  mean ${mean(all).toFixed(2)}, worst ${Math.max(...all).toFixed(2)}`);
-  assert.ok(mean(all) < 3 && Math.max(...all) < 6);
+  report('earth blends against the ladders they were fitted to, CIEDE2000:', ...lines, `  ${summary(all)}`);
+  assert.ok(mean(all) < 1.5 && Math.max(...all) < 2.5);
+});
+
+/* Golden Hansa Yellow Opaque, Pyrrole Red and Ultramarine Blue mixed two at a time, with and without white,
+   and measured (Okumura 2005, Table A-IV and Figure 27). Nothing here was used to fit a curve. The yellow and
+   the blue are the page's tubes; the red is the naphthol's curve at Pyrrole Red's strength. */
+test('two colours mixed without white land near the measured mixtures', () => {
+  const set = ['white', 'lemon', 'ultramarine', 'pyrrole-red'].map(any);
+  const groups = {}, lines = [];
+  // How much of the red's own strength a mix keeps, in the model and in Golden's measured masstone.
+  const modelRed = chroma(mixLab([any('pyrrole-red')], [1])), measuredRed = published['Pyrrole Red'].at(-1)[2];
+  for (const [white, yellow, blue, red, measured] of mixtures) {
+    const lab = mixLab(set, [white, yellow, blue, red]);
+    const pair = yellow && red ? 'yellow + red' : yellow && blue ? 'blue + yellow' : 'red + blue';
+    const error = deltaE(lab, measured);
+    (groups[white ? 'with white' : pair] ||= []).push(error);
+    if (!white) lines.push(`  ${pair.padEnd(14)} ${[yellow, blue, red].filter(Boolean).map(Math.round).join(':').padEnd(6)} measured ${measured.join(' ').padEnd(17)} model ${lab.map(value => value.toFixed(1)).join(' ').padEnd(17)} ${error.toFixed(1)}`);
+    // The complaint this guards against: red and yellow losing strength when mixed, which the real paints do not.
+    if (!white && yellow && red) assert.ok(chroma(lab) / modelRed > chroma(measured) / measuredRed - 0.05,
+      `yellow + red keeps ${(chroma(lab) / modelRed).toFixed(2)} of the red's chroma, measured ${(chroma(measured) / measuredRed).toFixed(2)}`);
+  }
+  const none = ['yellow + red', 'blue + yellow', 'red + blue'].flatMap(pair => groups[pair]);
+  report('Okumura mixtures of two Golden paints, CIEDE2000:', ...lines,
+    ...Object.entries(groups).map(([name, errors]) => `  ${name}: ${summary(errors)}`), `  all without white: ${summary(none)}`);
+  assert.ok(mean(groups['yellow + red']) < 3.5 && Math.max(...groups['yellow + red']) < 4, 'yellow + red');
+  assert.ok(mean(groups['blue + yellow']) < 7.5 && Math.max(...groups['blue + yellow']) < 8, 'blue + yellow');
+  assert.ok(mean(groups['red + blue']) < 5.5 && Math.max(...groups['red + blue']) < 6.5, 'red + blue');
+  assert.ok(mean(groups['with white']) < 3 && Math.max(...groups['with white']) < 5, 'with white');
+});
+
+test('red and yellow make an orange as strong as the red', () => {
+  const red = chroma(mixLab([tube('red')], [1]));
+  for (const yellow of ['lemon', 'deep-yellow']) for (const parts of [[16, 1], [4, 1], [1, 1], [1, 4]]) {
+    const lab = mixLab([tube(yellow), tube('red')], parts);
+    assert.ok(chroma(lab) > 0.9 * red, `${yellow} ${parts.join(':')}: chroma ${chroma(lab).toFixed(0)} against the red's ${red.toFixed(0)}`);
+  }
+  // More yellow turns the mix steadily from red through orange.
+  const hues = [[1, 4], [1, 1], [4, 1], [16, 1]].map(parts => hue(mixLab([tube('lemon'), tube('red')], parts)));
+  assert.ok(hues.every((value, i) => i === 0 || value > hues[i - 1]) && hues[0] > 20 && hues.at(-1) < 80, hues.map(value => value.toFixed(0)).join());
 });
 
 /* Revigo oil paints (Geldof et al. 2018): each pigment is characterised from its masstone and a 10 % tint,
    then the model predicts the 50 % tint, which was measured but not used. */
+const REVIGO = ['01', '02', '03', '04', '05', '06', '09', '10', '11', '12', '13', '14']; // the series with a masstone and a tint
 test('the mixing law predicts held-out measured mixtures', () => {
-  const {recipes, opaque, white, pigment} = revigo();
+  const {recipes, opaque, white, pigment, lab} = revigo();
   const errors = [], lines = [];
-  for (const series of ['01', '02', '03', '04', '05', '06', '09', '10', '11', '12', '13', '14']) {
+  for (const series of REVIGO) {
     const paint = pigment(series);
     const share = recipes[series + 'C'][paint.name];
-    const error = deltaE(mixLab([paint, white], [share, 1 - share]), PaintMix.xyzToLab(PaintMix.spectrumXyz(opaque(series + 'C'))));
+    const error = deltaE(lab([paint, white], [share, 1 - share]), PaintMix.xyzToLab(PaintMix.spectrumXyz(opaque(series + 'C'))));
     errors.push(error);
     lines.push(`  ${paint.name.padEnd(17)} ${error.toFixed(1)}`);
   }
-  const sorted = errors.slice().sort((a, b) => a - b);
-  const median = (sorted[5] + sorted[6]) / 2;
-  report('Revigo held-out 50 % tints, CIEDE2000:', ...lines, `  median ${median.toFixed(2)}, mean ${mean(errors).toFixed(2)}, worst ${sorted.at(-1).toFixed(2)}`);
+  report('Revigo held-out 50 % tints, CIEDE2000:', ...lines, `  median ${median(errors).toFixed(2)}, ${summary(errors)}`);
   // The two worst are a translucent lake and Prussian blue, whose masstones are close to black.
-  assert.ok(median < 3 && mean(errors) < 4.5 && sorted.at(-1) < 12);
+  assert.ok(median(errors) < 3 && mean(errors) < 4 && Math.max(...errors) < 12.5);
+});
+
+/* The same set has each pigment mixed with bone black and no white. Bone black has no masstone there, so its
+   curves come from two of its tints with white; the third tint and every pigment mixture are held out. */
+test('the mixing law predicts held-out mixtures without white', () => {
+  const {recipes, opaque, white, pigment, black, lab} = revigo();
+  const measured = id => PaintMix.xyzToLab(PaintMix.spectrumXyz(opaque(id)));
+  const bone = black();
+  const third = deltaE(lab([bone, white], [recipes['07E'].BoneBlack, recipes['07E'].ZincWhite]), measured('07E'));
+  const errors = [], lines = [];
+  for (const [id, recipe] of Object.entries(recipes)) {
+    if (!recipe.BoneBlack || recipe.ZincWhite || !REVIGO.includes(id.slice(0, 2)) || id === '12E') continue; // 12E has no spectra
+    const paint = pigment(id.slice(0, 2));
+    const error = deltaE(lab([paint, bone], [recipe[paint.name], recipe.BoneBlack]), measured(id));
+    errors.push(error);
+    lines.push(`  ${id} ${paint.name.padEnd(17)} ${error.toFixed(1)}`);
+  }
+  report('Revigo pigments with bone black, no white, CIEDE2000:', ...lines, `  bone black's third tint ${third.toFixed(2)}`, `  median ${median(errors).toFixed(2)}, ${summary(errors)}`);
+  assert.ok(third < 1.5, 'bone black');
+  assert.equal(errors.length, 17);
+  assert.ok(median(errors) < 4 && mean(errors) < 4.5 && Math.max(...errors) < 13);
 });
 
 test('blue and yellow make green, which averaging RGB does not', () => {
@@ -141,6 +203,12 @@ test('colours the tubes cannot reach are reported as such', () => {
   const turned = (hue, by) => describe(at(hue), at(hue + by)).words;
   assert.deepEqual([turned(45, -8), turned(45, 8), turned(120, 8), turned(200, 8), turned(300, 8), turned(300, -8)],
     [['redder'], ['yellower'], ['greener'], ['bluer'], ['redder'], ['bluer']]);
+  // Out of reach, the answer keeps the hue: a saturated red-orange is yellow and red, not ochre of the right value.
+  const orange = srgbToLab([190, 62, 28]);
+  const nearest = solve(orange, starter);
+  assert.deepEqual(nearest.parts.map(part => part.tube.id).sort(), ['lemon', 'red']);
+  assert.ok(Math.abs(hue(nearest.lab) - hue(orange)) < 6 && chroma(nearest.lab) > 50, `hue ${hue(nearest.lab).toFixed(0)} vs ${hue(orange).toFixed(0)}, chroma ${chroma(nearest.lab).toFixed(0)}`);
+  assert.equal(describe(orange, nearest.lab).level, 'far');
   assert.equal(solve(neon, []), null);
   // With one tube the answer is that tube, however far off.
   assert.deepEqual(solve(neon, [tube('black')]).parts.map(part => [part.tube.id, part.parts]), [['black', 1]]);
