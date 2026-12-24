@@ -259,7 +259,7 @@ then the name. A chip shows the paint thinned with white to its most vivid point
 violets can be told apart. A recipe row carries the same chip, number and name. The choice is kept in
 `localStorage` (key `paint-tubes`, the tube numbers).
 
-The page states one limit, once, under the tubes: the mix shows dry paint and wet acrylic looks lighter.
+The page states its limits once, under the tubes: each mix is an estimate, it shows dry paint, and wet acrylic looks lighter.
 The privacy button is not fixed on this page. As on the coffee page it ends the page (`.paint-page
 .privacy-tools`), so it never covers the tubes or the recipe on a phone.
 There is no palette generator, saved-colour list, colour theory text, or numeric colour readout.
