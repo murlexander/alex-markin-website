@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#000000" />
   <title>paint mixer · alex markin</title>
-  <meta name="description" content="open a photo, tap a colour, and get an acrylic mixing recipe in parts from the tubes you own. the photo stays in your browser." />
+  <meta name="description" content="open a photo, tap a colour, and get a mixing recipe in parts from the amsterdam acrylic tubes you own. the photo stays in your browser." />
   <meta name="author" content="alex markin" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="canonical" href="https://alex-markin.com/paint" />
@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 
   <meta property="og:title" content="paint mixer · alex markin" />
-  <meta property="og:description" content="open a photo, tap a colour, and get an acrylic mixing recipe in parts from the tubes you own. the photo stays in your browser." />
+  <meta property="og:description" content="open a photo, tap a colour, and get a mixing recipe in parts from the amsterdam acrylic tubes you own. the photo stays in your browser." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://alex-markin.com/paint" />
   <meta property="og:site_name" content="alex markin" />
@@ -22,7 +22,7 @@
 
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="paint mixer · alex markin" />
-  <meta name="twitter:description" content="open a photo, tap a colour, and get an acrylic mixing recipe in parts from the tubes you own. the photo stays in your browser." />
+  <meta name="twitter:description" content="open a photo, tap a colour, and get a mixing recipe in parts from the amsterdam acrylic tubes you own. the photo stays in your browser." />
 
   <script type="application/ld+json">
     {
@@ -31,7 +31,7 @@
       "@id": "https://alex-markin.com/paint#page",
       "url": "https://alex-markin.com/paint",
       "name": "paint mixer · alex markin",
-      "description": "open a photo, tap a colour, and get an acrylic mixing recipe in parts from the tubes you own. the photo stays in your browser.",
+      "description": "open a photo, tap a colour, and get a mixing recipe in parts from the amsterdam acrylic tubes you own. the photo stays in your browser.",
       "dateModified": "2026-12-24T12:00:00+01:00",
       "author": {
         "@type": "Person",
@@ -50,7 +50,7 @@
 
   <link rel="stylesheet" href="fonts.css?v=20260909-1" />
   <link rel="stylesheet" href="styles.css?v=20261202-4" />
-  <link rel="stylesheet" href="paint.css?v=20261224-2" />
+  <link rel="stylesheet" href="paint.css?v=20261224-3" />
   <link rel="stylesheet" href="privacy.css?v=20260923-3" />
   <script src="/prefetch.js?v=20261008-1" defer></script>
 </head>
@@ -95,15 +95,21 @@
         </section>
         <section aria-labelledby="tubes-heading">
           <h2 class="heading" id="tubes-heading">tubes</h2>
+          <p class="paint-hint">amsterdam standard series, with the number printed on each tube.</p>
+          <div class="paint-sets" id="paint-sets" role="group" aria-label="start from a boxed set">
+            <button class="paint-button" type="button" data-set="6" aria-pressed="false">set of 6</button>
+            <button class="paint-button" type="button" data-set="12" aria-pressed="false">set of 12</button>
+            <button class="paint-button" type="button" data-set="24" aria-pressed="false">set of 24</button>
+          </div>
           <ul class="paint-tubes" id="paint-tubes" aria-labelledby="tubes-heading"></ul>
         </section>
         <p class="paint-hint paint-limit">the mix shows dry paint. wet acrylic looks lighter, so judge a dab once it has dried.</p>
       </div>
     </div>
   </main>
-  <script src="paint-mix.js?v=20261224-2"></script>
-  <script src="paint-tubes.js?v=20261224-2"></script>
-  <script src="paint.js?v=20261224-1"></script>
+  <script src="paint-mix.js?v=20261224-3"></script>
+  <script src="paint-tubes.js?v=20261224-3"></script>
+  <script src="paint.js?v=20261224-2"></script>
   <script src="privacy.js?v=20261111-1"></script>
 </body>
 </html>

@@ -19,7 +19,7 @@
 
   // A tube's chip shows the paint thinned with white to its most vivid point. Straight from
   // the tube, the dark blues, magenta and purple are hard to tell apart. Black stays black.
-  const white = tubes.find(tube => tube.id === 'white');
+  const white = tubes.find(tube => tube.pigments === 'PW6');
   const chips = new Map(tubes.map(tube => {
     let best = null;
     for (const whiteParts of [0, 0.5, 1, 2, 4]) {
@@ -32,7 +32,7 @@
   }));
   const tubeColour = tube => chips.get(tube.id);
 
-  // Tubes switched on, remembered on this device.
+  // Tubes switched on, remembered on this device. Ids are the numbers printed on the tubes.
   function ownedIds() {
     try {
       const stored = JSON.parse(localStorage.getItem('paint-tubes'));
@@ -41,6 +41,28 @@
     return tubes.filter(tube => tube.on).map(tube => tube.id);
   }
   const owned = () => tubes.filter(tube => $('tube-' + tube.id).checked);
+  // A set button is pressed while the tubes switched on are exactly that boxed set.
+  function markSets() {
+    const on = owned().map(tube => tube.id).join();
+    for (const button of $('paint-sets').children) {
+      const set = Number(button.dataset.set);
+      button.setAttribute('aria-pressed', String(on === tubes.filter(tube => tube.sets.includes(set)).map(tube => tube.id).join()));
+    }
+  }
+  function remember() {
+    try { localStorage.setItem('paint-tubes', JSON.stringify(owned().map(tube => tube.id))); } catch (_) { /* storage blocked: nothing to remember */ }
+    markSets();
+    schedule();
+  }
+  // The number printed on the tube, then its name. The numbers line up, so a tube is found by scanning down them.
+  function tubeLabel(tube) {
+    const number = document.createElement('span');
+    const name = document.createElement('span');
+    number.className = 'paint-number';
+    number.textContent = tube.id;
+    name.textContent = tube.name;
+    return [number, name];
+  }
 
   function buildTubes() {
     const on = ownedIds();
@@ -55,10 +77,11 @@
       input.checked = on.includes(tube.id);
       chip.className = 'paint-chip';
       chip.style.setProperty('--tube', tubeColour(tube));
-      label.append(input, chip, tube.name);
+      label.append(input, chip, ...tubeLabel(tube));
       item.append(label);
       return item;
     }));
+    markSets();
   }
 
   // Mean colour of a small disc, averaged as light rather than as stored values, so noise and grain cancel.
@@ -127,14 +150,12 @@
       const chip = document.createElement('span');
       chip.className = 'paint-chip';
       chip.style.background = tubeColour(tube);
-      const name = document.createElement('span');
-      name.textContent = tube.name;
       const leader = document.createElement('span');
       leader.className = 'leader';
       const count = document.createElement('span');
       count.className = 'paint-parts';
       count.textContent = amount(parts);
-      row.append(chip, name, leader, count);
+      row.append(chip, ...tubeLabel(tube), leader, count);
       return row;
     }));
     const {level, words} = describe(lab, recipe.lab);
@@ -143,7 +164,7 @@
       level === 'near' ? (miss ? `close, but the mix is a little ${miss}.` : 'close, but not exact.') :
       'out of reach with these tubes.' + (miss ? ` the closest mix is ${miss}.` : '');
     $('mix-note').textContent = note;
-    const spoken = recipe.parts.map(({tube, parts}) => parts === TOUCH ? `a touch of ${tube.name}` : `${amount(parts)} ${tube.name}`).join(', ');
+    const spoken = recipe.parts.map(({tube, parts}) => parts === TOUCH ? `a touch of ${tube.name} ${tube.id}` : `${amount(parts)} ${tube.name} ${tube.id}`).join(', ');
     $('mix-status').textContent = `photo colour: ${colourName(lab)}. mix: ${spoken}. ${note || 'close match.'}`;
   }
 
@@ -217,9 +238,13 @@
   });
   document.addEventListener('paste', event => { const file = picture(event.clipboardData.files); if (file) open(file); });
 
-  $('paint-tubes').addEventListener('change', () => {
-    try { localStorage.setItem('paint-tubes', JSON.stringify(owned().map(tube => tube.id))); } catch (_) { /* storage blocked: nothing to remember */ }
-    schedule();
+  $('paint-tubes').addEventListener('change', remember);
+  // A boxed set switches on its own tubes and nothing else; single tubes are added after.
+  $('paint-sets').addEventListener('click', event => {
+    const set = Number(event.target.dataset.set);
+    if (!set) return;
+    for (const tube of tubes) $('tube-' + tube.id).checked = tube.sets.includes(set);
+    remember();
   });
 
   // Keep the screen on beside the palette; browsers release the lock when the tab hides.

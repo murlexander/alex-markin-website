@@ -50,9 +50,15 @@
 .paint-parts { font-family: var(--mono); font-size: var(--fs-body); color: var(--ink-bright); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .paint-note { margin-top: 12px; color: var(--ink); }
 
-/* Tubes: the square is the checkbox. Filled with the tube's colour when you own it, hollow when you don't. */
+/* A boxed set switches on its tubes in one tap. The pressed one is the set that is switched on now. */
+.paint-sets { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 14px; }
+.paint-sets .paint-button { flex: 1 1 0; padding-inline: 8px; white-space: nowrap; color: var(--muted); }
+.paint-sets .paint-button[aria-pressed="true"] { border-color: var(--ink); color: var(--ink-bright); }
+/* Tubes: the square is the checkbox. Filled with the tube's colour when you own it, hollow when you don't.
+   They run in the order of the numbers on the tubes, two to a row on a phone. */
 .paint-tubes { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0 16px; margin: -8px 0; padding: 0; list-style: none; }
-.paint-tube { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--muted); cursor: pointer; }
+.paint-tube { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 0; color: var(--muted); font-size: var(--fs-desc); line-height: 1.25; cursor: pointer; }
+.paint-number { flex: none; font-family: var(--mono); font-size: var(--fs-tag); color: var(--faint); font-variant-numeric: tabular-nums; }
 .paint-tube input { position: absolute; opacity: 0; pointer-events: none; }
 .paint-tube .paint-chip { background: transparent; }
 .paint-tube input:checked + .paint-chip { background: var(--tube); }
