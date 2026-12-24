@@ -9,6 +9,7 @@
 ## selected work
 
 - [coffee recipe calculator](https://alex-markin.com/coffee): coffee-to-water ratio calculator for v60, aeropress, and iced coffee, with adjustable quantities and temperatures, text copying, and picture sharing
+- [paint mixer](https://alex-markin.com/paint): open a photo, tap a colour, and get an acrylic mixing recipe in parts from the tubes you own; the photo stays in the browser
 - [gdc lab, ti-84 plus ce simulator and guide](https://alex-markin.com/ti84/): free browser simulator of the ti-84 plus ce graphing calculator, with 40 lessons and exam-style questions for ib math analysis and approaches sl paper 2 (graphs, statistics, normal and binomial distributions, calculus, python app)
 - [louppe media culler app](https://louppe.eu/): free, open-source, keyboard-first photo and video culler for macOS
 - [nibomo flashcards app](https://nibomo.com/): open-source smart flashcards app; alex is an active contributor

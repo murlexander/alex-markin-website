@@ -134,7 +134,7 @@ test('current-page aliases do not prefetch themselves', () => {
 test('standard pages and every trial load the shared prefetch script', async () => {
   const { readdir } = await import('node:fs/promises');
   const root = new URL('../', import.meta.url);
-  const files = ['index.html', 'cv.html', 'coffee.html', 'trials/index.html'];
+  const files = ['index.html', 'cv.html', 'coffee.html', 'paint.html', 'trials/index.html'];
   for (const entry of await readdir(new URL('trials/', root), { withFileTypes: true })) {
     if (entry.isDirectory() && !entry.name.startsWith('_')) files.push(`trials/${entry.name}/index.html`);
   }

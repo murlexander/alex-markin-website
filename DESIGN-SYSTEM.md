@@ -228,6 +228,37 @@ an active share request is guarded against duplicates, and a picture being prepa
 There is no separate recipe catalogue, appearance chooser, about section, or duplicate page
 copy action.
 
+### paint mixer (`paint.html`)
+
+The paint mixer is a fixed utility like the coffee page, scoped by `.paint-page` and loaded only through
+`paint.css`, with the same centered title and home link and no footer. Keep the canonical `/paint` URL.
+The page does one thing: open a photo, tap a colour, read an acrylic recipe in parts.
+
+The photo is the only place on the site that shows colours outside the palette, together with the two
+swatches and the tube chips. The photo keeps its whole frame (`max-height: 68svh`, 46svh below 840px) and
+is never cropped, tinted or rounded. A white ring with a black outline marks the sampled area and is drawn
+at that area's size, never smaller than 18px.
+
+The `mix` section shows the photo's colour and the mixed colour as two joined swatches, because two
+colours can only be compared when they share an edge. The recipe is an ordered `.row` list with a chip,
+the tube name, a `.leader`, and the amount in mono (`4 parts`, `1 part`, `a touch`). One line below it
+says how the mix misses, and only when it does: `close, but the mix is a little duller.` or
+`out of reach with these tubes. the closest mix is duller and redder.`
+
+The `tubes` section is a grid of checkbox labels, each 44px tall. The square is the checkbox: filled with
+the tube's colour when you own it, hollow and muted when you don't. A chip shows the paint thinned with
+white to its most vivid point, so the dark blues and magenta can be told apart. The choice is kept in
+`localStorage` (key `paint-tubes`).
+
+The page states one limit, once, under the tubes: the mix shows dry paint and wet acrylic looks lighter.
+There is no palette generator, saved-colour list, colour theory text, or numeric colour readout.
+
+On desktop the photo sits left with `open another photo` under it and the answer sits right behind a
+hairline. Below 840px the order is photo, mix, tubes, then `open another photo`, so the recipe stays on
+the same phone screen as the photo. The picker takes taps and drags, arrow keys (2% steps, 0.5% with
+Shift), a dropped file and a pasted picture. A polite live region speaks the photo colour by name, the
+recipe and the miss.
+
 ### section
 ```html
 <section>
@@ -590,6 +621,8 @@ use per-file color edits or change image-frame geometry for a look.
   `contact` list via the `cv` tag.
 - `/coffee` → `coffee.html` — the fixed-design coffee calculator, with its own `coffee.css`
   and `coffee.js`. Presets supply editable quantities and a live method, with text/PNG sharing.
+- `/paint` → `paint.html` — the fixed-design paint mixer, with its own `paint.css`, `paint.js`,
+  `paint-mix.js` and `paint-tubes.js`. It is in `sitemap.xml` and `llms.txt` and is not linked from the homepage.
 - `/ti84/` → `ti84/index.html` — the TI-84 Plus CE guide: a fixed study tool like the coffee page,
   scoped in its own `ti84/css/`, with local Source Serif 4 and IBM Plex Mono, the site's black, warm grey
   and olive, and an `alex-markin.com` link under the title. Generated from the gdc-lab project; change it there.
@@ -726,7 +759,8 @@ every immersive experiment page whenever either shared trial asset changes.
 
 The homepage additionally versions `appearance.js` and `appearances.css`. Bump each asset’s
 dated query there whenever it changes. The coffee calculator separately versions `coffee.css`
-and `coffee.js`; neither calculator asset is loaded by any other page.
+and `coffee.js`; neither calculator asset is loaded by any other page. The paint mixer versions
+`paint.css`, `paint.js`, `paint-mix.js` and `paint-tubes.js` the same way.
 The profile photograph uses the same dated query in the visible HTML and structured data; bump
 both occurrences together whenever `photo.jpg` is replaced. Social cards use the independent
 `social-preview.png` asset so its crop and typography can remain stable when the live portrait
