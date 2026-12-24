@@ -26,8 +26,8 @@ bounded palettes in `appearance.js` and `appearances.css`.
 | `--ink-bright` | `#eae5da` | display text (the name); on the coffee page also the running clock and the step due now |
 | `--ink-hover` | `#ffffff` | link hover |
 | `--muted` | `#847e70` | descriptions, taglines, secondary text |
-| `--faint` | `#66614f` | mono tags, metadata |
-| `--footnote` | `#5c574a` | footer text |
+| `--faint` | `#7f7965` | mono tags, metadata |
+| `--footnote` | `#7c7664` | footer text |
 | `--accent` | `#7d8f5c` | olive. section headings and compact meta/subheader lines ONLY. never for body text or backgrounds |
 | `--hairline` | `#35322a` | dotted leader lines |
 | `--rule` | `#24221d` | solid horizontal rules |
@@ -36,6 +36,7 @@ bounded palettes in `appearance.js` and `appearances.css`.
 
 Rules for non-generative pages:
 - The palette is warm grey on black plus one olive accent. Do not introduce new hues.
+- Every text color reaches a contrast of at least 4.5 to 1 on `--bg`.
 - Need a new shade? Stay between `--footnote` and `--ink-bright` on the same warm axis.
 - Accent is scarce by design — if more than headings + compact meta lines are olive, it's wrong.
 
@@ -680,10 +681,8 @@ previous, save and copy link. Colour strips show colours taken from the photogra
 they are the only place where picture colours enter the chrome. Text on the page says what
 a control does or what happened, and nothing explains the picture.
 
-This page departs from the shared panel style in two places, to reach a contrast of 4.5 to 1
-for every text: its `.group` headings are drawn at full opacity, and a chosen `.choice` is
-filled with the accent and set in black. The other trials keep the shared style, where the
-headings stand at 2.7 to 1.
+To keep every text at 4.5 to 1, a chosen `.choice` is filled with the accent and set in
+black.
 
 A new picture fades in over 260 ms, or appears at once with reduced motion. Without
 JavaScript, without WebGL2 or when its shaders fail to build, the page shows `still.jpg`

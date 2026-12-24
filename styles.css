@@ -12,8 +12,8 @@
   --ink-bright:#eae5da;  /* display text (the name) */
   --ink-hover: #ffffff;  /* link hover */
   --muted:     #847e70;  /* descriptions, taglines, secondary text */
-  --faint:     #66614f;  /* mono tags, metadata */
-  --footnote:  #5c574a;  /* footer text */
+  --faint:     #7f7965;  /* mono tags, metadata */
+  --footnote:  #7c7664;  /* footer text */
   --accent:    #7d8f5c;  /* olive — headings and compact meta lines only */
   --hairline:  #35322a;  /* dotted leader lines */
   --rule:      #24221d;  /* solid horizontal rules (footer) */
