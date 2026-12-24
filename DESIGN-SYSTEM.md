@@ -473,7 +473,8 @@ body may still pair with that non-serif header voice.
   families — green, amber, blue, violet, rose, cyan-phosphor, cool monochrome, hot magenta, or
   acid lime — anchored at fixed hues but expanded per edition with roughly ±12–14° hue jitter and
   independently seeded saturation/lightness per token role, so no two editions of the same family
-  render identically. All families retain tested text contrast (body ink ≥ 11:1, accent ≥ 6.5:1
+  render identically. All families retain tested text contrast (body ink ≥ 11:1, accent ≥ 6.5:1,
+  small grey text ≥ 4.5:1
   against the background); the hot magenta and acid lime families intentionally run a higher
   saturation ceiling than the original seven for a punchier, more web-1.0-leaning character. The
   red/blue phosphor fringe and the RGB grille triad stripes are also seeded per edition, with
