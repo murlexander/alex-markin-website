@@ -53,9 +53,9 @@ export const LESSONS = [
     title: 'Exam checklist: the first two minutes',
     why: `A calculator in the wrong mode costs marks before question 1. Run this check as soon as you may touch it.`,
     steps: [
-      { text: `Expect a <b>reset</b> calculator. A reset gives RADIAN, FLOAT, stat diagnostics <b>off</b>, empty lists and an empty Y= editor. Press-to-Test is different: it sets <b>DEGREE</b> and disables <code>logBASE(</code> and <code>Σ(</code>.` },
+      { text: `Expect a <b>reset</b> calculator. A reset gives RADIAN, FLOAT, stat diagnostics <b>off</b>, empty lists and an empty Y= editor. The IB tells schools not to use Press-to-Test on a TI-84. If a school uses it anyway, it sets <b>DEGREE</b> and disables <code>logBASE(</code>, <code>Σ(</code> and the apps.` },
       { text: `Know the reset screens by sight, but do not practise them on a calculator that holds your work. In 2nd mem, 7:Reset…, 1:All RAM… deletes lists, programs, stored values and Y= functions. 2:Defaults… restores the modes only. The invigilator does the reset. You do the check.` },
-      { text: `Choose <b>CLASSIC</b> entry. This guide and the calculator on this site type each command on one line with commas. A real calculator starts in MATHPRINT after a reset, which the exam also allows. Where its key order differs, a lesson shows it on a second line.`,
+      { text: `Choose <b>CLASSIC</b> entry. This guide and the calculator on this site type each command on one line with commas. A real calculator starts in MATHPRINT after a reset, which the exam also allows. The Numeric Solver is the exception: it shows the boxes E1 and E2 only in MATHPRINT. In CLASSIC it shows one line, eqn:0=. Where the key order differs, a lesson shows it on a second line.`,
         keys: MODE_CLASSIC_SHOW, screen: 'MATHPRINT  CLASSIC   (CLASSIC highlighted)' },
       { text: `Choose RADIAN on the fourth line. ▲ first puts the cursor on the top line, wherever it started. The status bar must say RADIAN.`,
         keys: MODE_RADIAN_SHOW, screen: 'RADIAN  DEGREE   (RADIAN highlighted)' },
@@ -81,7 +81,7 @@ export const LESSONS = [
       value: 0.5,
     },
     traps: [
-      `Press-to-Test sets DEGREE. Switch back to RADIAN.`,
+      `If a school uses Press-to-Test, it sets DEGREE. Switch back to RADIAN.`,
       `After a reset, a regression shows no r until STAT DIAGNOSTICS is ON.`,
       `A leftover stat plot gives ERR: DIM MISMATCH or INVALID DIM when you press graph. Switch the plot off.`,
       `A fixed number of decimals hides digits and costs accuracy marks. Stay in FLOAT and round on the paper.`,
@@ -228,7 +228,7 @@ export const LESSONS = [
     steps: [
       { text: `Type FV = PV(1 + r/(100k))<sup>kn</sup>. Here 2000 is invested at 5% a year, compounded quarterly (k = 4), for 6 years.`,
         keys: seq(type('2000(1+0.05/4)^(4*6)'), 'enter'), screen: '2000(1+0.05/4)^(4*6)\n               2694.702101' },
-      { text: `For an unknown time, open the Numeric Solver (math, alpha C). Put the formula with X for years in E1 and the target in E2.`,
+      { text: `For an unknown time, open the Numeric Solver (math, alpha C). Put the formula with X for years in E1 and the target in E2. E1 and E2 appear only in MATHPRINT. In CLASSIC, type 2000(1+0.05/4)^(4X)-3000 after eqn:0=.`,
         keys: seq(k('math alpha prgm clear'), type('2000(1+0.05/4)^(4X)'), k('down clear'), type('3000')), screen: 'E1:2000(1+0.05/4)^(4X)\nE2:3000' },
       { text: `Press graph for OK, then graph again for SOLVE.`,
         keys: k('graph graph'), screen: 'X=8.159880366\nE1-E2=0' },
@@ -276,7 +276,7 @@ export const LESSONS = [
       value: 2694.702101,
     },
     traps: [
-      `PV and FV with the same sign give ERR: DOMAIN. Make the deposit negative.`,
+      `PV and FV with the same sign give an error when you solve for N (DOMAIN) or I% (NO SIGN CHANGE). Make the deposit negative.`,
       `Type I% as 5, not 0.05. It is always the yearly rate.`,
       `N counts periods, not always years. With P/Y = 12, N = 60 is 5 years.`,
       `Changing P/Y also changes C/Y. Check both before you solve.`,
@@ -578,7 +578,7 @@ export const LESSONS = [
     title: 'Numeric Solver',
     why: `For one unknown and no graph needed, the solver is the fastest way to a 3 s.f. answer.`,
     steps: [
-      { text: `Open it: math, alpha C.`,
+      { text: `Open it: math, alpha C. If you see one line, eqn:0=, the calculator is in CLASSIC. Either choose MATHPRINT in mode and open the solver again, or type left side minus right side on that line, press enter, type a guess on X and press alpha enter (SOLVE). The calculator on this site always shows the two boxes.`,
         keys: k('math alpha prgm') },
       { text: `Type the left side in E1 and the right side in E2. Here 2<sup>x</sup> = 7 − 3x.`,
         keys: seq('clear', type('2^X'), k('down clear'), type('7-3X')), screen: 'E1:2^X\nE2:7-3X' },
@@ -591,10 +591,11 @@ export const LESSONS = [
       { text: `For the solution between 0 and 1, set the bound line to {0,1}. Braces are 2nd ( and 2nd ). Guess inside the bound and solve. An error means no solution there.`,
         keys: seq(k('down clear'), type('{0,1}'), k('up clear'), type('0.5'), 'graph'), screen: '▪X=.2541016884\n bound={0,1}\n E1-E2=0' },
       { text: `solve( does the same on the home screen. Find it in the catalog. ln (the S key) jumps to S.`,
-        keys: seq(QUIT, k('2nd 0 ln')), screen: 'CATALOG\n►Sci\n Select(\n seq(' },
-      { text: `▼ to solve( and press enter. The order is expression equal to zero, variable, guess, {lower, upper}.`,
+        keys: seq(QUIT, k('2nd 0 ln')), screen: 'CATALOG\n►2-SampFTest\n 2-SampTInt\n 2-SampTTest' },
+      { text: `Hold ▼ to reach solve( (about 30 lines down) and press enter. The order is expression equal to zero, variable, guess, {lower, upper}.`,
         screen: 'solve(X³-4X+1,X,0.5,{0,1})\n               .2541016884' },
     ],
+    note: `The IB also permits the <b>PlySmlt2 app</b> (apps, PlySmlt2). It finds all the roots of a polynomial at once and solves simultaneous linear equations. Check that it is on your calculator and that your school leaves it there.`,
     example: {
       prompt: `Solve 2<sup>x</sup> = 7 − 3x.`,
       working: [`Numeric Solver with E1 = 2^X, E2 = 7 − 3X.`],
@@ -602,6 +603,7 @@ export const LESSONS = [
       value: 1.433189674,
     },
     traps: [
+      `In CLASSIC the solver has no E1 and E2. For 2^X = 7 − 3X, type 2^X-(7-3X) after eqn:0=.`,
       `The solver returns one solution, not always the nearest. Graph first to count them, then set the bound around the one you want.`,
       `ERR: NO SIGN CHANGE or BAD GUESS means a poor guess, or no solution. Try another guess.`,
       `The solver changes X. You can use that X on the home screen.`,
@@ -839,7 +841,7 @@ export const LESSONS = [
       value: [24.09090909, 24.11764706],
     },
     traps: [
-      `On mid-values, 1-Var Stats can only give a mid-value for Med, Q₁ and Q₃ (25 here). Estimate them by interpolation instead.`,
+      `On mid-values, 1-Var Stats can only give mid-values for Q₁, Med and Q₃ (15, 25 and 35 here). Estimate them by interpolation instead.`,
       `FreqList takes the frequencies, never the cumulative frequencies.`,
       `Say "estimate": the values inside each class are unknown.`,
       `The modal class has the greatest frequency (20–30 here). Read it from the table.`,
