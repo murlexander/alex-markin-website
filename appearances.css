@@ -386,6 +386,11 @@ html[data-look] a.appearance-image:is(:hover, :focus-visible) {
 
 .flickr-photo-link.appearance-image { margin-bottom: 8px; }
 
+/* The frame holds the photo's place until site.js has chosen a picture. A hidden
+   lazy image is never requested, so visitors download one photo, not two. */
+html[data-look] .flickr-photo-link:has(> .flickr-photo-image:not(.is-ready)) { aspect-ratio: 640 / 427; }
+html[data-look] .flickr-photo-image:not(.is-ready) { display: none; }
+
 html[data-look="simple"] .appearance-image img {
   filter: grayscale(1);
   mix-blend-mode: normal;
