@@ -537,7 +537,7 @@ a[target="_blank"]:not(.flickr-photo-link)::after {
 
 /* present mode (portfolio.js): one slide at a time on black, controls that
    fade out while the pointer rests. the "view as slides" button sits in the
-   header as a quiet mono control and stays hidden without JS. */
+   header as a quiet mono control. */
 .present-button {
   min-height: 32px;
   padding: 0 12px;
@@ -565,7 +565,8 @@ a[target="_blank"]:not(.flickr-photo-link)::after {
   outline-offset: 3px;
 }
 
-.present-button[hidden] { display: none; }
+/* the button does nothing without portfolio.js */
+@media (scripting: none) { .present-button { display: none; } }
 
 .slide img.is-presentable { cursor: zoom-in; }
 

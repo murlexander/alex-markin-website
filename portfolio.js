@@ -154,7 +154,6 @@
 
   function step(delta) { show(current + delta); }
 
-  start.hidden = false;
   start.addEventListener("click", function () { open(0, { push: true, fullscreen: true }); });
 
   // on phones a tap is part of scrolling, so only the button opens the slideshow there

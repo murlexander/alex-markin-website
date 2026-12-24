@@ -53,12 +53,12 @@ REDACT = [re.compile(r"^student number: *\d+\n?", re.M), re.compile(r"\n*^web ve
 SIZES = "(max-width: 640px) calc(100vw - 48px), (max-width: 1100px) calc(100vw - 96px), 1004px"
 LONG_TEXT = 300  # characters of body text before a slide gets a readable text block
 
-STYLES_VERSION = "20261218-1"
-PORTFOLIO_JS_VERSION = "20261218-1"
-FONTS_VERSION = "20260909-1"
+STYLES_VERSION = "20261224-1"
+PORTFOLIO_JS_VERSION = "20261224-1"
+FONTS_VERSION = "20261012-2"
 PRIVACY_CSS_VERSION = "20260923-3"
 PREFETCH_VERSION = "20261008-1"
-SITE_JS_VERSION = "20261218-1"
+SITE_JS_VERSION = "20261224-1"
 PRIVACY_JS_VERSION = "20261111-1"
 
 # the page's chapters, in deck order: (chapter name, first title of the slide that
@@ -525,7 +525,7 @@ def render(slides, chapters, og_path, updated):
         <h1 class="name"><a href="/">alex markin</a></h1>
         <p class="tagline">portfolio</p>
       </div>
-      <button class="present-button" type="button" data-present-start hidden>view as slides</button>
+      <button class="present-button" type="button" data-present-start>view as slides</button>
     </header>
 
     <div class="portfolio-cover">
