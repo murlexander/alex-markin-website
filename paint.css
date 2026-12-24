@@ -60,10 +60,12 @@
 .paint-tube:hover { color: var(--ink-hover); }
 .paint-tube:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: -2px; }
 .paint-limit { padding-top: 14px; border-top: 1px solid var(--rule); }
+/* No footer here: the privacy button ends the page instead of floating over the tubes and the recipe. */
+.paint-page .privacy-tools { position: static; max-width: var(--page-max); margin: 0 auto; padding: 12px 48px 16px; }
 
 @media (max-width: 839px) {
-  /* Room under the last line for the site's fixed privacy button. */
-  .paint-workspace { max-width: var(--page-narrow); padding-bottom: 64px; }
+  .paint-workspace { max-width: var(--page-narrow); }
+  .paint-page .privacy-tools { max-width: var(--page-narrow); }
   .paint-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 20px; }
   .paint-result { grid-column: 1; grid-row: auto; padding: 0; border-left: 0; gap: 24px; }
   /* On a phone the recipe sits right under the photo; changing the photo moves to the end. */
@@ -75,5 +77,6 @@
 }
 @media (max-width: 640px) {
   .paint-page { --fs-display: 2rem; }
+  .paint-page .privacy-tools { padding-inline: 24px; }
   .paint-header .name { font-size: var(--fs-display); }
 }
