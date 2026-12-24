@@ -10,7 +10,11 @@ const data = name => new URL('./data/' + name, import.meta.url);
 export const BANDS = Array.from({length: 31}, (_, i) => 400 + 10 * i);
 
 export const lchToLab = ([, l, c, h]) => [l, c * Math.cos(h * Math.PI / 180), c * Math.sin(h * Math.PI / 180)];
-export const mixLab = (tubes, parts) => xyzToLab(mixXyz(tubes, parts));
+/* Two surfaces. MATTE is Golden Matte Fluid Acrylic as Okumura drew it down (his K1 and K2): every curve is
+   derived and checked against it. SATIN is the page's surface, set in paint-mix.js. */
+export const MATTE = [0.03, 0.6];
+export const SATIN = PaintMix.SURFACE;
+export const mixLab = (tubes, parts, surface = SATIN) => xyzToLab(mixXyz(tubes, parts, ...surface));
 // A tube at a given strength: more or less pigment for the same white. The masstone does not change.
 const scaled = (tube, factor) => ({k: tube.k.map(v => v * factor), s: tube.s.map(v => v * factor)});
 
@@ -137,10 +141,10 @@ export function revigo() {
 }
 
 // How far the model lands from each measured step of a published tint ladder.
-export function ladder(tube, white, rows) {
+export function ladder(tube, white, rows, surface = MATTE) {
   return rows.map(row => {
     const share = row[0] / 100;
-    const lab = mixLab([tube, white], [share, 1 - share]);
+    const lab = mixLab([tube, white], [share, 1 - share], surface);
     return {percent: row[0], lab, error: deltaE(lab, lchToLab(row))};
   });
 }
@@ -163,67 +167,137 @@ function strength(tube, white, row) {
   return 2 ** best;
 }
 
-// An earth colour as a blend of measured absorptions with its own, lower scattering. Fitted to the whole ladder.
-function earth(parts, white, rows) {
-  const build = weights => ({
-    k: BANDS.map((_, i) => parts.reduce((sum, part, j) => sum + weights[j] * part.k[i], 0)),
-    s: BANDS.map((_, i) => weights[parts.length] * parts.reduce((sum, part, j) => sum + weights[j] * part.s[i], 0)),
-  });
-  const cost = weights => ladder(build(weights), white, rows).reduce((sum, step) => sum + step.error ** 2, 0);
-  let weights = [...parts.map(() => 0.3), 1], best = cost(weights);
-  for (let step = 0.5; step > 1e-4;) {
+/* The measured pigments. `measured` names the Kimera paint the curves come from, `revigo` the Revigo series,
+   `golden` the published Golden ladder of the same pigment that sets the strength against white.
+   PY151 stands in for the arylide yellows and takes its strength from Golden's PY74. The measured red is a
+   naphthol, PR170, whose masstone sits 2 units from Golden's Pyrrole Red and 6 from its naphthol, so it takes
+   Pyrrole Red's strength. The orange has no ladder: it keeps its measured strength, scaled as the middle
+   one of the other Kimera paints is. */
+export const PIGMENTS = [
+  {id: 'PW6', measured: 'white'},
+  {id: 'PY151', measured: 'cold yellow', golden: 'Hansa Yellow Opaque'},
+  {id: 'PY83', measured: 'warm yellow', golden: 'Diarylide Yellow'},
+  {id: 'PY42', measured: 'yellow oxide', golden: 'Yellow Ochre'},
+  {id: 'PO34', measured: 'orange'},
+  {id: 'PR170', measured: 'red', golden: 'Pyrrole Red'},
+  {id: 'PR101', measured: 'red oxide', golden: 'Red Oxide'},
+  {id: 'PR122', measured: 'magenta', golden: 'Quinacridone Magenta'},
+  {id: 'PV23', measured: 'violet', golden: 'Dioxazine Purple'},
+  {id: 'PB29', revigo: '11', golden: 'Ultramarine Blue'},
+  {id: 'PB15', measured: 'blue green shade', golden: 'Phthalo Blue (Green Shade)'},
+  {id: 'PG7', measured: 'green', golden: 'Phthalo Green (Blue Shade)'},
+  {id: 'PBk7', measured: 'black', golden: 'Carbon Black'},
+];
+
+// The ladder step that sets a pigment's strength; every other step is left for the tests.
+export const STRENGTH_STEP = 40;
+const okumura = JSON.parse(fs.readFileSync(data('okumura-2005-tints.json'), 'utf8'));
+export const published = okumura.paints;      // unvarnished, matte
+export const varnished = okumura.varnished;   // the same drawdowns under a gloss varnish
+export const mixtures = JSON.parse(fs.readFileSync(data('okumura-2005-mixtures.json'), 'utf8')).mixtures;
+export const amsterdam = JSON.parse(fs.readFileSync(data('amsterdam-standard.json'), 'utf8'));
+
+let pigments;
+// Curves per part of paint for each measured pigment, keyed by pigment code.
+export function buildPigments() {
+  if (pigments) return pigments;
+  const kimera = kimeraPaints();
+  const white = kimera.white;
+  const built = {PW6: white}, factors = [];
+  for (const spec of PIGMENTS.filter(item => item.golden)) {
+    const raw = spec.measured ? kimera[spec.measured] : revigo().pigment(spec.revigo);
+    const factor = strength(raw, white, published[spec.golden].find(row => Math.round(row[0] / 10) * 10 === STRENGTH_STEP));
+    if (spec.measured) factors.push(factor);
+    built[spec.id] = scaled(raw, factor);
+  }
+  const middle = factors.sort((a, b) => a - b)[factors.length >> 1];
+  for (const spec of PIGMENTS.filter(item => !item.golden && item.id !== 'PW6')) built[spec.id] = scaled(kimera[spec.measured], middle);
+  return pigments = built;
+}
+
+/* How each Amsterdam tube on the page is built from the measured pigments. A tube of one pigment is that
+   pigment. A tube of several is a blend of them whose proportions Royal Talens does not publish: they are
+   set so the blend comes nearest to Royal Talens's own swatch colour, with lightness at half weight. A
+   swatch of a dark transparent paint shows it spread thin, so a blend without white of its own is compared
+   at whichever thinning with white comes nearest. `for` lists every pigment that is not measured and the
+   measured one that stands in for it. */
+export const RECIPES = {
+  105: {mix: ['PW6']},
+  223: {mix: ['PW6', 'PY151', 'PY42'], for: {PBr24: 'PY42', PY154: 'PY151'}},
+  224: {mix: ['PW6', 'PY42', 'PO34'], for: {PBr24: 'PY42', PO73: 'PO34'}},
+  227: {mix: ['PY42']},
+  267: {mix: ['PY151'], for: {PY3: 'PY151'}},
+  269: {mix: ['PY151', 'PY83'], for: {PY74: 'PY151 and PY83'}},
+  270: {mix: ['PY151', 'PO34'], for: {PY74: 'PY151'}},
+  275: {mix: ['PY151'], for: {PY3: 'PY151', PY74: 'PY151'}},
+  276: {mix: ['PO34', 'PY151'], for: {PY74: 'PY151'}},
+  311: {mix: ['PO34', 'PY151'], for: {PY74: 'PY151'}},
+  315: {mix: ['PR170'], for: {PR254: 'PR170'}},
+  318: {mix: ['PR170', 'PR122'], for: {PR23: 'PR122', PR254: 'PR170'}},
+  369: {mix: ['PR122'], for: {PV19: 'PR122'}},
+  409: {mix: ['PR101', 'PBk7'], for: {PBk11: 'PBk7'}},
+  411: {mix: ['PR101']},
+  504: {mix: ['PB29']},
+  522: {mix: ['PW6', 'PB15', 'PG7']},
+  564: {mix: ['PW6', 'PB15', 'PG7']},
+  567: {mix: ['PR122', 'PV23'], for: {PV19: 'PR122'}},
+  568: {mix: ['PV23', 'PR122'], for: {PV19: 'PR122'}},
+  570: {mix: ['PB15']},
+  572: {mix: ['PW6', 'PB15']},
+  617: {mix: ['PY151', 'PG7'], for: {PY74: 'PY151'}},
+  618: {mix: ['PY151', 'PG7'], for: {PY74: 'PY151'}},
+  619: {mix: ['PY151', 'PG7'], for: {PY74: 'PY151'}},
+  623: {mix: ['PY42', 'PG7', 'PR101']},
+  675: {mix: ['PG7']},
+  702: {mix: ['PBk7']},
+  735: {mix: ['PBk7'], for: {PBk11: 'PBk7'}},
+};
+// The set the page starts with: Royal Talens's general selection of 12.
+export const DEFAULT_SET = '12';
+
+const hexToLab = hex => PaintMix.srgbToLab([1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)));
+const blend = (parts, weights) => {
+  const total = weights.reduce((a, b) => a + b, 0);
+  const sum = key => BANDS.map((_, i) => parts.reduce((value, part, j) => value + weights[j] / total * part[key][i], 0));
+  return {k: sum('k'), s: sum('s')};
+};
+// Proportions of a blend that comes nearest to a swatch colour. The first weight stays 1.
+function proportions(parts, swatch, white) {
+  const thinnings = white ? [0, 0.25, 0.5, 1, 2, 4, 8, 16] : [0];
+  const cost = weights => { const tube = blend(parts, weights); return Math.min(...thinnings.map(amount => deltaE(mixLab([tube, white || tube], [1, amount]), swatch, 2))); };
+  let weights = parts.map(() => 1), best = cost(weights);
+  for (let step = 2; step > 1e-3;) {
     let improved = false;
-    for (let j = 0; j < weights.length; j++) for (const direction of [step, -step]) {
+    for (let j = 1; j < weights.length; j++) for (const direction of [step, -step]) {
       const trial = weights.slice();
-      trial[j] *= Math.exp(direction);
+      trial[j] = Math.min(1e4, Math.max(1e-4, trial[j] * Math.exp(direction)));
       const value = cost(trial);
       if (value < best) { weights = trial; best = value; improved = true; }
     }
     if (!improved) step /= 2;
   }
-  return {tube: build(weights), weights};
+  const total = weights.reduce((a, b) => a + b, 0);
+  return weights.map(weight => weight / total);
 }
 
-/* The tubes on the page. `measured` names the Kimera paint the curves come from, `golden` the published
-   Golden ladder that sets the strength. `on` marks the default starter set. */
-export const TUBES = [
-  {id: 'white', name: 'titanium white', pigment: 'PW6', measured: 'white', on: true},
-  {id: 'lemon', name: 'lemon yellow', pigment: 'PY151', measured: 'cold yellow', golden: 'Hansa Yellow Opaque', on: true},
-  {id: 'deep-yellow', name: 'deep yellow', pigment: 'PY83', measured: 'warm yellow', golden: 'Diarylide Yellow'},
-  {id: 'ochre', name: 'yellow ochre', pigment: 'PY42', measured: 'yellow oxide', golden: 'Yellow Ochre', on: true},
-  {id: 'red', name: 'naphthol red', pigment: 'PR170', measured: 'red', golden: 'Naphthol Red Medium', on: true},
-  // Not on the page: Okumura's measured mixtures use this red. The curve is the naphthol's, the strength Pyrrole Red's.
-  {id: 'pyrrole-red', name: 'pyrrole red', pigment: 'PR254', measured: 'red', golden: 'Pyrrole Red', test: true},
-  {id: 'red-oxide', name: 'red oxide', pigment: 'PR101', measured: 'red oxide', golden: 'Red Oxide'},
-  {id: 'magenta', name: 'magenta', pigment: 'PR122', measured: 'magenta', golden: 'Quinacridone Magenta', on: true},
-  {id: 'purple', name: 'dioxazine purple', pigment: 'PV23', measured: 'violet', golden: 'Dioxazine Purple'},
-  {id: 'ultramarine', name: 'ultramarine', pigment: 'PB29', revigo: '11', golden: 'Ultramarine Blue', on: true},
-  {id: 'phthalo-blue', name: 'phthalo blue', pigment: 'PB15:4', measured: 'blue green shade', golden: 'Phthalo Blue (Green Shade)', on: true},
-  {id: 'phthalo-green', name: 'phthalo green', pigment: 'PG7', measured: 'green', golden: 'Phthalo Green (Blue Shade)'},
-  {id: 'sienna', name: 'burnt sienna', pigment: 'PBr7', blend: ['red oxide', 'yellow oxide', 'black'], golden: 'Burnt Sienna', on: true},
-  {id: 'umber', name: 'burnt umber', pigment: 'PBr7', blend: ['red oxide', 'yellow oxide', 'black'], golden: 'Burnt Umber', on: true},
-  {id: 'black', name: 'black', pigment: 'PBk7', measured: 'black', golden: 'Carbon Black', on: true},
-];
-
-// The ladder step that sets a tube's strength; every other step is left for the tests.
-export const STRENGTH_STEP = 40;
-export const published = JSON.parse(fs.readFileSync(data('okumura-2005-tints.json'), 'utf8')).paints;
-export const mixtures = JSON.parse(fs.readFileSync(data('okumura-2005-mixtures.json'), 'utf8')).mixtures;
-
-// The tubes for the page; with everything set, the test-only paints as well.
-export function buildTubes({everything = false} = {}) {
-  const kimera = kimeraPaints();
-  const white = kimera.white;
+// The tubes for the page, in Royal Talens's order.
+export function buildTubes() {
+  const base = buildPigments();
   const round = values => values.map(value => Number(value.toPrecision(4)));
-  return TUBES.filter(spec => everything || !spec.test).map(spec => {
-    const rows = published[spec.golden];
-    let tube;
-    if (spec.id === 'white') tube = white;
-    else if (spec.blend) tube = scaled(earth(spec.blend.map(name => kimera[name]), white, rows).tube, 1);
-    else {
-      const raw = spec.measured ? kimera[spec.measured] : revigo().pigment(spec.revigo);
-      tube = scaled(raw, strength(raw, white, rows.find(row => Math.round(row[0] / 10) * 10 === STRENGTH_STEP)));
-    }
-    return {id: spec.id, name: spec.name, on: Boolean(spec.on), k: round(tube.k), s: round(tube.s)};
+  return amsterdam.tubes.map(([number, name, codes, , hex]) => {
+    const recipe = RECIPES[number];
+    const parts = recipe.mix.map(id => base[id]);
+    const shares = parts.length > 1 ? proportions(parts, hexToLab(hex), recipe.mix.includes('PW6') ? null : base.PW6) : [1];
+    const tube = blend(parts, shares);
+    const standIns = Object.keys(recipe.for || {});
+    return {
+      id: String(number), name: name.toLowerCase(), pigments: codes,
+      // measured: every pigment in the tube is measured. part: some are. nearest: none is.
+      match: !standIns.length ? 'measured' : standIns.length < codes.split('/').length ? 'part' : 'nearest',
+      made: recipe.mix.map((id, i) => `${id} ${Math.round(100 * shares[i])}%`).join(', '),
+      sets: Object.keys(amsterdam.sets).filter(set => amsterdam.sets[set].tubes.includes(number)).map(Number),
+      on: amsterdam.sets[DEFAULT_SET].tubes.includes(number),
+      k: round(tube.k), s: round(tube.s),
+    };
   });
 }

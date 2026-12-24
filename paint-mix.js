@@ -28,18 +28,21 @@
   const ratio = r => (1 - r) * (1 - r) / (2 * r);
   /* Saunderson's correction for the paint's surface. K1 of the light bounces off the top without meeting
      pigment, and K2 of the light on its way out is turned back in. Without it the few percent every dark
-     paint reflects are counted as pigment. The constants are Okumura's (2005) for Golden acrylics. */
-  const K1 = 0.03, K2 = 0.6;
+     paint reflects are counted as pigment. The page shows a satin film looked at away from its glare, as
+     Amsterdam acrylic dries: K1 is nine tenths of the darkest of Okumura's (2005) gloss-varnished Golden
+     drawdowns, measured with the gloss excluded, and K2 is his 0.6. A dead matte film has K1 near 0.03
+     and looks lighter and duller. */
+  const K1 = 0.0034, K2 = 0.6;
   const surface = (r, k1 = K1, k2 = K2) => k1 + (1 - k1) * (1 - k2) * r / (1 - k2 * r);
   const interior = (r, k1 = K1, k2 = K2) => (r - k1) / ((1 - k1) * (1 - k2) + k2 * (r - k1));
 
-  // tubes: [{k, s}], parts: amounts of each. Returns the mixture's XYZ under D65.
-  function mixXyz(tubes, parts) {
+  // tubes: [{k, s}], parts: amounts of each. Returns the mixture's XYZ under D65, seen through the given surface.
+  function mixXyz(tubes, parts, k1 = K1, k2 = K2) {
     let x = 0, y = 0, z = 0;
     for (let i = 0; i < BANDS; i++) {
       let k = 0, s = 0;
       for (let t = 0; t < tubes.length; t++) { k += parts[t] * tubes[t].k[i]; s += parts[t] * tubes[t].s[i]; }
-      const r = surface(reflectance(k, s));
+      const r = surface(reflectance(k, s), k1, k2);
       x += r * weights[0][i]; y += r * weights[1][i]; z += r * weights[2][i];
     }
     return [x, y, z];
@@ -105,6 +108,7 @@
   const MAX_TUBES = 4;
   const MAX_PARTS = 12;   // the most parts of any one tube
   const TOUCH = 0.25;
+  const BEAM = 14;        // pairs that get a third tube tried on them
   const PART_COST = 0.1;  // CIEDE2000 units a recipe may give up for each part it saves,
   const TUBE_COST = 0.5;  // and for each tube it leaves out: the simpler recipe wins when the loss is hard to see
   const CLOSE = 2;        // a mix this near its target is reported as a match,
@@ -167,10 +171,11 @@
       }
       return grown.sort((a, b) => a.error - b.error);
     }
-    // Every single tube, pair and triple; a fourth tube is only tried on the triples that came closest.
+    // Every single tube and pair. A third tube is tried on the pairs that came closest, a fourth on the
+    // closest triples: with thirty tubes switched on, every triple would take too long while a finger drags.
     const singles = tubes.map((tube, i) => ({index: [i], weights: [1], error: error([tube], [1])})).sort((a, b) => a.error - b.error);
     const pairs = grow(singles);
-    const triples = grow(pairs);
+    const triples = grow(pairs.slice(0, BEAM));
     const fours = MAX_TUBES > 3 ? grow(triples.slice(0, 6)) : [];
 
     // Whole-part versions of the closest candidates, from the fewest parts up.
@@ -220,5 +225,5 @@
     return {level: distance <= CLOSE ? 'close' : distance <= NEAR ? 'near' : 'far', words: shifts.slice(0, 2).map(([, word]) => word)};
   }
 
-  return {BANDS, TOUCH, reflectance, ratio, surface, interior, mixXyz, spectrumXyz, xyzToLab, srgbToLab, xyzToSrgb, deltaE, solve, describe};
+  return {BANDS, TOUCH, SURFACE: [K1, K2], reflectance, ratio, surface, interior, mixXyz, spectrumXyz, xyzToLab, srgbToLab, xyzToSrgb, deltaE, solve, describe};
 });

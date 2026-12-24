@@ -1,0 +1,48 @@
+{
+  "source": "Royal Talens, Amsterdam Standard Series acrylic: the specifications shown for each colour on the 120 ml tube page, and the contents listed on the general selection set pages.",
+  "urls": {
+    "tubes": "https://www.royaltalens.com/products/amsterdam-standard-series-acrylic-tube-120-ml",
+    "set of 6": "https://www.royaltalens.com/products/amsterdam-standard-series-acrylic-paint-general-selection-set-6-x-20-ml",
+    "set of 12": "https://www.royaltalens.com/products/amsterdam-standard-series-acrylic-paint-general-selection-set-12-x-20-ml",
+    "set of 24": "https://www.royaltalens.com/products/amsterdam-standard-series-acrylic-paint-general-selection-set-24-x-20-ml"
+  },
+  "retrieved": "2026-12-24",
+  "note": "Number, name, pigments, opacity and hex colour code are copied from Royal Talens. The range has 102 colours; these are the 24 of the largest general selection set and five other common single colours. The hex code is Royal Talens's own swatch for the colour, not a measurement.",
+  "sets": {
+    "6": {"article": "17820406", "tubes": [105, 275, 315, 504, 619, 735]},
+    "12": {"article": "17820412", "tubes": [105, 275, 269, 311, 315, 568, 504, 572, 619, 227, 409, 735]},
+    "24": {"article": "17820424", "tubes": [105, 223, 224, 267, 275, 269, 311, 315, 318, 369, 567, 568, 504, 572, 564, 522, 617, 618, 619, 623, 227, 411, 409, 735]}
+  },
+  "columns": ["number", "name", "pigments", "opacity", "hex"],
+  "tubes": [
+    [105, "Titanium White", "PW6", "Opaque", "#ffffff"],
+    [223, "Naples Yellow Deep", "PW6/PBr24/PY154", "Opaque", "#F5D769"],
+    [224, "Naples Yellow Red", "PW6/PBr24/PO73", "Opaque", "#fbaf85"],
+    [227, "Yellow Ochre", "PY42", "Opaque", "#C49720"],
+    [267, "Azo Yellow Lemon", "PY3", "Semi-opaque", "#F7EB54"],
+    [269, "Azo Yellow Medium", "PY74", "Semi-opaque", "#EEC109"],
+    [270, "Azo Yellow Deep", "PY74/PO34", "Semi-opaque", "#E3A413"],
+    [275, "Primary Yellow", "PY3/PY74", "Semi-opaque", "#FFED00"],
+    [276, "Azo Orange", "PO34/PY74", "Semi-opaque", "#ff6600"],
+    [311, "Vermilion", "PO34/PY74", "Semi-opaque", "#C63314"],
+    [315, "Pyrrole Red", "PR254", "Semi-opaque", "#BC0615"],
+    [318, "Carmine", "PR23/PR254", "Semi-transparent", "#9C1E32"],
+    [369, "Primary Magenta", "PV19", "Transparent", "#B7024F"],
+    [409, "Burnt Umber", "PR101/PBk11", "Semi-transparent", "#513B30"],
+    [411, "Burnt Sienna", "PR101", "Semi-transparent", "#892220"],
+    [504, "Ultramarine", "PB29", "Transparent", "#344290"],
+    [522, "Turquoise Blue", "PB15/PG7/PW6", "Opaque", "#00aedb"],
+    [564, "Brilliant Blue", "PB15/PG7/PW6", "Opaque", "#0083AF"],
+    [567, "Permanent Red Violet", "PV19/PV23", "Transparent", "#77265D"],
+    [568, "Permanent Blue Violet", "PV23/PV19", "Semi-transparent", "#50267F"],
+    [570, "Phthalo Blue", "PB15", "Transparent", "#1362AA"],
+    [572, "Primary Cyan", "PB15/PW6", "Semi-transparent", "#0077c0"],
+    [617, "Yellowish Green", "PG7/PY74", "Semi-opaque", "#9DB334"],
+    [618, "Permanent Green Light", "PG7/PY74", "Semi-opaque", "#448E42"],
+    [619, "Permanent Green Deep", "PG7/PY74", "Semi-transparent", "#2D6A43"],
+    [623, "Sap Green", "PG7/PY42/PR101", "Semi-transparent", "#395526"],
+    [675, "Phthalo Green", "PG7", "Transparent", "#004d42"],
+    [702, "Lamp Black", "PBk7", "Opaque", "#2E2D2C"],
+    [735, "Oxide Black", "PBk11", "Opaque", "#242C21"]
+  ]
+}
