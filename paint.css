@@ -1,0 +1,79 @@
+/* Paint mixer only. Shared tokens and base styles come from styles.css. */
+.paint-page {
+  --fs-display: 2.75rem;
+  --fs-body: 1rem;
+  --fs-desc: 0.90625rem;
+  --fs-heading: 0.75rem;
+  --fs-tag: 0.6875rem;
+  color-scheme: dark;
+}
+.paint-page [hidden] { display: none !important; }
+.paint-workspace { padding-top: 24px; }
+.paint-header { margin-bottom: 6px; text-align: center; }
+.paint-header .name { margin-bottom: 0; overflow-wrap: anywhere; }
+.paint-home { display: inline-flex; align-items: center; gap: 0.25em; min-height: 44px; color: var(--muted); font-size: var(--fs-desc); }
+.paint-home:hover { color: var(--ink-hover); }
+
+/* Photo on the left with its button under it, the answer on the right for the full height. */
+.paint-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 12px 40px; align-items: start; }
+.paint-source, .paint-change, .paint-result { min-width: 0; }
+.paint-source, .paint-change { grid-column: 1; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.paint-result { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-direction: column; gap: 28px; border-left: 1px solid var(--rule); padding-left: 32px; }
+
+/* Before a photo: one bordered field with one action. It also takes a dropped picture. */
+.paint-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 100%; min-height: min(52svh, 420px); border: 1px dashed var(--faint); }
+.paint-source.is-dropping .paint-empty, .paint-source.is-dropping .paint-canvas { border-color: var(--ink); }
+.paint-hint { margin: 0; color: var(--muted); font-size: var(--fs-desc); }
+.paint-error:empty, .paint-note:empty { display: none; }
+.paint-error { color: var(--ink); }
+
+/* The photo keeps its own colours and its whole frame; taps and drags sample it. */
+.paint-picker { position: relative; max-width: 100%; line-height: 0; cursor: crosshair; touch-action: pinch-zoom; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.paint-canvas { display: block; max-width: 100%; max-height: 68svh; width: auto; height: auto; border: 1px solid var(--border); border-radius: var(--radius); }
+/* A ring the size of the sampled area: black outside white, so it reads on any colour. */
+.paint-marker { position: absolute; min-width: 18px; aspect-ratio: 1; border: 2px solid #fff; border-radius: 50%; outline: 1px solid #000; transform: translate(-50%, -50%); pointer-events: none; }
+.paint-picker:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.paint-button { min-height: 44px; padding: 10px 14px; border: 1px solid var(--hairline); border-radius: 0; background: transparent; color: var(--ink); cursor: pointer; font-family: var(--mono); font-size: var(--fs-heading); }
+.paint-button:hover { border-color: var(--ink-hover); color: var(--ink-hover); }
+.paint-button:focus-visible, .paint-home:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.paint-empty .paint-button { border-color: var(--faint); }
+
+/* The photo's colour and the mixed colour share an edge, the only fair way to compare two colours. */
+.paint-swatches { display: grid; grid-template-columns: 1fr 1fr; row-gap: 6px; margin-bottom: 14px; }
+.paint-swatch { height: 104px; border: 1px solid var(--border); }
+.paint-swatch + .paint-swatch { border-left: 0; }
+.paint-swatch-label { font-family: var(--mono); font-size: var(--fs-tag); color: var(--faint); }
+
+.paint-recipe .row { align-items: center; }
+.paint-chip { flex: none; width: 14px; height: 14px; border: 1px solid var(--faint); }
+.paint-parts { font-family: var(--mono); font-size: var(--fs-body); color: var(--ink-bright); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.paint-note { margin-top: 12px; color: var(--ink); }
+
+/* Tubes: the square is the checkbox. Filled with the tube's colour when you own it, hollow when you don't. */
+.paint-tubes { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0 16px; margin: -8px 0; padding: 0; list-style: none; }
+.paint-tube { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--muted); cursor: pointer; }
+.paint-tube input { position: absolute; opacity: 0; pointer-events: none; }
+.paint-tube .paint-chip { background: transparent; }
+.paint-tube input:checked + .paint-chip { background: var(--tube); }
+.paint-tube:has(input:checked) { color: var(--ink); }
+.paint-tube:hover { color: var(--ink-hover); }
+.paint-tube:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: -2px; }
+.paint-limit { padding-top: 14px; border-top: 1px solid var(--rule); }
+
+@media (max-width: 839px) {
+  /* Room under the last line for the site's fixed privacy button. */
+  .paint-workspace { max-width: var(--page-narrow); padding-bottom: 64px; }
+  .paint-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 20px; }
+  .paint-result { grid-column: 1; grid-row: auto; padding: 0; border-left: 0; gap: 24px; }
+  /* On a phone the recipe sits right under the photo; changing the photo moves to the end. */
+  .paint-change { order: 3; }
+  /* Photo, both swatches and the recipe fit one phone screen held beside a palette. */
+  .paint-canvas { max-height: 46svh; }
+  .paint-empty { min-height: 34svh; }
+  .paint-swatch { height: 72px; }
+}
+@media (max-width: 640px) {
+  .paint-page { --fs-display: 2rem; }
+  .paint-header .name { font-size: var(--fs-display); }
+}
