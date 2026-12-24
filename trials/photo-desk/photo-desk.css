@@ -8,6 +8,8 @@
 .connection[data-state="live"]::before { background: var(--accent); border-color: var(--accent); }
 .desk { position: relative; isolation: isolate; width: 100%; height: clamp(420px, 56vw, 660px); overflow: hidden; border: 1px solid #34332e; border-radius: 2px; background: #191a18; background-image: radial-gradient(ellipse at 40% 40%, #272824 0, #191a18 70%); }
 .desk::after { content: ''; position: absolute; inset: 0; z-index: 1000002; border: 12px solid #0000000c; pointer-events: none; }
+/* photo-desk.js sets data-light as it places the objects; until then they would lie in a heap. */
+@media (scripting: enabled) { .desk:not([data-light]) .object { visibility: hidden; } }
 .desk-caption { position: absolute; left: 1.3rem; bottom: 1rem; color: #75756b; font: 10.5px var(--mono); letter-spacing: .06em; pointer-events: none; }
 .desk-light { position: absolute; inset: 0; z-index: 1000001; pointer-events: none; background: radial-gradient(ellipse at var(--light-x, 90%) var(--light-y, 12%), #ffd58a26, transparent 65%); opacity: 0; transition: opacity .25s; mix-blend-mode: screen; }
 .desk[data-light="on"] .desk-light { opacity: 1; }
