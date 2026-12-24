@@ -94,29 +94,46 @@
   }
 
   // Choose independently of the appearance seed on every homepage load.
-  // Keep the authored fallback until the selected local photograph has loaded.
+  // The photo sits low on the page, so nothing loads until it is nearly in view.
+  // appearances.css hides the authored fallback (which also stops its lazy
+  // download) until .is-ready says which picture won.
   var flickrPhoto = document.querySelector("[data-flickr-photo]");
   if (flickrPhoto) {
     var flickrFigure = flickrPhoto.closest("figure");
     var flickrLinks = flickrFigure.querySelectorAll("[data-flickr-photo-link], [data-flickr-photo-title]");
     var flickrTitle = flickrFigure.querySelector("[data-flickr-photo-title]");
-    fetch("flickr-photos.json", { cache: "no-cache" }).then(function (response) {
-      if (!response.ok) throw new Error("Photo selection unavailable");
-      return response.json();
-    }).then(function (photos) {
-      if (!Array.isArray(photos) || !photos.length) return;
-      var selected = photos[Math.floor(Math.random() * photos.length)];
-      var preview = new Image();
-      preview.onload = function () {
-        flickrPhoto.width = selected.width;
-        flickrPhoto.height = selected.height;
-        flickrPhoto.src = selected.src;
-        flickrPhoto.alt = selected.title;
-        flickrTitle.textContent = selected.title;
-        flickrLinks.forEach(function (link) { link.href = selected.href; });
-      };
-      preview.src = selected.src;
-    }).catch(function () { /* the local fallback remains visible */ });
+    var revealFlickrPhoto = function () { flickrPhoto.classList.add("is-ready"); };
+    var loadFlickrPhoto = function () {
+      fetch("flickr-photos.json", { cache: "no-cache" }).then(function (response) {
+        if (!response.ok) throw new Error("Photo selection unavailable");
+        return response.json();
+      }).then(function (photos) {
+        if (!Array.isArray(photos) || !photos.length) throw new Error("Empty album");
+        var selected = photos[Math.floor(Math.random() * photos.length)];
+        var preview = new Image();
+        preview.onload = function () {
+          flickrPhoto.width = selected.width;
+          flickrPhoto.height = selected.height;
+          flickrPhoto.src = selected.src;
+          flickrPhoto.alt = selected.title;
+          flickrTitle.textContent = selected.title;
+          flickrLinks.forEach(function (link) { link.href = selected.href; });
+          revealFlickrPhoto();
+        };
+        preview.onerror = revealFlickrPhoto;
+        preview.src = selected.src;
+      }).catch(revealFlickrPhoto); // show the authored fallback
+    };
+    if (window.IntersectionObserver) {
+      var flickrObserver = new IntersectionObserver(function (entries) {
+        if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+        flickrObserver.disconnect();
+        loadFlickrPhoto();
+      }, { rootMargin: "800px 0px" });
+      flickrObserver.observe(flickrFigure);
+    } else {
+      loadFlickrPhoto();
+    }
   }
 
   // The profile portrait picks a self-portrait from its own album on every
@@ -149,30 +166,6 @@
       };
       preview.src = selected.src;
     }).catch(function () { /* the authored portrait remains visible */ });
-  }
-
-  // Selected internal routes carry the active generated edition with them.
-  // Watching the root keeps their URLs current after the homepage control
-  // composes a new look without reloading the document.
-  function syncAppearanceLinks() {
-    var root = document.documentElement;
-    var look = root.getAttribute("data-look");
-    var seed = root.getAttribute("data-edition-seed");
-    if (!look || !seed) return;
-    document.querySelectorAll("a[data-preserve-appearance]").forEach(function (link) {
-      var url = new URL(link.getAttribute("href"), window.location.href);
-      url.searchParams.set("look", look);
-      url.searchParams.set("seed", seed);
-      link.href = url.pathname + url.search + url.hash;
-    });
-  }
-
-  syncAppearanceLinks();
-  if (window.MutationObserver) {
-    new MutationObserver(syncAppearanceLinks).observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-look", "data-edition-seed"]
-    });
   }
 
   // execCommand copies whatever is currently selected, so text the visitor has

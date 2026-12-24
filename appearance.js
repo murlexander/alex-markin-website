@@ -980,6 +980,13 @@
     }
   }
 
+  /* index.html calls this right after the control's markup, so the first paint
+     already has the phone layout, the active label and the selected look. */
+  window.syncAppearanceControl = function () {
+    updateControls();
+    updateControlLayout();
+  };
+
   function clearPinnedUrl() {
     if (!window.history || !window.history.replaceState) return;
     var url = new URL(window.location.href);
@@ -1077,11 +1084,10 @@
         }
       });
     }
-    updateControls();
+    window.syncAppearanceControl();
     updateBlobMotion();
     updateParallax();
     updateDocumentLayerSize();
-    updateControlLayout();
     window.addEventListener("scroll", updateParallax, { passive: true });
     window.addEventListener("resize", function () {
       updateParallax();

@@ -67,13 +67,19 @@
 /* While the timer runs, the step due now is bright and the rest recede. */
 .brew-method .recipe-method.is-following li, .brew-method .recipe-method.is-following .recipe-time { color: var(--muted); }
 .brew-method .recipe-method.is-following li.is-current, .brew-method .recipe-method.is-following li.is-current .recipe-time { color: var(--ink-bright); }
+/* No footer here: the privacy button ends the page instead of floating over the
+   steps and the copy button. */
+.coffee-page .privacy-tools { position: static; max-width: var(--page-max); margin: 0 auto; padding: 12px 48px 16px; }
+
 @media (max-width: 839px) {
   .coffee-workspace { max-width: var(--page-narrow); }
+  .coffee-page .privacy-tools { max-width: var(--page-narrow); }
   .brew-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .brew-method { padding: 22px 0 0; border-left: 0; border-top: 1px solid var(--rule); }
 }
 @media (max-width: 640px) {
   .coffee-page { --fs-display: 2rem; }
+  .coffee-page .privacy-tools { padding-inline: 24px; }
   .coffee-header { margin-bottom: 10px; }
   .coffee-header .name { font-size: var(--fs-display); }
   .brew-input-wrap { padding: 0 10px; gap: 6px; }

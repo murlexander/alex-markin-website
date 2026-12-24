@@ -12,8 +12,8 @@
   --ink-bright:#eae5da;  /* display text (the name) */
   --ink-hover: #ffffff;  /* link hover */
   --muted:     #847e70;  /* descriptions, taglines, secondary text */
-  --faint:     #66614f;  /* mono tags, metadata */
-  --footnote:  #5c574a;  /* footer text */
+  --faint:     #7f7965;  /* mono tags, metadata */
+  --footnote:  #7c7664;  /* footer text */
   --accent:    #7d8f5c;  /* olive — headings and compact meta lines only */
   --hairline:  #35322a;  /* dotted leader lines */
   --rule:      #24221d;  /* solid horizontal rules (footer) */
@@ -335,171 +335,6 @@ a[target="_blank"]:not(.flickr-photo-link)::after {
    recipes (coffee.html)
    -------------------------------------------------------------------------- */
 
-.calculator-description { margin-bottom: 18px; }
-
-.recipe-calculator {
-  --calculator-control-width: 270px;
-  --calculator-unit-width: 20px;
-}
-
-.calculator-picker {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--calculator-control-width);
-  gap: 10px 18px;
-  align-items: center;
-  padding-bottom: 16px;
-  border-bottom: 1px var(--edition-divider-style, solid) var(--rule);
-}
-
-.calculator-label,
-.calculator-unit,
-.calculator-ratio-one,
-.calculator-ratio-separator,
-.calculator-measure {
-  font-family: var(--appearance-annotation-family, var(--mono));
-  font-size: var(--fs-tag);
-  font-weight: 400;
-}
-
-.calculator-select,
-.calculator-input {
-  min-height: 40px;
-  margin: 0;
-  border: 1px var(--edition-utility-border-style, solid) var(--edition-utility-color, var(--border));
-  border-radius: var(--edition-utility-radius, var(--radius));
-  background: var(--chip-bg);
-  color: var(--ink-bright);
-  font-family: var(--appearance-annotation-family, var(--mono));
-  font-size: var(--fs-desc);
-  font-weight: 400;
-  line-height: 1;
-}
-
-.calculator-select {
-  width: 100%;
-  padding: 8px 34px 8px 10px;
-}
-
-.calculator-input {
-  width: 88px;
-  padding: 8px 9px;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-
-.calculator-select:focus-visible,
-.calculator-input:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.calculator-selection-note {
-  grid-column: 1 / -1;
-  margin: 0;
-  color: var(--muted);
-  font-size: var(--fs-desc);
-}
-
-.calculator-selection-note[hidden],
-.calculator-row[hidden],
-.calculator-spec-row[hidden],
-.calculator-ice-ratio[hidden] { display: none; }
-
-.calculator-values { margin-top: 9px; }
-
-.calculator-row,
-.calculator-spec-row {
-  display: grid;
-  grid-template-columns: max-content minmax(16px, 1fr) var(--calculator-control-width);
-  gap: 8px;
-  align-items: center;
-}
-
-.calculator-row { min-height: 48px; }
-
-.calculator-control {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 7px;
-  width: var(--calculator-control-width);
-  min-width: 0;
-}
-
-.calculator-unit,
-.calculator-ratio-one,
-.calculator-ratio-separator,
-.calculator-measure {
-  color: var(--faint);
-  white-space: nowrap;
-}
-
-.calculator-unit {
-  flex: 0 0 var(--calculator-unit-width);
-  text-align: left;
-}
-
-.calculator-ratio-control {
-  padding-right: calc(var(--calculator-unit-width) + 7px);
-}
-
-.calculator-ratio-input { width: 70px; }
-
-.calculator-ice-ratio {
-  display: contents;
-}
-
-.calculator-temperature-input { width: 88px; }
-
-.calculator-secondary-specs {
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px var(--edition-divider-style, solid) var(--rule);
-}
-
-.calculator-spec-row { min-height: 32px; }
-
-.calculator-measure {
-  width: var(--calculator-control-width);
-  text-align: right;
-  white-space: normal;
-}
-
-.calculator-actions {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 16px;
-}
-
-.copy-recipe {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 32px;
-  margin: 0;
-  padding: 3px 9px;
-  border: 1px var(--edition-utility-border-style, solid) var(--edition-utility-color, var(--border));
-  border-radius: var(--edition-utility-radius, var(--radius));
-  background: none;
-  color: var(--muted);
-  font-family: var(--appearance-annotation-family, var(--mono));
-  font-size: var(--fs-tag);
-  letter-spacing: 0.06em;
-  text-transform: lowercase;
-  cursor: pointer;
-  transition: color 0.15s ease;
-  white-space: nowrap;
-}
-
-.copy-recipe-feedback { display: none; }
-
-.copy-recipe.is-feedback .copy-recipe-label { display: none; }
-
-.copy-recipe.is-feedback .copy-recipe-feedback { display: inline; }
-
-.copy-recipe:hover,
-.copy-recipe:focus-visible { color: var(--ink-hover); }
-
 /* Free-form quantities use the annotation voice without pretending to be
    categorical one-word tags or date ranges. */
 .measure {
@@ -702,7 +537,7 @@ a[target="_blank"]:not(.flickr-photo-link)::after {
 
 /* present mode (portfolio.js): one slide at a time on black, controls that
    fade out while the pointer rests. the "view as slides" button sits in the
-   header as a quiet mono control and stays hidden without JS. */
+   header as a quiet mono control. */
 .present-button {
   min-height: 32px;
   padding: 0 12px;
@@ -730,7 +565,8 @@ a[target="_blank"]:not(.flickr-photo-link)::after {
   outline-offset: 3px;
 }
 
-.present-button[hidden] { display: none; }
+/* the button does nothing without portfolio.js */
+@media (scripting: none) { .present-button { display: none; } }
 
 .slide img.is-presentable { cursor: zoom-in; }
 
@@ -909,21 +745,6 @@ a[target="_blank"]:not(.flickr-photo-link)::after {
   .row { flex-wrap: wrap; row-gap: 2px; }
   .row a { white-space: normal; }
   .leader { min-width: 16px; }
-
-  .calculator-picker { grid-template-columns: minmax(0, 1fr); }
-  .calculator-selection-note { grid-column: 1; }
-  .recipe-calculator { --calculator-control-width: 180px; }
-  .calculator-row > .calculator-label {
-    max-width: 100px;
-    line-height: 1.25;
-  }
-  .calculator-ratio-control {
-    gap: 4px;
-    padding-right: calc(var(--calculator-unit-width) + 7px);
-  }
-  .calculator-input { width: 72px; }
-  .calculator-ratio-input { width: 56px; }
-  .calculator-temperature-input { width: 72px; }
 
   /* Use each footer item's natural width on mobile. This keeps all three
      utilities on one line while there is room, rather than reserving equal
