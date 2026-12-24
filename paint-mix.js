@@ -98,7 +98,9 @@
   const MAX_TUBES = 4;
   const MAX_PARTS = 12;   // the most parts of any one tube
   const TOUCH = 0.25;
-  const HARD_TO_SEE = 1;  // CIEDE2000 units within which the simpler recipe wins
+  const PART_COST = 0.1;  // CIEDE2000 units a recipe may give up for each part it saves,
+  const TUBE_COST = 0.5;  // and for each tube it leaves out: the simpler recipe wins when the loss is hard to see
+  const CLOSE = 2;        // a mix this near its target is reported as a match
 
   const gcd = (a, b) => b ? gcd(b, a % b) : a;
 
@@ -163,9 +165,8 @@
         recipes.push({set, parts, xyz, lab, error: deltaE(lab, target), total: parts.reduce((a, b) => a + b, 0)});
       }
     }
-    const closest = recipes.reduce((a, b) => b.error < a.error ? b : a);
-    const chosen = recipes.filter(recipe => recipe.error <= closest.error + HARD_TO_SEE)
-      .reduce((a, b) => (b.set.length - a.set.length || b.total - a.total || b.error - a.error) < 0 ? b : a);
+    const cost = recipe => recipe.error + PART_COST * recipe.total + TUBE_COST * recipe.set.length;
+    const chosen = recipes.reduce((a, b) => cost(b) < cost(a) ? b : a);
     return {
       parts: chosen.set.map((tube, i) => ({tube, parts: chosen.parts[i]})).sort((a, b) => b.parts - a.parts),
       lab: chosen.lab,
@@ -183,13 +184,21 @@
     // Split the colour shift into more or less saturation and a turn of hue.
     const radial = chroma > 1e-6 ? (da * target[1] + db * target[2]) / chroma : Math.hypot(da, db);
     const ta = chroma > 1e-6 ? da - radial * target[1] / chroma : 0, tb = chroma > 1e-6 ? db - radial * target[2] / chroma : 0;
-    const hue = Math.abs(ta) > Math.abs(tb) ? (ta > 0 ? 'redder' : 'greener') : (tb > 0 ? 'yellower' : 'bluer');
+    // A turn of hue is named by the neighbour it moves towards: an orange turns redder or yellower.
+    // A near-grey target has no hue to turn, so its shift is named by its larger axis.
+    let hue = Math.abs(ta) > Math.abs(tb) ? (ta > 0 ? 'redder' : 'greener') : (tb > 0 ? 'yellower' : 'bluer');
+    if (chroma >= 8) {
+      const stops = [[25, 'redder'], [90, 'yellower'], [160, 'greener'], [270, 'bluer'], [385, 'redder']];
+      const angle = ((Math.atan2(target[2], target[1]) * 180 / Math.PI - 25) % 360 + 360) % 360 + 25;
+      const next = stops.findIndex(([stop]) => angle < stop);
+      hue = stops[target[1] * mix[2] - target[2] * mix[1] > 0 ? next : next - 1][1];
+    }
     const shifts = [
       [Math.abs(mix[0] - target[0]), mix[0] > target[0] ? 'lighter' : 'darker'],
       [Math.abs(radial), radial > 0 ? 'more vivid' : 'duller'],
       [Math.hypot(ta, tb), hue],
     ].filter(([size]) => size >= 2).sort((a, b) => b[0] - a[0]);
-    return {level: distance <= 2 ? 'close' : distance <= 5 ? 'near' : 'far', words: shifts.slice(0, 2).map(([, word]) => word)};
+    return {level: distance <= CLOSE ? 'close' : distance <= 5 ? 'near' : 'far', words: shifts.slice(0, 2).map(([, word]) => word)};
   }
 
   return {BANDS, TOUCH, reflectance, ratio, mixXyz, spectrumXyz, xyzToLab, srgbToLab, xyzToSrgb, deltaE, solve, describe};

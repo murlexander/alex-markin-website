@@ -136,6 +136,11 @@ test('colours the tubes cannot reach are reported as such', () => {
   assert.deepEqual(describe(shadow, solve(shadow, starter).lab), {level: 'far', words: ['lighter']});
   const reachable = mixLab([tube('white'), tube('red')], [5, 1]);
   assert.deepEqual(describe(reachable, solve(reachable, starter).lab), {level: 'close', words: []});
+  // A turn of hue is named by the neighbour it moves towards.
+  const at = hue => [50, 40 * Math.cos(hue * Math.PI / 180), 40 * Math.sin(hue * Math.PI / 180)];
+  const turned = (hue, by) => describe(at(hue), at(hue + by)).words;
+  assert.deepEqual([turned(45, -8), turned(45, 8), turned(120, 8), turned(200, 8), turned(300, 8), turned(300, -8)],
+    [['redder'], ['yellower'], ['greener'], ['bluer'], ['redder'], ['bluer']]);
   assert.equal(solve(neon, []), null);
   // With one tube the answer is that tube, however far off.
   assert.deepEqual(solve(neon, [tube('black')]).parts.map(part => [part.tube.id, part.parts]), [['black', 1]]);
