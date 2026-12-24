@@ -113,10 +113,18 @@ API and deployment references: [Flickr album API](https://www.flickr.com/service
 
 `paint-mix.js` mixes paint with two-constant Kubelka-Munk theory over 31 bands from 400 to 700 nm. Each
 tube has an absorption curve K and a scattering curve S; a mixture adds them by parts, and the mixed
-reflectance is converted to CIE Lab under D65 for the 1931 2° observer. The solver tries every one, two and
-three tube combination and a fourth tube on the closest triples, rounds to whole parts (at most 12 of any
-tube, with `a touch` for a quarter part), and charges each recipe 0.1 CIEDE2000 units per part and 0.5 per
-tube on top of its error. The cheapest recipe wins, so a simpler one is chosen when the loss is hard to see.
+reflectance is converted to CIE Lab under D65 for the 1931 2° observer. The curves describe the paint under
+its surface. Saunderson's correction adds the surface back, with 3% of the light reflected off the top and 60%
+of the light on its way out turned back in (Okumura's constants for Golden acrylics). Without it the few
+percent that every dark paint reflects count as pigment, and strong colours mixed without white come out
+too light and too dull.
+
+The solver tries every one, two and three tube combination and a fourth tube on the closest triples, rounds
+to whole parts (at most 12 of any tube, with `a touch` for a quarter part), and charges each recipe 0.1
+CIEDE2000 units per part and 0.5 per tube on top of its error. The cheapest recipe wins, so a simpler one is
+chosen when the loss is hard to see. When the best recipe is still more than 5 units away, the solver searches
+again with lightness at half weight (CIEDE2000 2:1:1). The plain formula would answer a saturated orange with
+ochre of the right lightness. The second search answers with yellow and red, which keeps the hue.
 
 The tube curves are derived, not measured on the paints the page names:
 
@@ -125,26 +133,43 @@ The tube curves are derived, not measured on the paints the page names:
   [miciwan/PaintMixing](https://github.com/miciwan/PaintMixing) (MIT, licence in `scripts/paint/data/kimera-LICENSE.txt`).
 - Ultramarine's curve comes from oil paint measured over black and white in
   [fligt/revigo-spectra](https://github.com/fligt/revigo-spectra) (CC0; Geldof, Proaño Gaibor, Kirchner and Ligterink 2018).
-- Each tube's strength against titanium white is one number, set so its 40% tint matches the tint Okumura
-  published for Golden Matte Fluid Acrylics (Okumura 2005, RIT thesis, Table A-IIb). The Kimera paints are
-  two to three times stronger than Golden's.
+- A masstone and a tint fix the scattering only at wavelengths where the tint differs from the white by more
+  than 0.10 of reflectance and from the masstone by more than 0.03. Elsewhere the ratio is noise and comes
+  out too high, so S is carried over from the nearest wavelengths where it is known.
+- Each tube's strength against titanium white is one number, set so its 40% tint sits as far from white as
+  the tint Okumura published for Golden Matte Fluid Acrylics (Okumura 2005, RIT thesis, Table A-IIb).
 - Burnt sienna and burnt umber have no licensed spectra. They are blends of the measured red oxide, yellow
   oxide and black, fitted to Okumura's ladders for those two paints.
-- Scattering is capped at titanium white's. No surface correction (Saunderson) is applied.
 
 `node scripts/paint/build-tubes.mjs` regenerates `paint-tubes.js`. `PAINT_REPORT=1 node --test scripts/test-paint-mix.mjs`
-prints the errors below, in CIEDE2000 units.
+prints the errors below, in CIEDE2000 units. Only the earth blends were fitted to the values they are checked
+against.
 
 | check | n | mean | worst |
 | --- | --- | --- | --- |
-| Golden tint steps not used for fitting | 39 | 2.87 | 5.70 |
-| Golden masstones | 11 | 4.80 | 11.76 |
-| Burnt sienna and umber against the ladders they were fitted to | 10 | 2.36 | 5.66 |
-| Revigo 50% tints predicted from masstone and a 10% tint | 12 | 3.62 (median 2.52) | 11.31 |
+| Golden tint steps not used for fitting | 43 | 2.34 | 5.11 |
+| Golden masstones | 12 | 3.98 | 11.78 |
+| Burnt sienna and umber against the ladders they were fitted to | 10 | 0.66 | 1.10 |
+| Golden yellow and red, no white | 3 | 2.81 | 3.11 |
+| Golden blue and yellow, no white | 3 | 6.46 | 7.07 |
+| Golden red and blue, no white | 3 | 4.38 | 5.20 |
+| The same three pairs with white | 18 | 2.10 | 3.73 |
+| Revigo 50% tints predicted from masstone and a 10% tint | 12 | 2.99 (median 1.76) | 11.81 |
+| Revigo pigments with bone black, no white | 17 | 3.45 (median 2.93) | 11.70 |
 
-A difference of 1 is hard to see and 5 is plainly a different colour, so recipes with white are close
-and recipes of two strong colours without white are rougher. The tests also check that blue and yellow
-make green, that known mixtures are recovered, and CIEDE2000 against the Sharma, Wu and Dalal 2005 pairs.
+The Golden mixtures are Okumura's 27 drawdowns of Hansa Yellow Opaque, Pyrrole Red and Ultramarine Blue
+(recipes in his Table A-IV). He published the measured colours only as a plot, Figure 27, so
+`scripts/paint/data/okumura-2005-mixtures.json` holds values read from the plot's coordinates. The read-out
+reproduces the errors he reports for his own model (mean 2.21, worst 8.48; read back as 2.21 and 8.53). The
+page has no pyrrole red, so the test predicts these mixtures with the naphthol red's curve at Pyrrole Red's
+strength. The two Golden rows at the top count that test-only red as well.
+
+A difference of 1 is hard to see and 5 is plainly a different colour, so recipes with white are close and
+recipes of two strong colours without white are rougher, blue with yellow most of all. Mixed oranges keep 93
+to 96% of the red's chroma where the measured ones keep 96 to 99%. They still come out about 8 chroma units
+duller than Golden's, because the Kimera yellow and red are themselves duller than Golden's. The tests also
+check that blue and yellow make green, that known mixtures are recovered, and CIEDE2000 against the Sharma, Wu
+and Dalal 2005 pairs.
 
 ## Navigation prefetch
 

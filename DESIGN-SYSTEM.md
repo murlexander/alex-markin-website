@@ -244,6 +244,8 @@ colours can only be compared when they share an edge. The recipe is an ordered `
 the tube name, a `.leader`, and the amount in mono (`4 parts`, `1 part`, `a touch`). One line below it
 says how the mix misses, and only when it does: `close, but the mix is a little duller.` or
 `out of reach with these tubes. the closest mix is duller and redder.`
+An out-of-reach answer keeps the target's hue and gives way on lightness: a saturated orange gets yellow and
+red, never an ochre of the right value.
 
 The `tubes` section is a grid of checkbox labels, each 44px tall. The square is the checkbox: filled with
 the tube's colour when you own it, hollow and muted when you don't. A chip shows the paint thinned with
@@ -251,6 +253,8 @@ white to its most vivid point, so the dark blues and magenta can be told apart. 
 `localStorage` (key `paint-tubes`).
 
 The page states one limit, once, under the tubes: the mix shows dry paint and wet acrylic looks lighter.
+The privacy button is not fixed on this page. As on the coffee page it ends the page (`.paint-page
+.privacy-tools`), so it never covers the tubes or the recipe on a phone.
 There is no palette generator, saved-colour list, colour theory text, or numeric colour readout.
 
 On desktop the photo sits left with `open another photo` under it and the answer sits right behind a
