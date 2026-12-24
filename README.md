@@ -14,8 +14,9 @@ Personal site for alex markin. Static HTML and CSS, with no build step and no fr
 - `site.js`: shared page behavior, including public GitHub activity labels. It fetches dates from GitHub and caches them in the tab for 15 minutes, with no fixed fallback or embedded token
 - `privacy.css`, `privacy.js`: compact privacy pop-up and opt-in analytics on every page
 - `privacy.html`: redirects old links to the pop-up
+- `social-preview.jpg`: link preview card for the homepage, exported from `social-preview.png`
 - `flickr-photo.jpg`: homepage photo fallback for unavailable JavaScript or image loads
-- `flickr-photos.json`, `flickr-photos/`: locally hosted album snapshot. Each homepage load picks one photo at random
+- `flickr-photos.json`, `flickr-photos/`: locally hosted album snapshot. Each homepage load picks one photo at random and downloads it only when the section is nearly in view
 - `scripts/sync-flickr-photos.py`: fetches every page of the public Flickr album. `.github/workflows/sync-flickr-photos.yml` refreshes and publishes the snapshot every three days at 06:37 UTC, subject to GitHub scheduling delays, and has a manual **Run workflow** option
 - `robots.txt`: crawler permissions and sitemap discovery
 - `sitemap.xml`: canonical, indexable pages submitted to search engines

@@ -182,6 +182,7 @@ Center the calculator title at the top with the home link immediately below it. 
 tagline, adjustment helper copy, or footer; its only route home is the link below the title.
 Use existing color/type tokens, rem-based type, 44px minimum controls, clear focus outlines,
 and no decorative motion. All calculator buttons use the same outlined button treatment.
+With no footer to hold it, the privacy button follows the recipe in the page flow, so it never covers the actions.
 
 Authored recipes live once in inert `<template>` elements. `coffee.js` reads their annotated
 specs and clones only the selected method, substituting current quantities and temperature.
@@ -306,7 +307,8 @@ and berlin share a timezone) and re-ticked every 30s. Inherits the meta line's m
 add no color. Empty (and invisible) if `Intl` is unavailable.
 
 The `.flickr-latest` section chooses a random locally hosted photograph from `flickr-photos.json`
-on each homepage load, independently of the appearance seed. The image, caption, alt text,
+on each homepage load, independently of the appearance seed. It sits low on the page, so nothing
+loads until it is within 800px of the screen; until then its frame stays empty. The image, caption, alt text,
 dimensions, and both Flickr links update together after the chosen image loads. The authored
 `flickr-photo.jpg` remains a fallback when JavaScript or loading fails. The complete public album snapshot refreshes every three days through
 `.github/workflows/sync-flickr-photos.yml`; manual runs and local refreshes with
@@ -329,7 +331,8 @@ under-construction banners. The nostalgia is a seasoning, not the dish.
 ## seeded appearances
 
 The homepage separates content from presentation. `appearance.js` composes an edition before CSS
-paints, and `appearances.css` renders it. Do not duplicate, reorder, or rewrite content for an appearance.
+paints, and `appearances.css` renders it. A one-line script after the control calls
+`syncAppearanceControl()`, so phones paint the compact control first and the page does not jump. Do not duplicate, reorder, or rewrite content for an appearance.
 The homepage includes the complete appearance controls and visual layers. The active look and seed
 live in `sessionStorage`, so reloads and returning from other pages restore the edition. Query
 parameters override the stored session edition. The coffee calculator loads neither appearance
@@ -729,9 +732,10 @@ dated query there whenever it changes. The coffee calculator separately versions
 and `coffee.js`; neither calculator asset is loaded by any other page.
 The profile photograph uses the same dated query in the visible HTML and structured data; bump
 both occurrences together whenever `photo.jpg` is replaced. Social cards use the independent
-`social-preview.png` asset so its crop and typography can remain stable when the live portrait
+`social-preview.jpg` asset so its crop and typography can remain stable when the live portrait
 changes. That preview places `#arts #photography #specialty-coffee` in white serif type across the
-top of the photograph. Version its Open Graph and X metadata URL independently whenever it changes.
+top of the photograph. The JPEG is exported at quality 80 from `social-preview.png`, which stays for links
+shared before the change. Version its Open Graph and X metadata URL independently whenever it changes.
 
 ## don'ts
 
