@@ -663,6 +663,33 @@ cursors through its public service. Its automatic stylesheet link is pinned loca
 as documented beside the vendor files. Keep connection state and public-data details
 visible on the experiment; no visitor text or uploaded images are accepted here.
 
+### meld (`/trials/meld/`)
+
+The picture fills the screen and is one button: a press makes another picture and a drag
+bends it. The chrome is the `← trials` link on a black slip and the shared panel, whose
+first line names the picture, for example `no. 3 · flow · fade, three inks`. Folded, the
+panel shows only that line, and under it a line that says what went wrong when something
+did. It starts folded on screens 46rem wide or 32rem high and below, and sits above the
+privacy button on narrow ones. On touch screens every button, choice and the slider is at
+least 36 pixels high.
+
+Controls are few and each changes the picture at once: family and colour as one-of-a-few
+choices (`.choice`, radio inputs drawn as bordered words or strips of four colours),
+strength as a `TrialUI` range, and plain buttons for the visitor's own photographs,
+previous, save and copy link. Colour strips show colours taken from the photographs, so
+they are the only place where picture colours enter the chrome. Text on the page says what
+a control does or what happened, and nothing explains the picture.
+
+This page departs from the shared panel style in two places, to reach a contrast of 4.5 to 1
+for every text: its `.group` headings are drawn at full opacity, and a chosen `.choice` is
+filled with the accent and set in black. The other trials keep the shared style, where the
+headings stand at 2.7 to 1.
+
+A new picture fades in over 260 ms, or appears at once with reduced motion. Without
+JavaScript, without WebGL2 or when its shaders fail to build, the page shows `still.jpg`
+and one line that says so. `trials/meld/README.md`
+covers the generator, the drawing and the address.
+
 ## shared behaviour (`site.js`)
 
 Standard page behaviour lives in `site.js`: the public GitHub `.ago` annotations (activity and stars),

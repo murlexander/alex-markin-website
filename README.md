@@ -67,6 +67,13 @@ A failed connection shows a local preview. After the first sync, writes made whi
 in the current tab. The page explains that storage is public and that visitor identity comes from the browser.
 The vendor source, license, and local stylesheet patch are documented next to the bundle.
 
+`/trials/meld/` makes abstract pictures from album photographs with WebGL2, after the Meld
+Mac app. A press makes another picture, a drag bends it, and the address holds the seed and
+settings, so a link rebuilds the picture. A visitor's own photographs are read in the page
+and never sent anywhere. It has no dependencies. `trials/meld/README.md` describes the
+generator and its checks. `node --test scripts/test-meld.cjs` pins the pictures behind
+shared links, and `node scripts/meld/check-page.mjs` drives the page in a headless Chrome.
+
 ## Flickr album sync
 
 The homepage picks uniformly from the complete locally hosted album on each load.

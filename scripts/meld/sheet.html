@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>meld contact sheet</title>
+<style>
+  body { margin: 0; background: #111; color: #ccc; font: 12px/1.3 ui-monospace, Menlo, monospace; }
+  #sheet { display: block; }
+  #draw { position: absolute; left: -9999px; }
+</style>
+</head>
+<body>
+<!-- A working tool, not part of the site's navigation: draws many seeds of /trials/meld/ on one
+     sheet so weak pictures show up. ?from=0&count=36&w=320&h=200&cols=6&f=any&c=own&s=100 -->
+<canvas id="draw"></canvas>
+<canvas id="sheet"></canvas>
+<script src="../../trials/meld/meld-recipe.js"></script>
+<script src="../../trials/meld/photos.js"></script>
+<script src="../../trials/meld/meld-draw.js"></script>
+<script>
+(async () => {
+  const q = new URLSearchParams(location.search), n = k => Number(q.get(k));
+  const from = n("from") || 0, count = n("count") || 36, w = n("w") || 320, h = n("h") || 200, cols = n("cols") || 6;
+  const seeds = q.get("seeds") ? q.get("seeds").split(",").map(Number) : Array.from({ length: count }, (_, i) => from + i);
+  const R = MeldRecipe, photos = MELD_PHOTOS.map((p, i) => Object.assign(R.prepare(p), { key: p.file }));
+  if (q.get("lift") === "0") {
+    // The picture as the recipe gives it, without the opening and spreading of its values.
+    const gl = document.getElementById("draw").getContext("webgl2", { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "high-performance" });
+    const find = gl.getUniformLocation.bind(gl), set = gl.uniform2f.bind(gl), lifts = new Set();
+    gl.getUniformLocation = (program, name) => { const at = find(program, name); if (name === "uLift" && at) lifts.add(at); return at; };
+    gl.uniform2f = (at, x, y) => set(at, x, lifts.has(at) ? 0 : y);
+  }
+  const draw = MeldDraw.create(document.getElementById("draw"));
+  draw.resize(w, h);
+  const sheet = document.getElementById("sheet"), pad = 4, label = 14;
+  sheet.width = cols * (w + pad) + pad; sheet.height = Math.ceil(seeds.length / cols) * (h + pad + label) + pad;
+  const ctx = sheet.getContext("2d");
+  ctx.fillStyle = "#111"; ctx.fillRect(0, 0, sheet.width, sheet.height);
+  ctx.font = "11px ui-monospace, Menlo, monospace";
+  const load = file => draw.has(file) ? null : new Promise((done, fail) => {
+    const image = new Image();
+    image.onload = () => { draw.texture(file, image); done(); };
+    image.onerror = fail;
+    image.src = "../../flickr-photos/" + file;
+  });
+  const started = performance.now();
+  for (let i = 0; i < seeds.length; i++) {
+    const recipe = R.compose(photos, seeds[i], q.get("f") || "any");
+    const settings = { strength: q.has("s") ? n("s") : 100, colour: q.get("c") || "own", bend: (q.get("b") || "0,0,0,0").split(",").map(Number) };
+    const picture = R.adjust(recipe, settings, photos);
+    await Promise.all(picture.layers.map(layer => load(photos[layer.photo].file)));
+    draw.draw(picture, photos, { samples: 4 });
+    const x = pad + (i % cols) * (w + pad), y = pad + Math.floor(i / cols) * (h + pad + label);
+    ctx.drawImage(draw.gl.canvas, x, y);
+    ctx.fillStyle = "#bbb";
+    ctx.fillText(R.describe(picture).slice(0, Math.floor(w / 6.7)), x, y + h + 11);
+  }
+  document.title = "done " + Math.round(performance.now() - started) + " ms";
+  window.sheetDone = true;
+})().catch(error => { document.title = "failed"; document.body.append(String(error && error.stack || error)); window.sheetDone = "failed: " + error; });
+</script>
+</body>
+</html>
